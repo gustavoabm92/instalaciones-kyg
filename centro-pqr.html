@@ -1,0 +1,2426 @@
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Centro PQR | INSTALACIONES KYG</title>
+<!-- Favicon / Icono de la pestaña del navegador desde Google Drive -->
+    <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w256">
+<!-- Carga de Tailwind CSS -->
+    <script src="https://cdn.tailwindcss.com"></script>
+<!-- Fuente Inter de Google Fonts -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+<!-- Iconos FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    
+<!-- Configuración personalizada de Tailwind -->
+    <script>
+        tailwind.config = {
+            theme: {
+                extend: {
+                    fontFamily: {
+                        sans: ['Inter', 'sans-serif'],
+                    },
+                    colors: {
+                        navy: {
+                            950: '#040914',
+                            900: '#0A1628',
+                            800: '#112240',
+                            700: '#1D3557',
+                        },
+                        cyan: {
+                            400: '#22D3EE',
+                            500: '#06B6D4',
+                            600: '#0891B2',
+                        }
+                    }
+                }
+            }
+        }
+    </script>
+</head>
+<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-500 selection:text-white flex flex-col min-h-screen">
+
+<!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+<header class="fixed w-full top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logotipo -->
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-11 h-11 rounded-xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shadow-lg shadow-cyan-500/20 group-hover:scale-105 group-hover:border-cyan-400 transition-all shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w200"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=114pJqyQF8GSVM_OTN05dWYzaw5022nE7&sz=w200';"
+                         alt="Logo INSTALACIONES KYG"
+                         class="w-full h-full object-contain p-0.5">
+                    </div>
+                    <div>
+                        <span class="text-white group-hover:text-cyan-400 font-extrabold text-xl tracking-tight block leading-none transition-colors">INSTALACIONES <span class="text-cyan-400 group-hover:text-white transition-colors">KYG</span></span>
+                        <span class="text-slate-400 group-hover:text-white text-[11px] font-medium tracking-widest uppercase transition-colors">Seguridad &amp; Soporte IT</span>
+                    </div>
+                </a>
+
+                <!-- Menú Desktop -->
+                <nav class="hidden md:flex items-center space-x-4 lg:space-x-6">
+                    <a href="index.html" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm transition-all duration-200">Inicio</a>
+                    <a href="index.html#camaras" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm transition-all duration-200">Cámaras IP y Análogas</a>
+                    <a href="index.html#mantenimiento" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm transition-all duration-200">Mantenimiento de Cómputo</a>
+                    <a href="pqr.html" aria-current="page" class="px-3 py-2 rounded-lg text-cyan-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-semibold text-sm transition-all duration-200">PQR</a>
+                    
+                    <div class="flex items-center space-x-3 pl-2 border-l border-slate-700/80">
+                        <!-- Botón Iniciar Sesión (Estado desconectado) -->
+                        <button type="button" id="btn-open-login-desktop" onclick="abrirModalAuth('login')" class="group text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 border border-slate-700 hover:border-white focus:border-white bg-navy-800/60 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                            <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
+                            <span>Iniciar Sesión</span>
+                        </button>
+
+                        <!-- Menú de Usuario (Estado conectado - oculto por defecto) -->
+                        <div id="user-menu-desktop" class="hidden relative">
+                            <button type="button" onclick="toggleDropdownUsuario()" class="group flex items-center gap-2.5 bg-navy-800 hover:bg-white focus:bg-white border border-cyan-500/40 hover:border-white focus:border-white text-white hover:text-navy-950 focus:text-navy-950 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+                                <span id="user-avatar-desktop" class="w-6 h-6 rounded-full bg-cyan-500 group-hover:bg-navy-950 group-focus:bg-navy-950 text-navy-950 group-hover:text-white group-focus:text-white font-extrabold text-xs flex items-center justify-center transition-colors">U</span>
+                                <span id="user-name-desktop" class="max-w-[110px] truncate">Cliente</span>
+                                <span id="admin-badge-desktop" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-wider">Admin</span>
+                                <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
+                            </button>
+                            <!-- Dropdown -->
+                            <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-navy-800 border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
+                                <div class="px-4 py-2 border-b border-slate-700">
+                                    <p class="text-xs text-slate-400">Sesión iniciada como</p>
+                                    <p id="user-email-desktop" class="text-xs font-semibold text-cyan-400 truncate">usuario@correo.com</p>
+                                </div>
+                                <!-- Acceso exclusivo para usuario admin en la misma página -->
+                                <a id="admin-pqr-link-desktop" href="centro-pqr.html" onclick="toggleDropdownUsuario()"
+                                   class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                                    <span><i class="fa-solid fa-headset w-5 text-amber-400"></i> Centro PQR</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                                <a href="solicitud.html" onclick="toggleDropdownUsuario()" class="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                                    <i class="fa-solid fa-file-invoice w-5 text-cyan-400"></i> Nueva Solicitud
+                                </a>
+                                <button type="button" onclick="cerrarSesion()" class="w-full text-left px-4 py-2.5 text-sm text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                                    <i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión
+                                </button>
+                            </div>
+                        </div>
+
+                        <!-- Botón Contacto (Muestra únicamente +507 6684-6175 y instalacioneskyg@gmail.com) -->
+                        <div id="contact-menu-desktop" class="relative">
+                            <button type="button" id="btn-contacto-desktop" onclick="toggleContactoDesktop(event)" aria-expanded="false" aria-controls="contacto-dropdown-desktop"
+                                    class="bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-500/20 hover:shadow-white/30 inline-flex items-center gap-2">
+                                <span>Contacto</span>
+                                <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-desktop"></i>
+                            </button>
+
+                            <div id="contacto-dropdown-desktop" class="hidden absolute right-0 mt-2.5 w-72 bg-navy-800 border border-slate-700 rounded-2xl shadow-2xl p-3 space-y-2 z-50">
+                                <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
+                                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
+                                    <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
+                                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </div>
+                                <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
+                                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
+                                    <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
+                                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
+                                        <i class="fa-regular fa-copy text-xs"></i>
+                                    </button>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </nav>
+
+                <!-- Botón Menú Móvil -->
+                <div class="md:hidden flex items-center gap-2">
+                    <button type="button" id="btn-open-login-mobile-icon" onclick="abrirModalAuth('login')" aria-label="Iniciar sesión" class="text-cyan-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg bg-navy-800 border border-slate-700 hover:border-white focus:border-white transition-colors">
+                        <i class="fa-solid fa-user text-lg"></i>
+                    </button>
+                    <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-white transition-colors">
+                        <i class="fa-solid fa-bars text-2xl"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+
+        <!-- Menú Desplegable Móvil -->
+        <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-b border-slate-700 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+            <a href="index.html#inicio" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                <i class="fa-solid fa-house w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Inicio
+            </a>
+            <a href="index.html#camaras" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                <i class="fa-solid fa-video w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Cámaras IP y Análogas
+            </a>
+            <a href="index.html#mantenimiento" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                <i class="fa-solid fa-laptop-medical w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Mantenimiento de Cómputo
+            </a>
+            <a href="pqr.html" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                <i class="fa-solid fa-clipboard-question w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> PQR
+            </a>
+
+            <!-- Control de sesión móvil -->
+            <div id="mobile-auth-logged-out" class="pt-2 border-t border-slate-700">
+                <button type="button" onclick="abrirModalAuth('login')" class="group w-full px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 bg-navy-900 border border-slate-700 hover:border-white focus:border-white transition-colors flex items-center justify-center gap-2">
+                    <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Iniciar Sesión / Registro
+                </button>
+            </div>
+            <div id="mobile-auth-logged-in" class="hidden pt-2 border-t border-slate-700 space-y-2">
+                <div class="px-4 py-2 bg-navy-900/70 rounded-xl flex items-center justify-between">
+                    <div>
+                        <div class="flex items-center gap-2">
+                            <p id="user-name-mobile" class="text-sm font-bold text-white">Cliente</p>
+                            <span id="admin-badge-mobile" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase">Admin</span>
+                        </div>
+                        <p id="user-email-mobile" class="text-xs text-cyan-400">usuario@correo.com</p>
+                    </div>
+                    <button type="button" onclick="cerrarSesion()" class="text-xs font-bold text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 hover:border-white focus:border-white transition-colors">
+                        Salir
+                    </button>
+                </div>
+                <!-- Acceso exclusivo para usuario admin móvil en la misma página -->
+                <a id="admin-pqr-link-mobile" href="centro-pqr.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                    <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Centro PQR (Admin)</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+            </div>
+
+            <!-- Botón Contacto Móvil (Muestra únicamente +507 6684-6175 y instalacioneskyg@gmail.com) -->
+            <div class="pt-3 border-t border-slate-700">
+                <button type="button" id="btn-contacto-mobile" onclick="toggleContactoMobile()" aria-expanded="false" aria-controls="contacto-panel-mobile"
+                        class="w-full px-4 py-3 rounded-xl text-base font-bold bg-cyan-500 text-navy-950 hover:bg-white focus:bg-white transition-colors flex items-center justify-center gap-2">
+                    <span>Contacto</span>
+                    <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-mobile"></i>
+                </button>
+                <div id="contacto-panel-mobile" class="hidden mt-2 space-y-2 bg-navy-900/90 border border-slate-700 rounded-xl p-3">
+                    <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
+                        <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
+                        <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
+                                class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
+                            <i class="fa-regular fa-copy text-xs"></i>
+                        </button>
+                    </div>
+                    <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
+                        <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
+                        <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
+                                class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
+                            <i class="fa-regular fa-copy text-xs"></i>
+                        </button>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </header>
+
+<!-- ==================== MODAL DE INICIO DE SESIÓN / REGISTRO ==================== -->
+    <div id="auth-modal" class="hidden fixed inset-0 z-[60] overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+        <!-- Fondo oscuro con desenfoque -->
+        <div onclick="cerrarModalAuth()" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity"></div>
+
+        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+            <div class="relative transform overflow-hidden rounded-2xl bg-navy-900 border border-slate-700/80 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md">
+                
+                <!-- Botón Cerrar -->
+                <button type="button" onclick="cerrarModalAuth()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-navy-800 text-slate-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 flex items-center justify-center transition-colors">
+                    <i class="fa-solid fa-xmark text-lg"></i>
+                </button>
+
+                <div class="p-6 sm:p-8">
+                    <!-- Encabezado del Modal -->
+                    <div class="text-center mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shadow-lg shadow-cyan-500/20 mx-auto mb-3 p-1">
+                        <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w200"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=114pJqyQF8GSVM_OTN05dWYzaw5022nE7&sz=w200';"
+                         alt="Logo INSTALACIONES KYG"
+                         class="w-full h-full object-contain p-0.5">
+                    </div>
+                        <h3 id="modal-title" class="text-2xl font-extrabold text-white">Portal de Clientes</h3>
+                        <p class="text-slate-400 text-xs mt-1">Accede para gestionar tus servicios y soportes técnicos</p>
+                    </div>
+
+                    <!-- Pestañas Login / Registro -->
+                    <div class="grid grid-cols-2 gap-2 p-1 bg-navy-950 rounded-xl border border-slate-800 mb-6">
+                        <button type="button" id="tab-login" onclick="cambiarTabAuth('login')" class="py-2 text-sm font-bold rounded-lg bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 transition-all">
+                            Iniciar Sesión
+                        </button>
+                        <button type="button" id="tab-register" onclick="cambiarTabAuth('register')" class="py-2 text-sm font-semibold rounded-lg text-slate-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-all">
+                            Crear Cuenta
+                        </button>
+                    </div>
+
+                    <!-- Alerta de estado dentro del Modal -->
+                    <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium flex items-center gap-2"></div>
+
+                    <!-- FORMULARIO INICIAR SESIÓN -->
+                    <form id="form-login" onsubmit="procesarLogin(event)" class="space-y-4">
+                        <div class="group">
+                            <label for="login-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <input type="email" id="login-email" required placeholder="cliente@ejemplo.com"
+                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="group">
+                            <div class="flex items-center justify-between mb-1.5">
+                                <label for="login-password" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider transition-colors">Contraseña</label>
+                                <button type="button" onclick="recuperarPassword()" class="text-xs text-cyan-400 hover:text-white focus:text-white hover:underline transition-colors">¿Olvidaste tu contraseña?</button>
+                            </div>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="login-password" required placeholder="••••••••"
+                                       class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                                <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-950 focus:text-navy-950 transition-colors">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <div class="flex items-center justify-between pt-1">
+                            <label class="inline-flex items-center gap-2 cursor-pointer">
+                                <input type="checkbox" id="remember-me" checked class="rounded bg-navy-800 border-slate-700 text-cyan-500 focus:ring-cyan-500">
+                                <span class="text-xs text-slate-300">Mantener sesión iniciada</span>
+                            </label>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+                            <span>Ingresar al Portal</span>
+                            <i class="fa-solid fa-right-to-bracket"></i>
+                        </button>
+                    </form>
+
+                    <!-- FORMULARIO REGISTRO -->
+                    <form id="form-register" onsubmit="procesarRegistro(event)" class="hidden space-y-4">
+                        <div class="group">
+                            <label for="reg-name" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Nombre Completo o Empresa</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                    <i class="fa-solid fa-user"></i>
+                                </span>
+                                <input type="text" id="reg-name" required placeholder="Ej. Juan Pérez"
+                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="group">
+                            <label for="reg-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                    <i class="fa-solid fa-envelope"></i>
+                                </span>
+                                <input type="email" id="reg-email" required placeholder="cliente@ejemplo.com"
+                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                            </div>
+                        </div>
+
+                        <div class="group">
+                            <label for="reg-password" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Contraseña (mín. 8 caracteres)</label>
+                            <div class="relative">
+                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                    <i class="fa-solid fa-lock"></i>
+                                </span>
+                                <input type="password" id="reg-password" required minlength="8" placeholder="Crea una contraseña segura"
+                                       class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                                <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-950 focus:text-navy-950 transition-colors">
+                                    <i class="fa-solid fa-eye"></i>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+                            <span>Registrarme</span>
+                            <i class="fa-solid fa-user-plus"></i>
+                        </button>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+
+<!-- ==================== CONTENIDO PRINCIPAL PQR ==================== -->
+<main class="flex-grow pt-32 pb-20 lg:pt-40 lg:pb-28 bg-navy-900 relative overflow-hidden">
+    <div class="absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-cyan-500/15 via-navy-900 to-navy-950"></div>
+    <div class="absolute -top-24 -right-24 w-96 h-96 bg-cyan-500/10 rounded-full blur-3xl pointer-events-none"></div>
+
+    <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8">
+        <div class="text-center mb-10">
+            <a href="index.html" class="inline-flex items-center gap-2 text-cyan-400 hover:text-white text-xs font-semibold uppercase tracking-wider mb-4 transition-colors">
+                <i class="fa-solid fa-arrow-left"></i>
+                <span>Volver a la página principal</span>
+            </a>
+            <h1 class="text-3xl sm:text-5xl font-extrabold text-white tracking-tight mb-3">
+                Centro de <span class="text-transparent bg-clip-text bg-gradient-to-r from-cyan-400 to-blue-400">PQR</span>
+            </h1>
+            <p class="text-slate-300 text-base sm:text-lg max-w-2xl mx-auto mb-5">
+                Aqui se genera la confianza de los clientes
+            </p>
+        </div>
+
+<!-- ==================== PANEL DE TICKETS PQR RECIENTES ==================== -->
+        <section id="panel-tickets-pqr" aria-labelledby="tickets-pqr-titulo" class="bg-navy-900/95 rounded-2xl p-6 sm:p-10 shadow-2xl border border-slate-700/80 text-white">
+            <div class="flex flex-col gap-4 pb-5 mb-6 border-b border-slate-800">
+                <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-4">
+                    <div>
+                        <div class="inline-flex items-center gap-2 text-cyan-400 text-xs font-bold uppercase tracking-wider mb-1">
+                            <i class="fa-solid fa-ticket"></i>
+                            <span>Historial del Navegador</span>
+                        </div>
+                        <h2 id="tickets-pqr-titulo" class="text-xl sm:text-2xl font-extrabold text-white">
+                            Tickets PQR Recientes (<span id="tickets-pqr-count">0</span>)
+                        </h2>
+                    </div>
+
+                    <div class="flex flex-wrap items-center gap-2">
+                        <div class="relative flex-grow sm:flex-grow-0">
+                            <i class="fa-solid fa-magnifying-glass text-slate-400 text-xs absolute left-3.5 top-1/2 -translate-y-1/2 pointer-events-none"></i>
+                            <input type="search" id="tickets-buscar" oninput="renderizarTicketsPQR()" placeholder="Buscar radicado, asunto..."
+                                   class="w-full sm:w-52 pl-9 pr-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-400 hover:placeholder-slate-500 focus:placeholder-slate-500 text-xs focus:outline-none transition-all duration-200">
+                        </div>
+
+                        <input type="file" id="importar-tickets-file" accept=".json,.csv,application/json,text/csv" onchange="procesarArchivoImportacion(event)" class="hidden">
+                        <button type="button" id="btn-importar-tickets" onclick="abrirSelectorImportar()"
+                                class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-file-import text-cyan-400"></i>
+                            <span>Importar</span>
+                        </button>
+
+                        <div id="export-menu-container" class="relative">
+                            <button type="button" id="btn-exportar-tickets" onclick="toggleMenuExportar(event)" aria-expanded="false" aria-controls="export-dropdown"
+                                    class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-cyan-500/40 hover:border-white text-cyan-300 hover:text-navy-950 focus:text-navy-950 text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5">
+                                <i class="fa-solid fa-file-export"></i>
+                                <span>Exportar</span>
+                                <i class="fa-solid fa-chevron-down text-[10px]"></i>
+                            </button>
+                            <div id="export-dropdown" class="hidden absolute right-0 mt-1.5 w-40 bg-navy-800 border border-slate-700 rounded-xl shadow-xl py-1 z-30">
+                                <button type="button" onclick="exportarTicketsPQR('csv')"
+                                        class="w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-200 hover:bg-white hover:text-navy-950 flex items-center gap-2 transition-colors">
+                                    <i class="fa-solid fa-file-csv text-emerald-400"></i>
+                                    <span>Descargar CSV</span>
+                                </button>
+                                <button type="button" onclick="exportarTicketsPQR('json')"
+                                        class="w-full px-3.5 py-2 text-left text-xs font-semibold text-slate-200 hover:bg-white hover:text-navy-950 flex items-center gap-2 transition-colors">
+                                    <i class="fa-solid fa-file-code text-sky-400"></i>
+                                    <span>Descargar JSON</span>
+                                </button>
+                            </div>
+                        </div>
+
+                        <button type="button" id="btn-limpiar-tickets" onclick="limpiarTicketsPQR()"
+                                class="px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-300 hover:text-rose-600 focus:text-rose-600 text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-regular fa-trash-can"></i>
+                            <span>Limpiar</span>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- Contadores de Resumen por Estado, Tipo, Servicio, TMR y Cumplimiento SLA -->
+                <div class="space-y-2.5 pt-1">
+                    <div id="resumen-estados-pqr" aria-label="Resumen de tickets por estado" class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                        <button type="button" id="resumen-card-enviado" onclick="filtrarPorEstadoResumen('Enviado')"
+                                class="group p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-sky-300 group-hover:text-sky-700 group-focus:text-sky-700 transition-colors">Enviado</span>
+                                <i class="fa-regular fa-paper-plane text-sky-400 group-hover:text-sky-600 text-xs transition-colors"></i>
+                            </div>
+                            <span id="count-estado-enviado" class="text-lg sm:text-xl font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+
+                        <button type="button" id="resumen-card-revision" onclick="filtrarPorEstadoResumen('En revisión')"
+                                class="group p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-amber-300 group-hover:text-amber-700 group-focus:text-amber-700 transition-colors">En revisión</span>
+                                <i class="fa-solid fa-hourglass-half text-amber-400 group-hover:text-amber-600 text-xs transition-colors"></i>
+                            </div>
+                            <span id="count-estado-revision" class="text-lg sm:text-xl font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+
+                        <button type="button" id="resumen-card-resuelto" onclick="filtrarPorEstadoResumen('Resuelto')"
+                                class="group p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 group-hover:text-emerald-700 group-focus:text-emerald-700 transition-colors">Resuelto</span>
+                                <i class="fa-solid fa-circle-check text-emerald-400 group-hover:text-emerald-600 text-xs transition-colors"></i>
+                            </div>
+                            <span id="count-estado-resuelto" class="text-lg sm:text-xl font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+                    </div>
+
+                    <div id="resumen-tipos-pqr" aria-label="Resumen de tickets por tipo" class="grid grid-cols-3 gap-2.5 sm:gap-3">
+                        <button type="button" id="resumen-card-peticion" onclick="filtrarPorTipoResumen('Petición')"
+                                class="group p-2.5 sm:p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-navy-900 group-focus:text-navy-900 transition-colors">Petición</span>
+                                <i class="fa-regular fa-comment-dots text-cyan-400 group-hover:text-cyan-600 text-xs transition-colors"></i>
+                            </div>
+                            <span id="count-tipo-peticion" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+
+                        <button type="button" id="resumen-card-queja" onclick="filtrarPorTipoResumen('Queja')"
+                                class="group p-2.5 sm:p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-navy-900 group-focus:text-navy-900 transition-colors">Queja</span>
+                                <i class="fa-regular fa-face-frown text-amber-400 group-hover:text-amber-600 text-xs transition-colors"></i>
+                            </div>
+                            <span id="count-tipo-queja" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+
+                        <button type="button" id="resumen-card-reclamo" onclick="filtrarPorTipoResumen('Reclamo')"
+                                class="group p-2.5 sm:p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-1 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-navy-900 group-focus:text-navy-900 transition-colors">Reclamo</span>
+                                <i class="fa-solid fa-triangle-exclamation text-rose-400 group-hover:text-rose-600 text-xs transition-colors"></i>
+                            </div>
+                            <span id="count-tipo-reclamo" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+                    </div>
+
+                    <div id="resumen-servicios-pqr" aria-label="Resumen de tickets por servicio relacionado" class="grid grid-cols-1 sm:grid-cols-3 gap-2.5 sm:gap-3">
+                        <button type="button" id="resumen-card-camaras" onclick="filtrarPorServicioResumen('Cámaras IP y Análogas')"
+                                class="group p-2.5 sm:p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-2 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-navy-900 group-focus:text-navy-900 truncate transition-colors">Cámaras IP y Análogas</span>
+                                <i class="fa-solid fa-video text-cyan-400 group-hover:text-indigo-600 text-xs shrink-0 transition-colors"></i>
+                            </div>
+                            <span id="count-servicio-camaras" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+
+                        <button type="button" id="resumen-card-mantenimiento" onclick="filtrarPorServicioResumen('Mantenimiento de Cómputo')"
+                                class="group p-2.5 sm:p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-2 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-navy-900 group-focus:text-navy-900 truncate transition-colors">Mantenimiento de Cómputo</span>
+                                <i class="fa-solid fa-laptop-medical text-cyan-400 group-hover:text-cyan-600 text-xs shrink-0 transition-colors"></i>
+                            </div>
+                            <span id="count-servicio-mantenimiento" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+
+                        <button type="button" id="resumen-card-soporte" onclick="filtrarPorServicioResumen('Atención y Soporte General')"
+                                class="group p-2.5 sm:p-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700/80 hover:border-white text-left transition-all duration-200">
+                            <div class="flex items-center justify-between gap-2 mb-0.5">
+                                <span class="text-[11px] font-bold uppercase tracking-wider text-slate-300 group-hover:text-navy-900 group-focus:text-navy-900 truncate transition-colors">Atención y Soporte General</span>
+                                <i class="fa-solid fa-headset text-slate-300 group-hover:text-navy-900 text-xs shrink-0 transition-colors"></i>
+                            </div>
+                            <span id="count-servicio-soporte" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 group-focus:text-navy-950 transition-colors">0</span>
+                        </button>
+                    </div>
+
+                    <div id="resumen-metricas-pqr" aria-label="Tiempo medio de resolución y cumplimiento de SLA"
+                         class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 sm:gap-3">
+                        <div class="group p-3 sm:px-4 rounded-xl bg-navy-800 hover:bg-white text-white hover:text-navy-950 border border-slate-700/80 hover:border-white flex items-center justify-between gap-2 transition-all duration-200">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div class="w-8 h-8 rounded-lg bg-cyan-500/20 group-hover:bg-navy-900 border border-cyan-400/30 flex items-center justify-center text-cyan-400 shrink-0 transition-colors">
+                                    <i class="fa-solid fa-stopwatch text-xs"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-cyan-300 group-hover:text-cyan-700 block truncate transition-colors">Tiempo Medio de Resolución</span>
+                                    <span id="tmr-muestra-detalle" class="text-[11px] text-slate-300 group-hover:text-slate-600 block truncate transition-colors">Basado en 0 tickets resueltos</span>
+                                </div>
+                            </div>
+                            <span id="tmr-valor" class="text-base sm:text-lg font-extrabold text-white group-hover:text-navy-950 tracking-tight shrink-0 transition-colors">—</span>
+                        </div>
+
+                        <div id="sla-card" class="group p-3 sm:px-4 rounded-xl bg-navy-800 hover:bg-white text-white hover:text-navy-950 border border-slate-700/80 hover:border-white flex items-center justify-between gap-2 transition-all duration-200">
+                            <div class="flex items-center gap-2.5 min-w-0">
+                                <div id="sla-icon-box" class="w-8 h-8 rounded-lg bg-emerald-500/20 group-hover:bg-navy-900 border border-emerald-400/30 flex items-center justify-center text-emerald-400 shrink-0 transition-colors">
+                                    <i id="sla-icon" class="fa-solid fa-shield-check text-xs"></i>
+                                </div>
+                                <div class="min-w-0">
+                                    <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-300 group-hover:text-emerald-700 block truncate transition-colors">Cumplimiento de SLA</span>
+                                    <span id="sla-detalle" class="text-[11px] text-slate-300 group-hover:text-slate-600 block truncate transition-colors">Objetivos: Reclamo 24h · Queja 48h · Petición 72h</span>
+                                </div>
+                            </div>
+                            <span id="sla-valor" class="text-base sm:text-lg font-extrabold text-emerald-400 group-hover:text-emerald-700 tracking-tight shrink-0 transition-colors">—</span>
+                        </div>
+                    </div>
+                </div>
+
+                <div id="import-feedback" class="hidden p-3.5 rounded-xl text-xs font-medium border flex items-center justify-between gap-3">
+                    <span id="import-feedback-text"></span>
+                    <button type="button" onclick="ocultarAvisoImportacion()" class="text-current opacity-70 hover:opacity-100">
+                        <i class="fa-solid fa-xmark"></i>
+                    </button>
+                </div>
+
+                <!-- Filtro Rápido de SLA (Vencidos / Próximos a Vencer) -->
+                <div id="filtro-rapido-sla" aria-label="Filtro rápido de SLA" class="flex flex-wrap items-center gap-2 pt-1">
+                    <span class="text-[11px] font-bold text-slate-400 uppercase tracking-wider mr-1">SLA rápido:</span>
+
+                    <button type="button" id="sla-filtro-riesgo" onclick="alternarFiltroRapidoSLA('riesgo')"
+                            class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-rose-700 focus:text-rose-700 text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-fire text-rose-400 text-[11px]"></i>
+                        <span>Vencidos o por vencer</span>
+                        <span id="count-sla-riesgo" class="px-1.5 py-0.5 rounded-md bg-navy-900 border border-slate-700 text-[10px] font-extrabold text-cyan-300">0</span>
+                    </button>
+
+                    <button type="button" id="sla-filtro-por-vencer" onclick="alternarFiltroRapidoSLA('por_vencer')"
+                            class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-amber-700 focus:text-amber-700 text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-hourglass-half text-amber-400 text-[11px]"></i>
+                        <span>Próximos a vencer</span>
+                        <span id="count-sla-por-vencer" class="px-1.5 py-0.5 rounded-md bg-navy-900 border border-slate-700 text-[10px] font-extrabold text-cyan-300">0</span>
+                    </button>
+
+                    <button type="button" id="sla-filtro-vencido" onclick="alternarFiltroRapidoSLA('vencido')"
+                            class="px-3 py-1.5 rounded-lg bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-rose-700 focus:text-rose-700 text-xs font-semibold transition-all duration-200 inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-circle-exclamation text-rose-400 text-[11px]"></i>
+                        <span>Vencidos</span>
+                        <span id="count-sla-vencido" class="px-1.5 py-0.5 rounded-md bg-navy-900 border border-slate-700 text-[10px] font-extrabold text-cyan-300">0</span>
+                    </button>
+                </div>
+
+                <!-- Filtros por Tipo, Estado y Servicio -->
+                <div class="grid grid-cols-1 sm:grid-cols-4 gap-3 pt-1">
+                    <div class="group">
+                        <label for="filtro-tipo" class="block text-[11px] font-bold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1 transition-colors">Filtrar por Tipo</label>
+                        <select id="filtro-tipo" onchange="renderizarTicketsPQR()"
+                                class="w-full px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 text-xs font-semibold focus:outline-none transition-all duration-200 cursor-pointer">
+                            <option value="" class="bg-navy-900 text-white">Todos los tipos</option>
+                            <option value="Petición" class="bg-navy-900 text-white">Petición</option>
+                            <option value="Queja" class="bg-navy-900 text-white">Queja</option>
+                            <option value="Reclamo" class="bg-navy-900 text-white">Reclamo</option>
+                        </select>
+                    </div>
+                    <div class="group">
+                        <label for="filtro-estado" class="block text-[11px] font-bold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1 transition-colors">Filtrar por Estado</label>
+                        <select id="filtro-estado" onchange="renderizarTicketsPQR()"
+                                class="w-full px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 text-xs font-semibold focus:outline-none transition-all duration-200 cursor-pointer">
+                            <option value="" class="bg-navy-900 text-white">Todos los estados</option>
+                            <option value="Enviado" class="bg-navy-900 text-white">Enviado</option>
+                            <option value="En revisión" class="bg-navy-900 text-white">En revisión</option>
+                            <option value="Resuelto" class="bg-navy-900 text-white">Resuelto</option>
+                        </select>
+                    </div>
+                    <div class="group">
+                        <label for="filtro-servicio" class="block text-[11px] font-bold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1 transition-colors">Filtrar por Servicio</label>
+                        <select id="filtro-servicio" onchange="renderizarTicketsPQR()"
+                                class="w-full px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 text-xs font-semibold focus:outline-none transition-all duration-200 cursor-pointer">
+                            <option value="" class="bg-navy-900 text-white">Todos los servicios</option>
+                            <option value="Cámaras IP y Análogas" class="bg-navy-900 text-white">Cámaras IP y Análogas</option>
+                            <option value="Mantenimiento de Cómputo" class="bg-navy-900 text-white">Mantenimiento de Cómputo</option>
+                            <option value="Atención y Soporte General" class="bg-navy-900 text-white">Atención y Soporte General</option>
+                        </select>
+                    </div>
+                    <div class="flex items-end">
+                        <button type="button" id="btn-reset-filtros" onclick="limpiarFiltrosTicketsPQR()"
+                                class="w-full px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-xs font-semibold transition-all duration-200 inline-flex items-center justify-center gap-1.5">
+                            <i class="fa-solid fa-rotate-left text-xs text-cyan-400"></i>
+                            <span>Restablecer filtros</span>
+                        </button>
+                    </div>
+                </div>
+            </div>
+
+            <div id="tickets-pqr-vacio" class="group text-center py-10 px-4 rounded-xl bg-navy-800/80 hover:bg-white border border-dashed border-slate-600 hover:border-cyan-400 transition-all duration-200">
+                <i class="fa-regular fa-folder-open text-cyan-400 group-hover:text-navy-900 text-3xl mb-2 transition-colors"></i>
+                <p id="tickets-vacio-titulo" class="text-sm font-semibold text-white group-hover:text-navy-950 transition-colors">Aún no hay tickets PQR registrados en este equipo.</p>
+                <p id="tickets-vacio-detalle" class="text-xs text-slate-300 group-hover:text-slate-600 mt-1 transition-colors">Al enviar una solicitud desde el formulario PQR, aparecerá aquí con su número de radicado.</p>
+            </div>
+
+            <div id="tickets-pqr-lista" class="space-y-3.5"></div>
+        </section>
+    </div>
+    
+<!-- ==================== VENTANA MODAL DETALLE PQR ==================== -->
+<div id="pqr-detalle-modal" class="hidden fixed inset-0 z-[70] overflow-y-auto" aria-labelledby="pqr-modal-titulo" role="dialog" aria-modal="true">
+    <div onclick="cerrarModalDetallePQR()" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+        <div class="relative transform overflow-hidden rounded-2xl bg-navy-900 border border-slate-700/80 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-xl text-white">
+            <!-- Encabezado de la ventana -->
+            <div class="flex items-start justify-between gap-3 px-6 py-5 bg-navy-800/90 border-b border-slate-700/80">
+                <div class="space-y-1 min-w-0">
+                    <div class="flex flex-wrap items-center gap-2">
+                        <span id="pqr-modal-radicado" class="px-2.5 py-0.5 rounded-lg bg-cyan-500/20 border border-cyan-400/30 text-cyan-300 text-xs font-extrabold tracking-wide">PQR</span>
+                        <span id="pqr-modal-tipo" class="px-2.5 py-0.5 rounded-lg bg-navy-900 border border-slate-700 text-slate-200 text-xs font-bold">Tipo</span>
+                        <span id="pqr-modal-estado" class="px-2.5 py-0.5 rounded-lg text-xs font-bold">Estado</span>
+                    </div>
+                    <h3 id="pqr-modal-titulo" class="text-lg sm:text-xl font-extrabold text-white truncate">Asunto de la PQR</h3>
+                </div>
+
+                <button type="button" onclick="cerrarModalDetallePQR()" aria-label="Cerrar ventana"
+                        class="w-9 h-9 rounded-xl bg-navy-900 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-300 hover:text-navy-950 focus:text-navy-950 flex items-center justify-center transition-all shrink-0 cursor-pointer">
+                    <i class="fa-solid fa-xmark text-base"></i>
+                </button>
+            </div>
+
+            <!-- Cuerpo con información completa -->
+            <div class="p-6 space-y-4">
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3 text-xs">
+                    <div class="p-3 rounded-xl bg-navy-800/80 border border-slate-700/70">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Solicitante</span>
+                        <span id="pqr-modal-nombre" class="font-semibold text-white block truncate">—</span>
+                        <span id="pqr-modal-contacto" class="text-cyan-300 block truncate mt-0.5">—</span>
+                    </div>
+                    <div class="p-3 rounded-xl bg-navy-800/80 border border-slate-700/70">
+                        <span class="block text-[10px] font-bold uppercase tracking-wider text-slate-400 mb-0.5">Servicio y Registro</span>
+                        <span id="pqr-modal-servicio" class="font-semibold text-white block truncate">—</span>
+                        <span id="pqr-modal-fecha" class="text-slate-300 block truncate mt-0.5">—</span>
+                    </div>
+                </div>
+
+                <div class="rounded-xl bg-navy-800/80 border border-slate-700/70 p-4">
+                    <span class="block text-[10px] font-bold uppercase tracking-wider text-cyan-400 mb-1.5">Descripción Detallada</span>
+                    <p id="pqr-modal-mensaje" class="text-sm text-slate-200 whitespace-pre-line leading-relaxed">—</p>
+                </div>
+
+                <div id="pqr-modal-cierre-info" class="hidden rounded-xl bg-emerald-500/10 border border-emerald-500/30 px-4 py-2.5 text-xs text-emerald-300 flex items-center gap-2">
+                    <i class="fa-solid fa-circle-check text-emerald-400"></i>
+                    <span id="pqr-modal-fecha-cierre">Ticket cerrado</span>
+                </div>
+            </div>
+
+            <!-- Pie de la ventana con Botón de Cerrado -->
+            <div class="px-6 py-4 bg-navy-800/70 border-t border-slate-700/80 flex flex-col-reverse sm:flex-row sm:items-center sm:justify-between gap-3">
+                <button type="button" onclick="cerrarModalDetallePQR()"
+                        class="w-full sm:w-auto px-4 py-2.5 rounded-xl bg-navy-900 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-xs font-bold transition-all cursor-pointer">
+                    Cerrar ventana
+                </button>
+
+                <button type="button" id="pqr-modal-btn-cerrar" onclick="confirmarCerradoDesdeModal()"
+                        class="w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 text-xs font-extrabold shadow-lg shadow-cyan-500/20 transition-all inline-flex items-center justify-center gap-2 cursor-pointer">
+                    <i id="pqr-modal-btn-icono" class="fa-solid fa-circle-check"></i>
+                    <span id="pqr-modal-btn-texto">Marcar como Cerrada</span>
+                </button>
+            </div>
+        </div>
+    </div>
+</div>
+</main>
+
+<!-- ==================== BURBUJA FLOTANTE (COTIZACIÓN / CONTACTO) ==================== -->
+<div id="burbuja-flotante-kyg" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
+    <!-- Panel desplegable de acciones rápidas -->
+    <div id="burbuja-panel-kyg"
+         class="hidden w-72 rounded-2xl bg-navy-900/95 backdrop-blur-md border border-slate-700/80 shadow-2xl p-4 space-y-2.5 text-white transition-all">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
+            <div>
+                <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">INSTALACIONES KYG</p>
+                <p class="text-[11px] text-slate-400">Cotizaciones, CCTV y Soporte IT</p>
+            </div>
+            <button type="button" onclick="toggleBurbujaKYG(false)" aria-label="Cerrar menú flotante"
+                    class="w-7 h-7 rounded-lg bg-navy-800 hover:bg-white text-slate-300 hover:text-navy-950 flex items-center justify-center text-xs transition-colors">
+                <i class="fa-solid fa-xmark"></i>
+            </button>
+        </div>
+
+        <a href="solicitud.html" onclick="toggleBurbujaKYG(false)"
+           class="w-full px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-white hover:text-navy-950 focus:text-navy-950 text-xs font-bold flex items-center justify-between transition-all duration-200 group">
+            <span class="flex items-center gap-2.5">
+                <i class="fa-solid fa-file-invoice-dollar text-cyan-400 group-hover:text-navy-950 transition-colors"></i>
+                <span>Solicitud</span>
+            </span>
+            <i class="fa-solid fa-arrow-up text-[10px] opacity-70"></i>
+        </a>
+
+        <a href="https://wa.me/50766846175?text=Hola%20INSTALACIONES%20KYG%2C%20deseo%20solicitar%20una%20cotizaci%C3%B3n."
+           target="_blank" rel="noopener noreferrer"
+           class="w-full px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-white hover:text-navy-950 focus:text-navy-950 text-xs font-bold flex items-center justify-between transition-all duration-200 group">
+            <span class="flex items-center gap-2.5">
+                <i class="fa-brands fa-whatsapp text-emerald-400 group-hover:text-emerald-600 text-sm transition-colors"></i>
+                <span>WhatsApp</span>
+            </span>
+            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70"></i>
+        </a>
+
+        <div class="grid grid-cols-2 gap-2 pt-0.5">
+            <button type="button" onclick="copiarDatoBurbujaKYG('+507 6684-6175', this)"
+                    class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-200">
+                <i class="fa-regular fa-copy text-cyan-400"></i>
+                <span>Copiar Tel.</span>
+            </button>
+            <a href="pqr.html"
+               class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-200">
+                <i class="fa-solid fa-clipboard-question text-cyan-400"></i>
+                <span>Centro PQR</span>
+            </a>
+        </div>
+    </div>
+
+    <!-- Botón principal flotante -->
+    <button type="button" id="btn-burbuja-kyg" onclick="toggleBurbujaKYG()" aria-expanded="false" aria-controls="burbuja-panel-kyg"
+            class="h-14 px-5 rounded-full bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-2xl shadow-cyan-500/30 hover:shadow-white/30 border border-cyan-300/60 hover:border-white flex items-center gap-2.5 transition-all duration-200 hover:scale-105 cursor-pointer">
+        <i id="icono-burbuja-kyg" class="fa-solid fa-comment-dollar text-lg"></i>
+        <span>Solicitud</span>
+    </button>
+</div>
+
+<!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white">INSTALACIONES <span class="text-cyan-400">KYG</span></span>
+                <span>•</span>
+                <span>Cámaras de Seguridad y Soporte Técnico</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <span>Celular +507 6684-6175</span>
+                <span>•</span>
+                <span>Email instalacioneskyg@gmail.com</span>
+            </div>
+        </div>
+    </footer>
+
+<!-- ==================== SCRIPTS ==================== -->
+    <script>
+/////Inicio de session y contraseña/////
+     (() => {
+    const STORAGE_KEY_SESSION = 'kyg_session_user';
+    const STORAGE_KEY_USERS = 'kyg_registered_users';
+
+    const ADMIN_EMAILS = [
+        'instalacioneskyg@gmail.com'
+    ];
+
+    const ADMIN_DEFAULT_PASSWORDS = {
+        'instalacioneskyg@gmail.com': 'AdminKYG2026!'
+    };
+
+    function esUsuarioAdmin(usuario) {
+        if (!usuario) return false;
+        if (usuario.role === 'admin' || usuario.isAdmin === true) return true;
+        return ADMIN_EMAILS.includes((usuario.email || '').trim().toLowerCase());
+    }
+
+    async function hashPassword(texto) {
+        const valor = String(texto ?? '');
+        if (window.crypto && window.crypto.subtle) {
+            const bytes = new TextEncoder().encode(valor);
+            const digest = await crypto.subtle.digest('SHA-256', bytes);
+            return Array.from(new Uint8Array(digest))
+                .map((b) => b.toString(16).padStart(2, '0'))
+                .join('');
+        }
+        return btoa(unescape(encodeURIComponent(valor)));
+    }
+
+    function obtenerUsuariosRegistrados() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_USERS);
+            const lista = raw ? JSON.parse(raw) : [];
+            return Array.isArray(lista) ? lista : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function guardarUsuariosRegistrados(lista) {
+        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(lista));
+    }
+
+    function guardarSesionActiva(sesion) {
+        localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesion));
+        sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesion));
+    }
+
+    function obtenerSesionActiva() {
+        const raw = localStorage.getItem(STORAGE_KEY_SESSION) || sessionStorage.getItem(STORAGE_KEY_SESSION);
+        if (!raw) return null;
+        try {
+            const parsed = JSON.parse(raw);
+            if (parsed && parsed.email) {
+                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(parsed));
+                return parsed;
+            }
+            return null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    // Menú móvil y dropdowns de contacto
+    const mobileMenuBtn = document.getElementById('mobile-menu-btn');
+    const mobileMenu = document.getElementById('mobile-menu');
+    mobileMenuBtn?.addEventListener('click', () => {
+        mobileMenu?.classList.toggle('hidden');
+    });
+    document.querySelectorAll('.mobile-link').forEach((link) => {
+        link.addEventListener('click', () => mobileMenu?.classList.add('hidden'));
+    });
+
+    function toggleContactoDesktop(event) {
+        event?.stopPropagation();
+        const dropdown = document.getElementById('contacto-dropdown-desktop');
+        const chevron = document.getElementById('contacto-chevron-desktop');
+        const btn = document.getElementById('btn-contacto-desktop');
+        const isHidden = dropdown?.classList.contains('hidden');
+        document.getElementById('user-dropdown')?.classList.add('hidden');
+        dropdown?.classList.toggle('hidden', !isHidden);
+        chevron?.classList.toggle('rotate-180', Boolean(isHidden));
+        btn?.setAttribute('aria-expanded', String(Boolean(isHidden)));
+    }
+
+    function toggleContactoMobile() {
+        const panel = document.getElementById('contacto-panel-mobile');
+        const chevron = document.getElementById('contacto-chevron-mobile');
+        const btn = document.getElementById('btn-contacto-mobile');
+        const isHidden = panel?.classList.contains('hidden');
+        panel?.classList.toggle('hidden', !isHidden);
+        chevron?.classList.toggle('rotate-180', Boolean(isHidden));
+        btn?.setAttribute('aria-expanded', String(Boolean(isHidden)));
+    }
+
+    function copiarDatoContacto(texto, btnEl) {
+        navigator.clipboard?.writeText(texto).catch(() => {});
+        const icon = btnEl?.querySelector('i');
+        if (icon) {
+            icon.className = 'fa-solid fa-check text-xs text-emerald-400';
+            setTimeout(() => {
+                icon.className = 'fa-regular fa-copy text-xs';
+            }, 1500);
+        }
+    }
+
+    document.addEventListener('click', (e) => {
+        const contactMenu = document.getElementById('contact-menu-desktop');
+        if (contactMenu && !contactMenu.contains(e.target)) {
+            document.getElementById('contacto-dropdown-desktop')?.classList.add('hidden');
+            document.getElementById('contacto-chevron-desktop')?.classList.remove('rotate-180');
+            document.getElementById('btn-contacto-desktop')?.setAttribute('aria-expanded', 'false');
+        }
+        const userMenu = document.getElementById('user-menu-desktop');
+        if (userMenu && !userMenu.contains(e.target)) {
+            document.getElementById('user-dropdown')?.classList.add('hidden');
+        }
+    });
+
+    function abrirModalAuth(tab = 'login') {
+        document.getElementById('auth-modal')?.classList.remove('hidden');
+        document.getElementById('auth-alert')?.classList.add('hidden');
+        cambiarTabAuth(tab);
+    }
+
+    function cerrarModalAuth() {
+        document.getElementById('auth-modal')?.classList.add('hidden');
+    }
+
+    function cambiarTabAuth(tab) {
+        const tabLogin = document.getElementById('tab-login');
+        const tabRegister = document.getElementById('tab-register');
+        const formLogin = document.getElementById('form-login');
+        const formRegister = document.getElementById('form-register');
+
+        if (tab === 'login') {
+            if (tabLogin) tabLogin.className = 'py-2 text-sm font-bold rounded-lg bg-cyan-500 text-navy-950 transition-all';
+            if (tabRegister) tabRegister.className = 'py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition-all';
+            formLogin?.classList.remove('hidden');
+            formRegister?.classList.add('hidden');
+        } else {
+            if (tabRegister) tabRegister.className = 'py-2 text-sm font-bold rounded-lg bg-cyan-500 text-navy-950 transition-all';
+            if (tabLogin) tabLogin.className = 'py-2 text-sm font-semibold rounded-lg text-slate-400 hover:text-white transition-all';
+            formRegister?.classList.remove('hidden');
+            formLogin?.classList.add('hidden');
+        }
+    }
+
+    function autocompletarDemoAdmin() {
+        const emailInput = document.getElementById('login-email');
+        const passInput = document.getElementById('login-password');
+        if (emailInput) emailInput.value = 'instalacioneskyg@gmail.com';
+        if (passInput) passInput.value = 'AdminKYG2026!';
+    }
+
+    function mostrarAlertaAuth(mensaje, tipo = 'info') {
+        const alertBox = document.getElementById('auth-alert');
+        if (!alertBox) return;
+        alertBox.classList.remove(
+            'hidden',
+            'bg-emerald-500/15', 'text-emerald-300', 'border-emerald-500/40',
+            'bg-rose-500/15', 'text-rose-300', 'border-rose-500/40',
+            'bg-cyan-500/15', 'text-cyan-300', 'border-cyan-500/40',
+            'border'
+        );
+        if (tipo === 'success') {
+            alertBox.classList.add('bg-emerald-500/15', 'text-emerald-300', 'border', 'border-emerald-500/40');
+        } else if (tipo === 'error') {
+            alertBox.classList.add('bg-rose-500/15', 'text-rose-300', 'border', 'border-rose-500/40');
+        } else {
+            alertBox.classList.add('bg-cyan-500/15', 'text-cyan-300', 'border', 'border-cyan-500/40');
+        }
+        alertBox.innerHTML = `<i class="fa-solid fa-circle-info"></i><span>${mensaje}</span>`;
+    }
+
+    function togglePasswordVisibility(inputId, btnEl) {
+        const input = document.getElementById(inputId);
+        const icon = btnEl?.querySelector('i');
+        if (!input) return;
+        if (input.type === 'password') {
+            input.type = 'text';
+            if (icon) icon.className = 'fa-solid fa-eye-slash';
+        } else {
+            input.type = 'password';
+            if (icon) icon.className = 'fa-solid fa-eye';
+        }
+    }
+
+    async function recuperarPassword() {
+        const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+        if (!email) {
+            mostrarAlertaAuth('Ingresa tu correo electrónico para enviar las instrucciones.', 'info');
+            return;
+        }
+
+        const usuarios = obtenerUsuariosRegistrados();
+        const idx = usuarios.findIndex((u) => (u.email || '').toLowerCase() === email);
+        if (idx === -1 && !ADMIN_EMAILS.includes(email)) {
+            mostrarAlertaAuth('Ese correo no está registrado en este navegador.', 'error');
+            return;
+        }
+
+        const claveTemporal = `KYG-${Math.floor(100000 + Math.random() * 900000)}`;
+        const passwordHash = await hashPassword(claveTemporal);
+
+        if (idx >= 0) {
+            usuarios[idx].passwordHash = passwordHash;
+            guardarUsuariosRegistrados(usuarios);
+        } else {
+            usuarios.push({
+                name: 'Admin',
+                email,
+                role: 'admin',
+                isAdmin: true,
+                passwordHash
+            });
+            guardarUsuariosRegistrados(usuarios);
+        }
+
+        const passInput = document.getElementById('login-password');
+        if (passInput) {
+            passInput.value = claveTemporal;
+            passInput.type = 'text';
+        }
+        mostrarAlertaAuth(`Contraseña temporal generada: ${claveTemporal}. Pulsa iniciar sesión.`, 'success');
+    }
+
+    async function procesarLogin(event) {
+        event?.preventDefault();
+        event?.stopPropagation();
+
+        const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+        const password = document.getElementById('login-password')?.value || '';
+
+        if (!email || !password) {
+            mostrarAlertaAuth('Completa tu correo electrónico y contraseña.', 'error');
+            return;
+        }
+
+        const usuariosGuardados = obtenerUsuariosRegistrados();
+        const encontrado = usuariosGuardados.find((u) => (u.email || '').toLowerCase() === email);
+        const isAdminEmail = ADMIN_EMAILS.includes(email);
+        const hashIngresado = await hashPassword(password);
+
+        // Si el usuario está registrado, exigir que su contraseña coincida
+        if (encontrado) {
+            if (encontrado.passwordHash) {
+                if (encontrado.passwordHash !== hashIngresado) {
+                    mostrarAlertaAuth('Contraseña incorrecta para esta cuenta registrada.', 'error');
+                    document.getElementById('login-password')?.focus();
+                    return;
+                }
+            } else if (isAdminEmail && ADMIN_DEFAULT_PASSWORDS[email] && password !== ADMIN_DEFAULT_PASSWORDS[email]) {
+                mostrarAlertaAuth('Contraseña incorrecta para la cuenta administradora.', 'error');
+                document.getElementById('login-password')?.focus();
+                return;
+            } else {
+                // Cuentas antiguas sin hash guardado: registrar su contraseña en el primer acceso válido
+                encontrado.passwordHash = hashIngresado;
+                guardarUsuariosRegistrados(usuariosGuardados);
+            }
+        } else if (isAdminEmail) {
+            const claveAdminEsperada = ADMIN_DEFAULT_PASSWORDS[email] || 'AdminKYG2026!';
+            if (password !== claveAdminEsperada) {
+                mostrarAlertaAuth('Contraseña incorrecta para la cuenta administradora.', 'error');
+                document.getElementById('login-password')?.focus();
+                return;
+            }
+        } else {
+            mostrarAlertaAuth('No encontramos una cuenta registrada con ese correo. Crea una cuenta primero.', 'error');
+            return;
+        }
+
+        const nombreMostrar = encontrado?.name || (isAdminEmail ? 'Admin' : email.split('@')[0]);
+        const sesion = {
+            name: nombreMostrar,
+            email,
+            role: (encontrado?.role === 'admin' || isAdminEmail) ? 'admin' : 'user',
+            isAdmin: Boolean(encontrado?.isAdmin || isAdminEmail),
+            loginAt: new Date().toISOString()
+        };
+
+        guardarSesionActiva(sesion);
+        actualizarUIUsuario(sesion);
+        cerrarModalAuth();
+
+        if (esUsuarioAdmin(sesion)) {
+            window.location.href = 'index.html';
+        }
+    }
+
+    async function procesarRegistro(event) {
+        event?.preventDefault();
+        event?.stopPropagation();
+
+        const name = (document.getElementById('reg-name')?.value || '').trim();
+        const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
+        const password = document.getElementById('reg-password')?.value || '';
+
+        if (!name || !email) {
+            mostrarAlertaAuth('Completa tu nombre y correo electrónico.', 'error');
+            return;
+        }
+        if (password.length < 8) {
+            mostrarAlertaAuth('La contraseña debe tener al menos 8 caracteres.', 'error');
+            return;
+        }
+
+        const usuariosGuardados = obtenerUsuariosRegistrados();
+        const isAdminEmail = ADMIN_EMAILS.includes(email);
+        const passwordHash = await hashPassword(password);
+
+        const nuevoUsuario = {
+            name,
+            email,
+            role: isAdminEmail ? 'admin' : 'user',
+            isAdmin: isAdminEmail,
+            passwordHash
+        };
+
+        const idx = usuariosGuardados.findIndex((u) => (u.email || '').toLowerCase() === email);
+        if (idx >= 0) {
+            usuariosGuardados[idx] = { ...usuariosGuardados[idx], ...nuevoUsuario };
+        } else {
+            usuariosGuardados.push(nuevoUsuario);
+        }
+        guardarUsuariosRegistrados(usuariosGuardados);
+
+        const sesion = {
+            name,
+            email,
+            role: nuevoUsuario.role,
+            isAdmin: nuevoUsuario.isAdmin,
+            loginAt: new Date().toISOString()
+        };
+
+        guardarSesionActiva(sesion);
+        mostrarAlertaAuth('Cuenta creada correctamente. Iniciando sesión...', 'success');
+
+        setTimeout(() => {
+            actualizarUIUsuario(sesion);
+            cerrarModalAuth();
+            if (esUsuarioAdmin(sesion)) {
+                window.location.href = 'index.html';
+            }
+        }, 400);
+    }
+
+    function toggleDropdownUsuario() {
+        document.getElementById('contacto-dropdown-desktop')?.classList.add('hidden');
+        document.getElementById('user-dropdown')?.classList.toggle('hidden');
+    }
+
+    function cerrarSesion() {
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+        actualizarUIUsuario(null);
+        document.getElementById('user-dropdown')?.classList.add('hidden');
+    }
+
+    window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY_SESSION) {
+            if (!event.newValue) {
+                actualizarUIUsuario(null);
+                return;
+            }
+            try {
+                actualizarUIUsuario(JSON.parse(event.newValue));
+            } catch (_) {
+                actualizarUIUsuario(null);
+            }
+        }
+    });
+
+    function actualizarUIUsuario(sesion) {
+        const btnLoginDesktop = document.getElementById('btn-open-login-desktop');
+        const userMenuDesktop = document.getElementById('user-menu-desktop');
+        const mobileLoggedOut = document.getElementById('mobile-auth-logged-out');
+        const mobileLoggedIn = document.getElementById('mobile-auth-logged-in');
+        const adminPqrDesktop = document.getElementById('admin-pqr-link-desktop');
+        const adminPqrMobile = document.getElementById('admin-pqr-link-mobile');
+        const adminBadgeDesktop = document.getElementById('admin-badge-desktop');
+        const adminBadgeMobile = document.getElementById('admin-badge-mobile');
+
+        if (sesion && sesion.email) {
+            const inicial = (sesion.name || sesion.email).charAt(0).toUpperCase();
+            const isAdmin = esUsuarioAdmin(sesion);
+
+            btnLoginDesktop?.classList.add('hidden');
+            userMenuDesktop?.classList.remove('hidden');
+
+            const avatarEl = document.getElementById('user-avatar-desktop');
+            const nameDeskEl = document.getElementById('user-name-desktop');
+            const emailDeskEl = document.getElementById('user-email-desktop');
+            if (avatarEl) avatarEl.textContent = inicial;
+            if (nameDeskEl) nameDeskEl.textContent = sesion.name || 'Cliente';
+            if (emailDeskEl) emailDeskEl.textContent = sesion.email;
+
+            mobileLoggedOut?.classList.add('hidden');
+            mobileLoggedIn?.classList.remove('hidden');
+            const nameMobEl = document.getElementById('user-name-mobile');
+            const emailMobEl = document.getElementById('user-email-mobile');
+            if (nameMobEl) nameMobEl.textContent = sesion.name || 'Cliente';
+            if (emailMobEl) emailMobEl.textContent = sesion.email;
+
+            adminPqrDesktop?.classList.toggle('hidden', !isAdmin);
+            adminPqrDesktop?.classList.toggle('flex', isAdmin);
+            adminPqrMobile?.classList.toggle('hidden', !isAdmin);
+            adminPqrMobile?.classList.toggle('flex', isAdmin);
+            adminBadgeDesktop?.classList.toggle('hidden', !isAdmin);
+            adminBadgeMobile?.classList.toggle('hidden', !isAdmin);
+        } else {
+            btnLoginDesktop?.classList.remove('hidden');
+            userMenuDesktop?.classList.add('hidden');
+            mobileLoggedOut?.classList.remove('hidden');
+            mobileLoggedIn?.classList.add('hidden');
+
+            adminPqrDesktop?.classList.add('hidden');
+            adminPqrDesktop?.classList.remove('flex');
+            adminPqrMobile?.classList.add('hidden');
+            adminPqrMobile?.classList.remove('flex');
+            adminBadgeDesktop?.classList.add('hidden');
+            adminBadgeMobile?.classList.add('hidden');
+        }
+    }
+
+    // Exponer funciones al ámbito global para los atributos HTML (onclick / onsubmit)
+    window.toggleContactoDesktop = toggleContactoDesktop;
+    window.toggleContactoMobile = toggleContactoMobile;
+    window.copiarDatoContacto = copiarDatoContacto;
+    window.abrirModalAuth = abrirModalAuth;
+    window.cerrarModalAuth = cerrarModalAuth;
+    window.cambiarTabAuth = cambiarTabAuth;
+    window.autocompletarDemoAdmin = autocompletarDemoAdmin;
+    window.mostrarAlertaAuth = mostrarAlertaAuth;
+    window.togglePasswordVisibility = togglePasswordVisibility;
+    window.recuperarPassword = recuperarPassword;
+    window.procesarLogin = procesarLogin;
+    window.procesarRegistro = procesarRegistro;
+    window.toggleDropdownUsuario = toggleDropdownUsuario;
+    window.cerrarSesion = cerrarSesion;
+    window.actualizarUIUsuario = actualizarUIUsuario;
+    window.esUsuarioAdmin = esUsuarioAdmin;
+
+    actualizarUIUsuario(obtenerSesionActiva());
+})();
+
+/////---------------------Burbuja flotante-----------------------/////
+(() => {
+    function toggleBurbujaKYG(forzarEstado) {
+        const panel = document.getElementById("burbuja-panel-kyg");
+        const boton = document.getElementById("btn-burbuja-kyg");
+        const icono = document.getElementById("icono-burbuja-kyg");
+        if (!panel || !boton) return;
+
+        const abrir = typeof forzarEstado === "boolean"
+            ? forzarEstado
+            : panel.classList.contains("hidden");
+
+        panel.classList.toggle("hidden", !abrir);
+        boton.setAttribute("aria-expanded", String(abrir));
+
+        if (icono) {
+            icono.className = abrir
+                ? "fa-solid fa-xmark text-lg"
+                : "fa-solid fa-comment-dollar text-lg";
+        }
+    }
+
+    async function copiarTextoSeguro(texto) {
+        const valor = String(texto ?? "");
+        if (!valor) return false;
+
+        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+            try {
+                await navigator.clipboard.writeText(valor);
+                return true;
+            } catch (_) {
+                // Continúa al método de respaldo
+            }
+        }
+
+        try {
+            const area = document.createElement("textarea");
+            area.value = valor;
+            area.setAttribute("readonly", "");
+            area.style.position = "fixed";
+            area.style.opacity = "0";
+            area.style.pointerEvents = "none";
+            document.body.appendChild(area);
+            area.select();
+            area.setSelectionRange(0, area.value.length);
+            const copiado = document.execCommand("copy");
+            area.remove();
+            return Boolean(copiado);
+        } catch (_) {
+            return false;
+        }
+    }
+
+    async function copiarDatoBurbujaKYG(texto, btnEl) {
+        const ok = await copiarTextoSeguro(texto);
+        if (!btnEl) return;
+
+        if (btnEl._kygCopyTimer) {
+            clearTimeout(btnEl._kygCopyTimer);
+        }
+
+        if (!btnEl.dataset.kygOriginalHtml) {
+            btnEl.dataset.kygOriginalHtml = btnEl.innerHTML;
+        }
+
+        btnEl.innerHTML = ok
+            ? `<i class="fa-solid fa-check text-emerald-600"></i><span>¡Copiado!</span>`
+            : `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i><span>No copiado</span>`;
+
+        btnEl._kygCopyTimer = setTimeout(() => {
+            btnEl.innerHTML = btnEl.dataset.kygOriginalHtml;
+            delete btnEl._kygCopyTimer;
+        }, 1500);
+    }
+
+    document.addEventListener("click", (e) => {
+        const contenedor = document.getElementById("burbuja-flotante-kyg");
+        const panel = document.getElementById("burbuja-panel-kyg");
+        if (!contenedor || !panel || panel.classList.contains("hidden")) return;
+
+        const ruta = typeof e.composedPath === "function" ? e.composedPath() : [];
+        const clicDentro = ruta.includes(contenedor) || contenedor.contains(e.target);
+        if (!clicDentro) {
+            toggleBurbujaKYG(false);
+        }
+    });
+
+    document.addEventListener("keydown", (e) => {
+        if (e.key !== "Escape") return;
+        const panel = document.getElementById("burbuja-panel-kyg");
+        if (panel && !panel.classList.contains("hidden")) {
+            toggleBurbujaKYG(false);
+            document.getElementById("btn-burbuja-kyg")?.focus();
+        }
+    });
+
+    window.toggleBurbujaKYG = toggleBurbujaKYG;
+    window.copiarDatoBurbujaKYG = copiarDatoBurbujaKYG;
+})();
+
+/////----------------------Recibido de PQR------------------------/////
+(() => {
+    const STORAGE_KEY_PQR_TICKETS = 'kyg_pqr_tickets';
+    const STORAGE_KEY_SYNC = 'kyg_pqr_last_sync';
+
+    function escapeHTML(valor) {
+        return String(valor ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escapeJSString(valor) {
+        return String(valor ?? '')
+            .replace(/\\/g, '\\\\')
+            .replace(/'/g, "\\'");
+    }
+
+    function normalizarEstado(estado) {
+        if (estado === 'En revisión' || estado === 'Resuelto' || estado === 'Enviado') {
+            return estado;
+        }
+        if (estado === 'Cerrado') return 'Resuelto';
+        return 'Enviado';
+    }
+
+    function cargarTicketsDesdeAlmacenamiento() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_PQR_TICKETS);
+            const tickets = raw ? JSON.parse(raw) : [];
+            if (!Array.isArray(tickets)) return [];
+            return tickets.map((t, idx) => ({
+                ...t,
+                radicado: String(t?.radicado || t?.numero || t?.id || `PQR-${idx + 1}`).trim(),
+                estado: normalizarEstado(t?.estado)
+            }));
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function guardarTicketsEnAlmacenamiento(tickets) {
+        localStorage.setItem(STORAGE_KEY_PQR_TICKETS, JSON.stringify(tickets));
+        localStorage.setItem(STORAGE_KEY_SYNC, String(Date.now()));
+    }
+
+    function actualizarContadores(tickets) {
+        const setTexto = (id, val) => {
+            const el = document.getElementById(id);
+            if (el) el.textContent = String(val);
+        };
+
+        setTexto('tickets-pqr-count', tickets.length);
+
+        setTexto('count-estado-enviado', tickets.filter(t => t.estado === 'Enviado').length);
+        setTexto('count-estado-revision', tickets.filter(t => t.estado === 'En revisión').length);
+        setTexto('count-estado-resuelto', tickets.filter(t => t.estado === 'Resuelto').length);
+
+        setTexto('count-tipo-peticion', tickets.filter(t => t.tipo === 'Petición').length);
+        setTexto('count-tipo-queja', tickets.filter(t => t.tipo === 'Queja').length);
+        setTexto('count-tipo-reclamo', tickets.filter(t => t.tipo === 'Reclamo').length);
+
+        setTexto('count-servicio-camaras', tickets.filter(t => t.servicio === 'Cámaras IP y Análogas').length);
+        setTexto('count-servicio-mantenimiento', tickets.filter(t => t.servicio === 'Mantenimiento de Cómputo').length);
+        setTexto('count-servicio-soporte', tickets.filter(t => t.servicio === 'Atención y Soporte General').length);
+    }
+
+    function renderizarTicketsPQR() {
+        const tickets = cargarTicketsDesdeAlmacenamiento();
+        actualizarContadores(tickets);
+
+        const vacio = document.getElementById('tickets-pqr-vacio');
+        const vacioTitulo = document.getElementById('tickets-vacio-titulo');
+        const vacioDetalle = document.getElementById('tickets-vacio-detalle');
+        const lista = document.getElementById('tickets-pqr-lista');
+        if (!lista) return;
+
+        const busqueda = (document.getElementById('tickets-buscar')?.value || '').trim().toLowerCase();
+        const filtroTipo = document.getElementById('filtro-tipo')?.value || '';
+        const filtroEstado = document.getElementById('filtro-estado')?.value || '';
+        const filtroServicio = document.getElementById('filtro-servicio')?.value || '';
+
+        const hayFiltrosActivos = Boolean(busqueda || filtroTipo || filtroEstado || filtroServicio);
+
+        const filtrados = tickets.filter((t) => {
+            const radicado = String(t.radicado || '').toLowerCase();
+            const asunto = String(t.asunto || '').toLowerCase();
+            const nombre = String(t.nombre || t.cliente || '').toLowerCase();
+            const correo = String(t.correo || '').toLowerCase();
+            const telefono = String(t.telefono || '').toLowerCase();
+            const msg = String(t.mensaje || t.descripcion || '').toLowerCase();
+            const obs = String(t.observacion || t.observaciones || '').toLowerCase();
+
+            const pasaBusqueda = !busqueda ||
+                radicado.includes(busqueda) ||
+                asunto.includes(busqueda) ||
+                nombre.includes(busqueda) ||
+                correo.includes(busqueda) ||
+                telefono.includes(busqueda) ||
+                msg.includes(busqueda) ||
+                obs.includes(busqueda);
+
+            const pasaTipo = !filtroTipo || t.tipo === filtroTipo;
+            const pasaEstado = !filtroEstado || t.estado === filtroEstado;
+            const pasaServicio = !filtroServicio || t.servicio === filtroServicio;
+
+            return pasaBusqueda && pasaTipo && pasaEstado && pasaServicio;
+        });
+
+        if (filtrados.length === 0) {
+            vacio?.classList.remove('hidden');
+            if (vacioTitulo && vacioDetalle) {
+                if (tickets.length > 0 && hayFiltrosActivos) {
+                    vacioTitulo.textContent = 'No se encontraron tickets PQR con los filtros seleccionados.';
+                    vacioDetalle.textContent = 'Ajusta la búsqueda o restablece los filtros para ver los tickets registrados.';
+                } else {
+                    vacioTitulo.textContent = 'Aún no hay tickets PQR registrados en este equipo.';
+                    vacioDetalle.textContent = 'Al enviar una solicitud desde el formulario PQR, aparecerá aquí con su número de radicado.';
+                }
+            }
+            lista.innerHTML = '';
+            return;
+        }
+
+        vacio?.classList.add('hidden');
+        const radicadoDestacado = (new URLSearchParams(window.location.search).get('radicado') || '').trim();
+
+        lista.innerHTML = filtrados.map((t) => {
+            const rad = t.radicado || 'PQR';
+            const radJS = escapeJSString(rad);
+            const esDestacado = Boolean(radicadoDestacado && rad === radicadoDestacado);
+            const fechaMs = t.fechaCreacion ? Date.parse(t.fechaCreacion) : NaN;
+            const fechaFormateada = Number.isFinite(fechaMs)
+                ? new Date(fechaMs).toLocaleString('es-PA', { dateStyle: 'medium', timeStyle: 'short' })
+                : '';
+
+            const solicitante = String(t.nombre || t.cliente || '').trim();
+            const correo = String(t.correo || '').trim();
+            const telefono = String(t.telefono || '').trim();
+            const observacion = String(t.observacion || t.observaciones || '').trim();
+
+            return `
+                <article class="group rounded-2xl bg-navy-800 hover:bg-white border ${esDestacado ? 'border-cyan-400 ring-2 ring-cyan-400/30' : 'border-slate-700/80 hover:border-white'} p-5 text-white hover:text-navy-950 transition-all duration-200">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/80 group-hover:border-slate-200">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-cyan-500/20 group-hover:bg-navy-900 text-cyan-300 text-xs font-extrabold tracking-wide">${escapeHTML(rad)}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-900 group-hover:bg-slate-100 text-slate-200 group-hover:text-navy-950 text-xs font-bold">${escapeHTML(t.tipo || 'Petición')}</span>
+                            <span class="text-xs font-semibold text-cyan-300 group-hover:text-cyan-700">${escapeHTML(t.servicio || '')}</span>
+                        </div>
+                        <div class="flex flex-wrap items-center gap-2">
+                            ${fechaFormateada ? `<span class="text-[11px] text-slate-400 group-hover:text-slate-600">${escapeHTML(fechaFormateada)}</span>` : ''}
+                            <select aria-label="Estado de ${escapeHTML(rad)}"
+                                    onchange="cambiarEstadoTicketPQR('${radJS}', this.value)"
+                                    class="px-2.5 py-1 rounded-lg bg-navy-900 group-hover:bg-slate-100 border border-slate-600 group-hover:border-slate-300 text-white group-hover:text-navy-950 text-xs font-bold focus:outline-none cursor-pointer">
+                                <option value="Enviado" ${t.estado === 'Enviado' ? 'selected' : ''}>Enviado</option>
+                                <option value="En revisión" ${t.estado === 'En revisión' ? 'selected' : ''}>En revisión</option>
+                                <option value="Resuelto" ${t.estado === 'Resuelto' ? 'selected' : ''}>Resuelto</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-navy-950 mb-1">${escapeHTML(t.asunto || 'Sin asunto')}</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 group-hover:text-slate-700 whitespace-pre-line mb-3">${escapeHTML(t.mensaje || t.descripcion || '')}</p>
+
+                    ${observacion ? `
+                        <div class="mb-3 px-3.5 py-2 rounded-xl bg-navy-900/90 group-hover:bg-slate-100 border border-cyan-500/30 group-hover:border-slate-300 text-xs">
+                            <span class="font-bold text-cyan-400 group-hover:text-cyan-700 mr-1">Observación:</span>
+                            <span class="text-slate-200 group-hover:text-navy-950">${escapeHTML(observacion)}</span>
+                        </div>
+                    ` : ''}
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 group-hover:text-slate-600">
+                        <span>
+                            ${(solicitante || correo) ? `<i class="fa-regular fa-user mr-1"></i>${escapeHTML(solicitante)}${correo ? ` (${escapeHTML(correo)})` : ''}` : ''}
+                        </span>
+                        <span>
+                            ${telefono ? `<i class="fa-solid fa-phone mr-1"></i>${escapeHTML(telefono)}` : ''}
+                        </span>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function cambiarEstadoTicketPQR(radicado, nuevoEstado) {
+        const estadoNormalizado = normalizarEstado(nuevoEstado);
+        const tickets = cargarTicketsDesdeAlmacenamiento();
+        const ahoraISO = new Date().toISOString();
+
+        const actualizados = tickets.map((t) => {
+            if (t.radicado !== radicado) return t;
+            const estaResuelto = estadoNormalizado === 'Resuelto';
+            return {
+                ...t,
+                estado: estadoNormalizado,
+                cerrado: estaResuelto,
+                fechaResolucion: estaResuelto ? (t.fechaResolucion || ahoraISO) : null
+            };
+        });
+
+        guardarTicketsEnAlmacenamiento(actualizados);
+        renderizarTicketsPQR();
+    }
+
+    window.renderizarTicketsPQR = renderizarTicketsPQR;
+    window.cambiarEstadoTicketPQR = cambiarEstadoTicketPQR;
+
+    window.addEventListener('storage', (event) => {
+        if (event.key === STORAGE_KEY_PQR_TICKETS || event.key === STORAGE_KEY_SYNC) {
+            renderizarTicketsPQR();
+        }
+    });
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderizarTicketsPQR);
+    } else {
+        renderizarTicketsPQR();
+    }
+})();
+
+/////--------------------Aceptacion y eliminacion de PQR------------------------/////
+(() => {
+    const PQR_STORAGE_KEY = 'kyg_pqr_tickets';
+    const PQR_SYNC_KEY = 'kyg_pqr_last_sync';
+    let radicadoSeleccionadoModal = null;
+
+    function leerTicketsPQR() {
+        try {
+            const raw = localStorage.getItem(PQR_STORAGE_KEY);
+            const lista = raw ? JSON.parse(raw) : [];
+            return Array.isArray(lista) ? lista : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function guardarTicketsPQR(lista) {
+        localStorage.setItem(PQR_STORAGE_KEY, JSON.stringify(lista));
+        localStorage.setItem(PQR_SYNC_KEY, String(Date.now()));
+    }
+
+    function getRadicadoTicket(ticket) {
+        return String(ticket?.radicado || ticket?.numero || ticket?.id || '').trim();
+    }
+
+    function esTicketCerrado(ticket) {
+        return (
+            ticket?.estado === 'Resuelto' ||
+            ticket?.estado === 'Cerrado' ||
+            ticket?.cerrado === true
+        );
+    }
+
+    function formatearFechaSegura(valorFecha) {
+        if (!valorFecha) return '';
+        const ms = Date.parse(valorFecha);
+        if (!Number.isFinite(ms)) return '';
+        return new Date(ms).toLocaleString('es-PA', {
+            dateStyle: 'medium',
+            timeStyle: 'short'
+        });
+    }
+
+    function setTextoSeguro(id, texto) {
+        const el = document.getElementById(id);
+        if (el) el.textContent = texto;
+    }
+
+    function seleccionarYVerPQR(radicado) {
+        const objetivo = String(radicado ?? '').trim();
+        if (!objetivo) return;
+
+        const tickets = leerTicketsPQR();
+        const ticket = tickets.find((t) => getRadicadoTicket(t) === objetivo);
+        if (!ticket) return;
+
+        radicadoSeleccionadoModal = getRadicadoTicket(ticket);
+        const cerrado = esTicketCerrado(ticket);
+        const tipo = ticket.tipo || 'Petición';
+
+        setTextoSeguro('pqr-modal-radicado', radicadoSeleccionadoModal);
+        setTextoSeguro('pqr-modal-tipo', tipo);
+
+        const badgeEstado = document.getElementById('pqr-modal-estado');
+        if (badgeEstado) {
+            badgeEstado.textContent = cerrado ? 'Cerrada (Resuelto)' : (ticket.estado || 'Enviado');
+            badgeEstado.className = cerrado
+                ? 'px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold'
+                : 'px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold';
+        }
+
+        setTextoSeguro('pqr-modal-titulo', ticket.asunto || 'Sin asunto');
+        setTextoSeguro('pqr-modal-nombre', ticket.nombre || ticket.cliente || 'No especificado');
+
+        const contactoPartes = [ticket.correo, ticket.telefono].filter(Boolean);
+        setTextoSeguro('pqr-modal-contacto', contactoPartes.join(' · ') || 'Sin contacto');
+        setTextoSeguro('pqr-modal-servicio', ticket.servicio || 'Atención y Soporte General');
+
+        const fechaCreacionFmt = formatearFechaSegura(ticket.fechaCreacion);
+        setTextoSeguro(
+            'pqr-modal-fecha',
+            fechaCreacionFmt ? `Creada: ${fechaCreacionFmt}` : 'Fecha no registrada'
+        );
+
+        setTextoSeguro(
+            'pqr-modal-mensaje',
+            ticket.mensaje || ticket.descripcion || 'Sin descripción.'
+        );
+
+        const cierreInfo = document.getElementById('pqr-modal-cierre-info');
+        const fechaCierreTexto = document.getElementById('pqr-modal-fecha-cierre');
+        const btnCerrar = document.getElementById('pqr-modal-btn-cerrar');
+        const btnTexto = document.getElementById('pqr-modal-btn-texto');
+        const btnIcono = document.getElementById('pqr-modal-btn-icono');
+
+        if (cerrado) {
+            cierreInfo?.classList.remove('hidden');
+            const fCierreFmt = formatearFechaSegura(ticket.fechaCierre || ticket.fechaResolucion);
+            if (fechaCierreTexto) {
+                fechaCierreTexto.textContent = fCierreFmt
+                    ? `Cerrada el ${fCierreFmt}`
+                    : 'Esta PQR se encuentra cerrada.';
+            }
+
+            if (btnTexto) btnTexto.textContent = 'Reabrir PQR';
+            if (btnIcono) btnIcono.className = 'fa-solid fa-rotate-left';
+            if (btnCerrar) {
+                btnCerrar.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-cyan-500/40 hover:border-white text-cyan-300 hover:text-navy-950 focus:text-navy-950 text-xs font-extrabold transition-all inline-flex items-center justify-center gap-2 cursor-pointer';
+            }
+        } else {
+            cierreInfo?.classList.add('hidden');
+            if (btnTexto) btnTexto.textContent = `Cerrar ${tipo}`;
+            if (btnIcono) btnIcono.className = 'fa-solid fa-circle-check';
+            if (btnCerrar) {
+                btnCerrar.className = 'w-full sm:w-auto px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 text-xs font-extrabold shadow-lg shadow-cyan-500/20 transition-all inline-flex items-center justify-center gap-2 cursor-pointer';
+            }
+        }
+
+        const modal = document.getElementById('pqr-detalle-modal');
+        if (modal) {
+            modal.classList.remove('hidden');
+            document.body.classList.add('overflow-hidden');
+        }
+    }
+
+    function cerrarModalDetallePQR() {
+        radicadoSeleccionadoModal = null;
+        const modal = document.getElementById('pqr-detalle-modal');
+        if (modal && !modal.classList.contains('hidden')) {
+            modal.classList.add('hidden');
+        }
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    function alternarCerradoPQR(radicado, event) {
+        if (event) event.stopPropagation();
+        const objetivo = String(radicado ?? '').trim();
+        if (!objetivo) return;
+
+        const tickets = leerTicketsPQR();
+        const ahoraISO = new Date().toISOString();
+        let modificado = false;
+
+        const actualizados = tickets.map((t) => {
+            if (getRadicadoTicket(t) !== objetivo) return t;
+            modificado = true;
+            const estabaCerrado = esTicketCerrado(t);
+            return {
+                ...t,
+                estado: estabaCerrado ? 'En revisión' : 'Resuelto',
+                cerrado: !estabaCerrado,
+                fechaResolucion: !estabaCerrado ? (t.fechaResolucion || ahoraISO) : null,
+                fechaCierre: !estabaCerrado ? ahoraISO : null
+            };
+        });
+
+        if (!modificado) return;
+
+        guardarTicketsPQR(actualizados);
+
+        if (typeof window.renderizarTicketsPQR === 'function') {
+            window.renderizarTicketsPQR();
+        }
+        if (radicadoSeleccionadoModal && objetivo === radicadoSeleccionadoModal) {
+            seleccionarYVerPQR(radicadoSeleccionadoModal);
+        }
+    }
+
+    function confirmarCerradoDesdeModal() {
+        if (!radicadoSeleccionadoModal) return;
+        alternarCerradoPQR(radicadoSeleccionadoModal);
+    }
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const modal = document.getElementById('pqr-detalle-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                cerrarModalDetallePQR();
+            }
+        }
+    });
+
+    document.addEventListener('click', (e) => {
+        const modal = document.getElementById('pqr-detalle-modal');
+        if (modal && !modal.classList.contains('hidden') && e.target === modal) {
+            cerrarModalDetallePQR();
+        }
+    });
+
+    window.seleccionarYVerPQR = seleccionarYVerPQR;
+    window.cerrarModalDetallePQR = cerrarModalDetallePQR;
+    window.alternarCerradoPQR = alternarCerradoPQR;
+    window.confirmarCerradoDesdeModal = confirmarCerradoDesdeModal;
+})();
+
+/////---------------------Funcionamiento de botones----------------------/////
+(() => {
+    const STORAGE_KEY_TICKETS = 'kyg_pqr_tickets';
+    const STORAGE_KEY_SYNC = 'kyg_pqr_last_sync';
+
+    const SLA_LIMITES_HORAS = {
+        'Reclamo': 24,
+        'Queja': 48,
+        'Petición': 72
+    };
+
+    let filtroSLAActivo = '';
+    let radicadoSeleccionadoModal = null;
+
+    function getEl(id) {
+        return document.getElementById(id);
+    }
+
+    function setTexto(id, valor) {
+        const el = getEl(id);
+        if (el) el.textContent = String(valor);
+    }
+
+    function obtenerTickets() {
+        try {
+            const raw = localStorage.getItem(STORAGE_KEY_TICKETS);
+            const data = raw ? JSON.parse(raw) : [];
+            return Array.isArray(data) ? data : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function guardarTickets(tickets) {
+        localStorage.setItem(STORAGE_KEY_TICKETS, JSON.stringify(tickets));
+        localStorage.setItem(STORAGE_KEY_SYNC, String(Date.now()));
+    }
+
+    function getRadicado(ticket) {
+        return String(ticket?.radicado || ticket?.numero || ticket?.id || '').trim();
+    }
+
+    function getEstado(ticket) {
+        if (ticket?.estado === 'Resuelto' || ticket?.estado === 'Cerrado' || ticket?.cerrado === true) {
+            return 'Resuelto';
+        }
+        if (ticket?.estado === 'En revisión') {
+            return 'En revisión';
+        }
+        return 'Enviado';
+    }
+
+    function getFechaCreacionMs(ticket) {
+        const ms = Date.parse(ticket?.fechaCreacion || ticket?.createdAt || '');
+        return Number.isFinite(ms) ? ms : NaN;
+    }
+
+    function getFechaResolucionMs(ticket) {
+        const ms = Date.parse(ticket?.fechaResolucion || ticket?.fechaCierre || '');
+        return Number.isFinite(ms) ? ms : NaN;
+    }
+
+    function evaluarSLA(ticket) {
+        const creadoMs = getFechaCreacionMs(ticket);
+        if (!Number.isFinite(creadoMs)) {
+            return { estado: 'ok', etiqueta: 'SLA Normal', horasRestantes: null };
+        }
+
+        const limiteHoras = SLA_LIMITES_HORAS[ticket?.tipo] || 72;
+        const limiteMs = limiteHoras * 3600 * 1000;
+        const resuelto = getEstado(ticket) === 'Resuelto';
+        const cierreMs = resuelto ? getFechaResolucionMs(ticket) : NaN;
+        const referenciaMs = resuelto && Number.isFinite(cierreMs) ? cierreMs : Date.now();
+        const transcurridoMs = Math.max(0, referenciaMs - creadoMs);
+        const restanteHoras = (limiteMs - transcurridoMs) / (3600 * 1000);
+
+        if (transcurridoMs > limiteMs) {
+            return { estado: 'vencido', etiqueta: 'SLA Vencido', horasRestantes: restanteHoras };
+        }
+        if (!resuelto && transcurridoMs >= limiteMs * 0.75) {
+            return { estado: 'por_vencer', etiqueta: 'Por vencer', horasRestantes: restanteHoras };
+        }
+        return { estado: 'ok', etiqueta: 'En SLA', horasRestantes: restanteHoras };
+    }
+
+    function escaparHTML(texto) {
+        return String(texto ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;')
+            .replace(/'/g, '&#39;');
+    }
+
+    function escaparJSString(texto) {
+        return String(texto ?? '').replace(/\\/g, '\\\\').replace(/'/g, "\\'");
+    }
+
+    function actualizarContadoresYMetricas(tickets) {
+        setTexto('tickets-pqr-count', tickets.length);
+
+        setTexto('count-estado-enviado', tickets.filter(t => getEstado(t) === 'Enviado').length);
+        setTexto('count-estado-revision', tickets.filter(t => getEstado(t) === 'En revisión').length);
+        setTexto('count-estado-resuelto', tickets.filter(t => getEstado(t) === 'Resuelto').length);
+
+        setTexto('count-tipo-peticion', tickets.filter(t => t.tipo === 'Petición').length);
+        setTexto('count-tipo-queja', tickets.filter(t => t.tipo === 'Queja').length);
+        setTexto('count-tipo-reclamo', tickets.filter(t => t.tipo === 'Reclamo').length);
+
+        setTexto('count-servicio-camaras', tickets.filter(t => t.servicio === 'Cámaras IP y Análogas').length);
+        setTexto('count-servicio-mantenimiento', tickets.filter(t => t.servicio === 'Mantenimiento de Cómputo').length);
+        setTexto('count-servicio-soporte', tickets.filter(t => t.servicio === 'Atención y Soporte General').length);
+
+        const vencidos = tickets.filter(t => evaluarSLA(t).estado === 'vencido').length;
+        const porVencer = tickets.filter(t => evaluarSLA(t).estado === 'por_vencer').length;
+        setTexto('count-sla-vencido', vencidos);
+        setTexto('count-sla-por-vencer', porVencer);
+        setTexto('count-sla-riesgo', vencidos + porVencer);
+
+        // Tiempo Medio de Resolución (TMR)
+        const resueltosConTiempo = tickets.filter((t) => {
+            if (getEstado(t) !== 'Resuelto') return false;
+            const inicio = getFechaCreacionMs(t);
+            const fin = getFechaResolucionMs(t);
+            return Number.isFinite(inicio) && Number.isFinite(fin) && fin >= inicio;
+        });
+
+        if (resueltosConTiempo.length > 0) {
+            const sumaHoras = resueltosConTiempo.reduce((acc, t) => {
+                return acc + (getFechaResolucionMs(t) - getFechaCreacionMs(t)) / (3600 * 1000);
+            }, 0);
+            const promedioHoras = sumaHoras / resueltosConTiempo.length;
+            setTexto(
+                'tmr-valor',
+                promedioHoras < 1 ? `${Math.max(1, Math.round(promedioHoras * 60))} min` : `${promedioHoras.toFixed(1)} h`
+            );
+            setTexto('tmr-muestra-detalle', `Basado en ${resueltosConTiempo.length} ticket(s) resuelto(s)`);
+        } else {
+            setTexto('tmr-valor', '—');
+            setTexto('tmr-muestra-detalle', 'Basado en 0 tickets resueltos');
+        }
+
+        // Cumplimiento de SLA
+        const slaValorEl = getEl('sla-valor');
+        if (tickets.length > 0) {
+            const cumplidos = tickets.filter(t => evaluarSLA(t).estado !== 'vencido').length;
+            const porcentaje = Math.round((cumplidos / tickets.length) * 100);
+            setTexto('sla-valor', `${porcentaje}%`);
+            if (slaValorEl) {
+                slaValorEl.className = porcentaje >= 80
+                    ? 'text-base sm:text-lg font-extrabold text-emerald-400 group-hover:text-emerald-700 tracking-tight shrink-0 transition-colors'
+                    : porcentaje >= 50
+                    ? 'text-base sm:text-lg font-extrabold text-amber-300 group-hover:text-amber-700 tracking-tight shrink-0 transition-colors'
+                    : 'text-base sm:text-lg font-extrabold text-rose-400 group-hover:text-rose-700 tracking-tight shrink-0 transition-colors';
+            }
+        } else {
+            setTexto('sla-valor', '—');
+            if (slaValorEl) {
+                slaValorEl.className = 'text-base sm:text-lg font-extrabold text-emerald-400 group-hover:text-emerald-700 tracking-tight shrink-0 transition-colors';
+            }
+        }
+    }
+
+    function actualizarEstilosFiltrosActivos() {
+        const botonesSLA = {
+            riesgo: getEl('sla-filtro-riesgo'),
+            por_vencer: getEl('sla-filtro-por-vencer'),
+            vencido: getEl('sla-filtro-vencido')
+        };
+
+        Object.entries(botonesSLA).forEach(([clave, btn]) => {
+            if (!btn) return;
+            const activo = filtroSLAActivo === clave;
+            btn.classList.toggle('ring-2', activo);
+            btn.classList.toggle('ring-cyan-400', activo);
+            btn.classList.toggle('bg-white', activo);
+            btn.classList.toggle('text-navy-950', activo);
+        });
+    }
+
+    function renderizarTicketsPQR() {
+        const tickets = obtenerTickets();
+        actualizarContadoresYMetricas(tickets);
+        actualizarEstilosFiltrosActivos();
+
+        const busqueda = (getEl('tickets-buscar')?.value || '').trim().toLowerCase();
+        const filtroTipo = getEl('filtro-tipo')?.value || '';
+        const filtroEstado = getEl('filtro-estado')?.value || '';
+        const filtroServicio = getEl('filtro-servicio')?.value || '';
+
+        const filtrados = tickets.filter((t) => {
+            const rad = getRadicado(t).toLowerCase();
+            const asunto = String(t.asunto || '').toLowerCase();
+            const nombre = String(t.nombre || t.cliente || '').toLowerCase();
+            const correo = String(t.correo || '').toLowerCase();
+            const mensaje = String(t.mensaje || t.descripcion || '').toLowerCase();
+            const estado = getEstado(t);
+            const sla = evaluarSLA(t).estado;
+
+            const pasaBusqueda = !busqueda ||
+                rad.includes(busqueda) ||
+                asunto.includes(busqueda) ||
+                nombre.includes(busqueda) ||
+                correo.includes(busqueda) ||
+                mensaje.includes(busqueda);
+
+            const pasaTipo = !filtroTipo || t.tipo === filtroTipo;
+            const pasaEstado = !filtroEstado || estado === filtroEstado;
+            const pasaServicio = !filtroServicio || t.servicio === filtroServicio;
+
+            let pasaSLA = true;
+            if (filtroSLAActivo === 'vencido') pasaSLA = sla === 'vencido';
+            else if (filtroSLAActivo === 'por_vencer') pasaSLA = sla === 'por_vencer';
+            else if (filtroSLAActivo === 'riesgo') pasaSLA = sla === 'vencido' || sla === 'por_vencer';
+
+            return pasaBusqueda && pasaTipo && pasaEstado && pasaServicio && pasaSLA;
+        });
+
+        const vacio = getEl('tickets-pqr-vacio');
+        const vacioTitulo = getEl('tickets-vacio-titulo');
+        const vacioDetalle = getEl('tickets-vacio-detalle');
+        const lista = getEl('tickets-pqr-lista');
+        if (!lista) return;
+
+        if (filtrados.length === 0) {
+            vacio?.classList.remove('hidden');
+            if (tickets.length > 0 && vacioTitulo && vacioDetalle) {
+                vacioTitulo.textContent = 'No hay tickets PQR que coincidan con los filtros aplicados.';
+                vacioDetalle.textContent = 'Prueba limpiando la búsqueda o restableciendo los filtros.';
+            } else if (vacioTitulo && vacioDetalle) {
+                vacioTitulo.textContent = 'Aún no hay tickets PQR registrados en este equipo.';
+                vacioDetalle.textContent = 'Al enviar una solicitud desde el formulario PQR, aparecerá aquí con su número de radicado.';
+            }
+            lista.innerHTML = '';
+            return;
+        }
+
+        vacio?.classList.add('hidden');
+        const radicadoDestacado = new URLSearchParams(window.location.search).get('radicado') || '';
+
+        lista.innerHTML = filtrados.map((t) => {
+            const rad = getRadicado(t) || 'PQR';
+            const radJS = escaparJSString(rad);
+            const tipo = t.tipo || 'Petición';
+            const estado = getEstado(t);
+            const cerrado = estado === 'Resuelto';
+            const sla = evaluarSLA(t);
+            const destacado = radicadoDestacado && rad === radicadoDestacado;
+
+            const creadoMs = getFechaCreacionMs(t);
+            const fechaTexto = Number.isFinite(creadoMs)
+                ? new Date(creadoMs).toLocaleString('es-PA', { dateStyle: 'medium', timeStyle: 'short' })
+                : '';
+
+            const slaBadge = sla.estado === 'vencido'
+                ? `<span class="px-2 py-0.5 rounded-md bg-rose-500/20 text-rose-300 group-hover:bg-rose-100 group-hover:text-rose-800 text-[10px] font-bold">SLA Vencido</span>`
+                : sla.estado === 'por_vencer'
+                ? `<span class="px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 group-hover:bg-amber-100 group-hover:text-amber-800 text-[10px] font-bold">Por vencer</span>`
+                : '';
+
+            const estadoBadge = cerrado
+                ? 'bg-emerald-500/20 text-emerald-300 group-hover:bg-emerald-100 group-hover:text-emerald-800'
+                : estado === 'En revisión'
+                ? 'bg-amber-500/20 text-amber-300 group-hover:bg-amber-100 group-hover:text-amber-800'
+                : 'bg-sky-500/20 text-sky-300 group-hover:bg-sky-100 group-hover:text-sky-800';
+
+            const botonCierre = cerrado
+                ? `<button type="button" onclick="alternarCerradoPQR('${radJS}', event)"
+                           class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-white focus:bg-white border border-slate-600 hover:border-slate-300 text-slate-200 hover:text-navy-950 focus:text-navy-950 text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                       <i class="fa-solid fa-rotate-left text-[11px] text-cyan-400"></i>
+                       <span>Reabrir</span>
+                   </button>`
+                : `<button type="button" onclick="alternarCerradoPQR('${radJS}', event)"
+                           class="px-3 py-1.5 rounded-lg bg-emerald-500 hover:bg-white focus:bg-white border border-emerald-400/50 hover:border-slate-300 text-navy-950 text-xs font-extrabold transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                       <i class="fa-solid fa-circle-check text-[11px]"></i>
+                       <span>Cerrar</span>
+                   </button>`;
+
+            const solicitante = [t.nombre || t.cliente, t.correo ? `(${t.correo})` : ''].filter(Boolean).join(' ');
+
+            return `
+                <article onclick="seleccionarYVerPQR('${radJS}')"
+                         class="group rounded-2xl bg-navy-800 hover:bg-white border ${destacado ? 'border-cyan-400 ring-2 ring-cyan-400/30' : 'border-slate-700/80 hover:border-white'} p-5 text-white hover:text-navy-950 transition-all duration-200 cursor-pointer">
+                    <div class="flex flex-wrap items-center justify-between gap-2 pb-3 mb-3 border-b border-slate-700/80 group-hover:border-slate-200">
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-900 group-hover:bg-navy-950 text-cyan-300 text-xs font-extrabold tracking-wide">${escaparHTML(rad)}</span>
+                            <span class="px-2.5 py-1 rounded-lg bg-navy-900/90 group-hover:bg-slate-100 text-slate-200 group-hover:text-navy-950 text-xs font-bold">${escaparHTML(tipo)}</span>
+                            <span class="text-xs font-semibold text-cyan-300 group-hover:text-cyan-700">${escaparHTML(t.servicio || '')}</span>
+                            ${slaBadge}
+                        </div>
+
+                        <div class="flex flex-wrap items-center gap-2">
+                            <span class="px-2.5 py-1 rounded-lg text-[11px] font-bold ${estadoBadge}">${escaparHTML(estado)}</span>
+                            <button type="button" onclick="seleccionarYVerPQR('${radJS}'); event.stopPropagation();"
+                                    class="px-3 py-1.5 rounded-lg bg-navy-900 hover:bg-white focus:bg-white border border-slate-600 hover:border-slate-300 text-cyan-300 hover:text-navy-950 focus:text-navy-950 text-xs font-bold transition-all inline-flex items-center gap-1.5 cursor-pointer">
+                                <i class="fa-regular fa-eye text-[11px]"></i>
+                                <span>Ver detalle</span>
+                            </button>
+                            ${botonCierre}
+                        </div>
+                    </div>
+
+                    <h3 class="text-sm sm:text-base font-extrabold text-white group-hover:text-navy-950 mb-1">${escaparHTML(t.asunto || 'Sin asunto')}</h3>
+                    <p class="text-xs sm:text-sm text-slate-300 group-hover:text-slate-700 whitespace-pre-line mb-3">${escaparHTML(t.mensaje || t.descripcion || '')}</p>
+
+                    <div class="flex flex-wrap items-center justify-between gap-2 text-[11px] text-slate-400 group-hover:text-slate-600">
+                        <span>${solicitante ? `<i class="fa-regular fa-user mr-1"></i>${escaparHTML(solicitante)}` : ''}</span>
+                        <span>${fechaTexto ? `<i class="fa-regular fa-clock mr-1"></i>${escaparHTML(fechaTexto)}` : ''}</span>
+                    </div>
+                </article>
+            `;
+        }).join('');
+    }
+
+    function seleccionarYVerPQR(radicado) {
+        const tickets = obtenerTickets();
+        const ticket = tickets.find(t => getRadicado(t) === String(radicado).trim());
+        if (!ticket) return;
+
+        radicadoSeleccionadoModal = getRadicado(ticket);
+        const estado = getEstado(ticket);
+        const cerrado = estado === 'Resuelto';
+        const tipo = ticket.tipo || 'Petición';
+        const sla = evaluarSLA(ticket);
+
+        setTexto('pqr-modal-radicado', radicadoSeleccionadoModal);
+        setTexto('pqr-modal-tipo', tipo);
+
+        const badgeEstado = getEl('pqr-modal-estado');
+        if (badgeEstado) {
+            badgeEstado.textContent = cerrado ? 'Cerrada (Resuelto)' : estado;
+            badgeEstado.className = cerrado
+                ? 'px-2.5 py-0.5 rounded-lg bg-emerald-500/20 border border-emerald-400/30 text-emerald-300 text-xs font-bold'
+                : estado === 'En revisión'
+                ? 'px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold'
+                : 'px-2.5 py-0.5 rounded-lg bg-sky-500/20 border border-sky-400/30 text-sky-300 text-xs font-bold';
+        }
+
+        const badgeSLA = getEl('pqr-modal-sla-badge');
+        if (badgeSLA) {
+            badgeSLA.textContent = sla.etiqueta;
+            badgeSLA.className = sla.estado === 'vencido'
+                ? 'px-2.5 py-0.5 rounded-lg bg-rose-500/20 border border-rose-400/30 text-rose-300 text-xs font-bold'
+                : sla.estado === 'por_vencer'
+                ? 'px-2.5 py-0.5 rounded-lg bg-amber-500/20 border border-amber-400/30 text-amber-300 text-xs font-bold'
+                : 'px-2.5 py-0.5 rounded-lg bg-cyan-500/15 border border-cyan-400/30 text-cyan-300 text-xs font-bold';
+        }
+
+        setTexto('pqr-modal-titulo', ticket.asunto || 'Sin asunto');
+        setTexto('pqr-modal-nombre', ticket.nombre || ticket.cliente || 'No especificado');
+
+        const contactoPartes = [ticket.correo, ticket.telefono].filter(Boolean);
+        setTexto('pqr-modal-contacto', contactoPartes.join(' · ') || 'Sin contacto');
+        setTexto('pqr-modal-servicio', ticket.servicio || 'Atención y Soporte General');
+
+        const creadoMs = getFechaCreacionMs(ticket);
+        setTexto(
+            'pqr-modal-fecha',
+            Number.isFinite(creadoMs)
+                ? `Registrada: ${new Date(creadoMs).toLocaleString('es-PA', { dateStyle: 'medium', timeStyle: 'short' })}`
+                : 'Fecha no registrada'
+        );
+
+        setTexto('pqr-modal-mensaje', ticket.mensaje || ticket.descripcion || 'Sin descripción detallada.');
+
+        const cierreInfo = getEl('pqr-modal-cierre-info');
+        const fechaCierreTexto = getEl('pqr-modal-fecha-cierre');
+        const btnTexto = getEl('pqr-modal-btn-texto');
+        const btnIcono = getEl('pqr-modal-btn-icono');
+
+        if (cerrado) {
+            cierreInfo?.classList.remove('hidden');
+            const cierreMs = getFechaResolucionMs(ticket);
+            if (fechaCierreTexto) {
+                fechaCierreTexto.textContent = Number.isFinite(cierreMs)
+                    ? `Cerrada el ${new Date(cierreMs).toLocaleString('es-PA', { dateStyle: 'medium', timeStyle: 'short' })}`
+                    : 'Esta PQR se encuentra cerrada.';
+            }
+            if (btnTexto) btnTexto.textContent = 'Reabrir PQR';
+            if (btnIcono) btnIcono.className = 'fa-solid fa-rotate-left';
+        } else {
+            cierreInfo?.classList.add('hidden');
+            if (btnTexto) btnTexto.textContent = `Cerrar ${tipo}`;
+            if (btnIcono) btnIcono.className = 'fa-solid fa-circle-check';
+        }
+
+        getEl('pqr-detalle-modal')?.classList.remove('hidden');
+        document.body.classList.add('overflow-hidden');
+    }
+
+    function cerrarModalDetallePQR() {
+        radicadoSeleccionadoModal = null;
+        getEl('pqr-detalle-modal')?.classList.add('hidden');
+        document.body.classList.remove('overflow-hidden');
+    }
+
+    function alternarCerradoPQR(radicado, event) {
+        if (event) event.stopPropagation();
+        const radTarget = String(radicado).trim();
+        const tickets = obtenerTickets();
+        const ahoraISO = new Date().toISOString();
+
+        const actualizados = tickets.map((t) => {
+            if (getRadicado(t) !== radTarget) return t;
+            const estabaCerrado = getEstado(t) === 'Resuelto';
+            return {
+                ...t,
+                estado: estabaCerrado ? 'En revisión' : 'Resuelto',
+                cerrado: !estabaCerrado,
+                fechaResolucion: !estabaCerrado ? (t.fechaResolucion || ahoraISO) : null,
+                fechaCierre: !estabaCerrado ? ahoraISO : null
+            };
+        });
+
+        guardarTickets(actualizados);
+        renderizarTicketsPQR();
+
+        if (radicadoSeleccionadoModal === radTarget) {
+            seleccionarYVerPQR(radTarget);
+        }
+    }
+
+    function confirmarCerradoDesdeModal() {
+        if (!radicadoSeleccionadoModal) return;
+        alternarCerradoPQR(radicadoSeleccionadoModal);
+    }
+
+    function filtrarPorEstadoResumen(estado) {
+        const select = getEl('filtro-estado');
+        if (!select) return;
+        select.value = select.value === estado ? '' : estado;
+        renderizarTicketsPQR();
+    }
+
+    function filtrarPorTipoResumen(tipo) {
+        const select = getEl('filtro-tipo');
+        if (!select) return;
+        select.value = select.value === tipo ? '' : tipo;
+        renderizarTicketsPQR();
+    }
+
+    function filtrarPorServicioResumen(servicio) {
+        const select = getEl('filtro-servicio');
+        if (!select) return;
+        select.value = select.value === servicio ? '' : servicio;
+        renderizarTicketsPQR();
+    }
+
+    function alternarFiltroRapidoSLA(modo) {
+        filtroSLAActivo = filtroSLAActivo === modo ? '' : modo;
+        renderizarTicketsPQR();
+    }
+
+    function limpiarFiltrosTicketsPQR() {
+        filtroSLAActivo = '';
+        const buscar = getEl('tickets-buscar');
+        const tipo = getEl('filtro-tipo');
+        const estado = getEl('filtro-estado');
+        const servicio = getEl('filtro-servicio');
+
+        if (buscar) buscar.value = '';
+        if (tipo) tipo.value = '';
+        if (estado) estado.value = '';
+        if (servicio) servicio.value = '';
+
+        renderizarTicketsPQR();
+    }
+
+    function mostrarAvisoImportacion(mensaje, esError = false) {
+        const box = getEl('import-feedback');
+        const texto = getEl('import-feedback-text');
+        if (!box || !texto) return;
+
+        box.className = esError
+            ? 'p-3.5 rounded-xl text-xs font-medium border flex items-center justify-between gap-3 bg-rose-500/15 border-rose-500/40 text-rose-300'
+            : 'p-3.5 rounded-xl text-xs font-medium border flex items-center justify-between gap-3 bg-emerald-500/15 border-emerald-500/40 text-emerald-300';
+        texto.textContent = mensaje;
+        box.classList.remove('hidden');
+    }
+
+    function ocultarAvisoImportacion() {
+        getEl('import-feedback')?.classList.add('hidden');
+    }
+
+    function abrirSelectorImportar() {
+        getEl('importar-tickets-file')?.click();
+    }
+
+    function parsearLineaCSV(linea) {
+        const resultado = [];
+        let actual = '';
+        let entreComillas = false;
+
+        for (let i = 0; i < linea.length; i++) {
+            const ch = linea[i];
+            if (ch === '"') {
+                if (entreComillas && linea[i + 1] === '"') {
+                    actual += '"';
+                    i++;
+                } else {
+                    entreComillas = !entreComillas;
+                }
+            } else if (ch === ',' && !entreComillas) {
+                resultado.push(actual.trim());
+                actual = '';
+            } else {
+                actual += ch;
+            }
+        }
+        resultado.push(actual.trim());
+        return resultado;
+    }
+
+    function procesarArchivoImportacion(event) {
+        const archivo = event.target?.files?.[0];
+        if (!archivo) return;
+
+        const lector = new FileReader();
+        lector.onload = () => {
+            try {
+                const contenido = String(lector.result || '').trim();
+                let importados = [];
+
+                if (archivo.name.toLowerCase().endsWith('.json')) {
+                    const parsed = JSON.parse(contenido);
+                    importados = Array.isArray(parsed)
+                        ? parsed
+                        : (Array.isArray(parsed?.tickets) ? parsed.tickets : []);
+                } else {
+                    const lineas = contenido.split(/\r?\n/).filter(l => l.trim());
+                    if (lineas.length > 1) {
+                        const headers = parsearLineaCSV(lineas[0]).map(h => h.toLowerCase());
+                        importados = lineas.slice(1).map((linea, idx) => {
+                            const cols = parsearLineaCSV(linea);
+                            const fila = {};
+                            headers.forEach((h, i) => { fila[h] = cols[i] ?? ''; });
+                            return {
+                                radicado: fila.radicado || fila.numero || fila.id || `PQR-IMP-${Date.now()}-${idx + 1}`,
+                                tipo: fila.tipo || 'Petición',
+                                servicio: fila.servicio || 'Atención y Soporte General',
+                                estado: fila.estado || 'Enviado',
+                                asunto: fila.asunto || 'Ticket importado',
+                                mensaje: fila.mensaje || fila.descripcion || '',
+                                nombre: fila.nombre || fila.cliente || '',
+                                correo: fila.correo || '',
+                                telefono: fila.telefono || '',
+                                fechaCreacion: fila.fechacreacion || fila.createdat || new Date().toISOString(),
+                                fechaResolucion: fila.fecharesolucion || fila.fechacierre || null
+                            };
+                        });
+                    }
+                }
+
+                const validos = importados.filter(t => t && (t.radicado || t.numero || t.id || t.asunto || t.mensaje));
+                if (validos.length === 0) {
+                    mostrarAvisoImportacion('El archivo no contiene tickets PQR válidos para importar.', true);
+                    return;
+                }
+
+                const actuales = obtenerTickets();
+                const mapa = new Map();
+                [...validos, ...actuales].forEach((t, i) => {
+                    const clave = getRadicado(t) || `PQR-IMP-${i + 1}`;
+                    const normalizado = { ...t, radicado: clave, estado: getEstado(t) };
+                    if (!mapa.has(clave)) mapa.set(clave, normalizado);
+                });
+
+                guardarTickets(Array.from(mapa.values()));
+                renderizarTicketsPQR();
+                mostrarAvisoImportacion(`Se importaron ${validos.length} ticket(s) PQR correctamente.`);
+            } catch (_) {
+                mostrarAvisoImportacion('No se pudo leer el archivo seleccionado. Verifica el formato JSON o CSV.', true);
+            } finally {
+                if (event.target) event.target.value = '';
+            }
+        };
+        lector.readAsText(archivo);
+    }
+
+    function toggleMenuExportar(event) {
+        event?.stopPropagation();
+        const dropdown = getEl('export-dropdown');
+        const boton = getEl('btn-exportar-tickets');
+        if (!dropdown) return;
+        const abrir = dropdown.classList.contains('hidden');
+        dropdown.classList.toggle('hidden', !abrir);
+        boton?.setAttribute('aria-expanded', String(abrir));
+    }
+
+    function exportarTicketsPQR(formato) {
+        const tickets = obtenerTickets();
+        getEl('export-dropdown')?.classList.add('hidden');
+        getEl('btn-exportar-tickets')?.setAttribute('aria-expanded', 'false');
+
+        if (tickets.length === 0) {
+            mostrarAvisoImportacion('No hay tickets PQR registrados para exportar.', true);
+            return;
+        }
+
+        let contenido = '';
+        let mime = 'application/json';
+        const nombreArchivo = `tickets-pqr-kyg.${formato}`;
+
+        if (formato === 'csv') {
+            mime = 'text/csv;charset=utf-8;';
+            const columnas = ['radicado', 'tipo', 'servicio', 'estado', 'asunto', 'mensaje', 'nombre', 'correo', 'telefono', 'fechaCreacion', 'fechaResolucion'];
+            const escaparCSV = (val) => `"${String(val ?? '').replace(/"/g, '""')}"`;
+            const filas = [columnas.join(',')];
+            tickets.forEach((t) => {
+                filas.push(columnas.map(col => escaparCSV(col === 'estado' ? getEstado(t) : t[col])).join(','));
+            });
+            contenido = '\uFEFF' + filas.join('\n');
+        } else {
+            contenido = JSON.stringify(tickets, null, 2);
+        }
+
+        const blob = new Blob([contenido], { type: mime });
+        const url = URL.createObjectURL(blob);
+        const enlace = document.createElement('a');
+        enlace.href = url;
+        enlace.download = nombreArchivo;
+        document.body.appendChild(enlace);
+        enlace.click();
+        enlace.remove();
+        URL.revokeObjectURL(url);
+    }
+
+    function limpiarTicketsPQR() {
+        const actuales = obtenerTickets();
+        if (actuales.length === 0) return;
+        if (!window.confirm('¿Deseas eliminar todos los tickets PQR guardados en este navegador?')) return;
+
+        localStorage.removeItem(STORAGE_KEY_TICKETS);
+        localStorage.setItem(STORAGE_KEY_SYNC, String(Date.now()));
+        filtroSLAActivo = '';
+        cerrarModalDetallePQR();
+        renderizarTicketsPQR();
+        mostrarAvisoImportacion('Se limpiaron todos los tickets PQR del historial local.');
+    }
+
+    document.addEventListener('click', (e) => {
+        const menuExportar = getEl('export-menu-container');
+        if (menuExportar && !menuExportar.contains(e.target)) {
+            getEl('export-dropdown')?.classList.add('hidden');
+            getEl('btn-exportar-tickets')?.setAttribute('aria-expanded', 'false');
+        }
+
+        const modal = getEl('pqr-detalle-modal');
+        if (modal && !modal.classList.contains('hidden') && e.target === modal) {
+            cerrarModalDetallePQR();
+        }
+    });
+
+    document.addEventListener('keydown', (e) => {
+        if (e.key === 'Escape') {
+            const modal = getEl('pqr-detalle-modal');
+            if (modal && !modal.classList.contains('hidden')) {
+                cerrarModalDetallePQR();
+            }
+        }
+    });
+
+    window.addEventListener('storage', (e) => {
+        if (e.key === STORAGE_KEY_TICKETS || e.key === STORAGE_KEY_SYNC) {
+            renderizarTicketsPQR();
+        }
+    });
+
+    window.renderizarTicketsPQR = renderizarTicketsPQR;
+    window.seleccionarYVerPQR = seleccionarYVerPQR;
+    window.cerrarModalDetallePQR = cerrarModalDetallePQR;
+    window.alternarCerradoPQR = alternarCerradoPQR;
+    window.confirmarCerradoDesdeModal = confirmarCerradoDesdeModal;
+    window.filtrarPorEstadoResumen = filtrarPorEstadoResumen;
+    window.filtrarPorTipoResumen = filtrarPorTipoResumen;
+    window.filtrarPorServicioResumen = filtrarPorServicioResumen;
+    window.alternarFiltroRapidoSLA = alternarFiltroRapidoSLA;
+    window.limpiarFiltrosTicketsPQR = limpiarFiltrosTicketsPQR;
+    window.ocultarAvisoImportacion = ocultarAvisoImportacion;
+    window.abrirSelectorImportar = abrirSelectorImportar;
+    window.procesarArchivoImportacion = procesarArchivoImportacion;
+    window.toggleMenuExportar = toggleMenuExportar;
+    window.exportarTicketsPQR = exportarTicketsPQR;
+    window.limpiarTicketsPQR = limpiarTicketsPQR;
+
+    if (document.readyState === 'loading') {
+        document.addEventListener('DOMContentLoaded', renderizarTicketsPQR);
+    } else {
+        renderizarTicketsPQR();
+    }
+})();
+    </script>
+</body>
+</html>
