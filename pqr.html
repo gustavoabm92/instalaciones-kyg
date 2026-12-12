@@ -389,12 +389,12 @@
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                     <div class="group">
                         <label for="pqr-nombre" class="block text-xs font-bold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Nombre Completo</label>
-                        <input type="text" id="pqr-nombre" name="Nombre" required placeholder="Tu nombre o empresa"
+                        <input type="text" id="Tu nombre o empresa" name="Nombre" required placeholder="Tu nombre o empresa"
                                class="w-full px-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-400 hover:placeholder-slate-500 focus:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all duration-200">
                     </div>
                     <div class="group">
                         <label for="pqr-correo" class="block text-xs font-bold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Tu Correo Electrónico</label>
-                        <input type="email" id="pqr-correo" name="Correo_Cliente" required placeholder="tucorreo@ejemplo.com"
+                        <input type="email" id="Tu Correo Electrónico" name="Correo_Cliente" required placeholder="tucorreo@ejemplo.com"
                                class="w-full px-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-400 hover:placeholder-slate-500 focus:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all duration-200">
                     </div>
                 </div>
@@ -554,6 +554,41 @@
         <span>Solicitud</span>
     </button>
 </div>
+
+<!-- ==================== FOOTER ==================== -->
+    <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800/80">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+            <div class="flex items-center gap-2">
+                <span class="font-extrabold text-white">INSTALACIONES <span class="text-cyan-400">KYG</span></span>
+                <span>•</span>
+                <span>Cámaras de Seguridad y Soporte Técnico</span>
+            </div>
+            <div class="flex items-center gap-4 text-xs">
+                <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-mobile-screen-button text-cyan-400" aria-hidden="true"></i>
+                        <span>+507 6684-6175</span>
+                    </span>
+                    <span class="text-slate-600">·</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-solid fa-envelope text-cyan-400" aria-hidden="true"></i>
+                        <span>instalacioneskyg@gmail.com</span>
+                    </span>
+                </p>
+                <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-facebook text-cyan-400" aria-hidden="true"></i>
+                        <span>Instalaciones Kyg</span>
+                    </span>
+                    <span class="text-slate-600">·</span>
+                    <span class="inline-flex items-center gap-1.5">
+                        <i class="fa-brands fa-instagram text-cyan-400" aria-hidden="true"></i>
+                        <span>Instalaciones Kyg</span>
+                    </span>
+                </p>
+            </div>
+        </div>
+    </footer>
 
 <!-- ==================== SCRIPTS ==================== -->
     <script>
@@ -1344,42 +1379,107 @@
 (() => {
     const CATALOGO_UBICACION_KYG = {
         "Panamá": {
-            "Panamá Oeste": ["Arraiján", "Capira", "Chame", "La Chorrera", "San Carlos"],
-            "Panamá": ["Balboa", "Chepo", "Chimán", "Panamá", "San Miguelito", "Taboga"],
-            "Colón": ["Colón", "Chagres", "Donoso", "Portobelo", "Santa Isabel"],
-            "Chiriquí": ["David", "Boquete", "Bugaba", "Barú", "Dolega", "Tierras Altas"],
-            "Coclé": ["Penonomé", "Aguadulce", "Antón", "La Pintada", "Natá", "Olá"],
-            "Veraguas": ["Santiago", "Atalaya", "Calobre", "Cañazas", "Las Palmas", "Mariato", "Montijo", "Río de Jesús", "San Francisco", "Santa Fe", "Soná"],
-            "Herrera": ["Chitré", "Las Minas", "Los Pozos", "Ocú", "Parita", "Pesé", "Santa María"],
-            "Los Santos": ["Las Tablas", "Guararé", "Los Santos", "Macaracas", "Pedasí", "Pocrí", "Tonosí"],
-            "Bocas del Toro": ["Bocas del Toro", "Almirante", "Changuinola", "Chiriquí Grande"],
-            "Darién": ["Chepigana", "Pinogana", "Santa Fe"]
+                'Panamá': ['Ciudad de Panamá', 'San Miguelito', 'Tocumen', 'Pacora', 'Chepo', 'Taboga'],
+                'Panamá Oeste': ['La Chorrera', 'Arraiján', 'Capira', 'Chame', 'San Carlos'],
+                'Colón': ['Colón', 'Sabanitas', 'Cristóbal', 'Portobelo', 'Santa Isabel', 'Donoso'],
+                'Chiriquí': ['David', 'Boquete', 'Bugaba', 'Puerto Armuelles', 'Dolega', 'Gualaca', 'Tierras Altas'],
+                'Coclé': ['Penonomé', 'Aguadulce', 'Antón', 'Natá', 'La Pintada', 'Olá'],
+                'Veraguas': ['Santiago', 'Soná', 'Atalaya', 'Mariato', 'Santa Fe', 'Cañazas'],
+                'Herrera': ['Chitré', 'Pesé', 'Ocú', 'Parita', 'Las Minas', 'Los Pozos'],
+                'Los Santos': ['Las Tablas', 'Los Santos', 'Pedasí', 'Guararé', 'Tonosí', 'Macaracas'],
+                'Bocas del Toro': ['Bocas del Toro', 'Changuinola', 'Almirante', 'Chiriquí Grande'],
+                'Darién': ['La Palma', 'Metetí', 'Yaviza', 'Santa Fe', 'Garachiné'],
+                'Emberá-Wounaan': ['Unión Chocó', 'Cémaco', 'Sambú'],
+                'Guna Yala': ['El Porvenir', 'Ailigandí', 'Narganá', 'Puerto Obaldía'],
+                'Ngäbe-Buglé': ['Llano Tugrí', 'Kankintú', 'Kusapín', 'Müna', 'Nole Duima']
         },
         "Colombia": {
-            "Antioquia": ["Medellín", "Bello", "Envigado", "Itagüí", "Rionegro", "Sabaneta"],
-            "Cundinamarca": ["Bogotá D.C.", "Chía", "Soacha", "Zipaquirá", "Fusagasugá", "Mosquera"],
-            "Valle del Cauca": ["Cali", "Palmira", "Buenaventura", "Tuluá", "Yumbo", "Buga"],
-            "Atlántico": ["Barranquilla", "Soledad", "Malambo", "Puerto Colombia", "Sabanalarga"],
-            "Santander": ["Bucaramanga", "Floridablanca", "Girón", "Piedecuesta", "Barrancabermeja"]
+                'Bogotá D.C.': ['Bogotá'],
+                'Antioquia': ['Medellín', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó', 'Turbo'],
+                'Valle del Cauca': ['Cali', 'Palmira', 'Buenaventura', 'Tuluá', 'Cartago', 'Buga', 'Jamundí'],
+                'Atlántico': ['Barranquilla', 'Soledad', 'Malambo', 'Sabanalarga', 'Puerto Colombia'],
+                'Santander': ['Bucaramanga', 'Floridablanca', 'Girón', 'Piedecuesta', 'Barrancabermeja', 'San Gil'],
+                'Cundinamarca': ['Soacha', 'Chía', 'Zipaquirá', 'Facatativá', 'Fusagasugá', 'Girardot', 'Mosquera'],
+                'Bolívar': ['Cartagena', 'Magangué', 'Turbaco', 'El Carmen de Bolívar', 'Arjona'],
+                'Norte de Santander': ['Cúcuta', 'Ocaña', 'Pamplona', 'Villa del Rosario', 'Los Patios'],
+                'Tolima': ['Ibagué', 'Espinal', 'Melgar', 'Honda', 'Líbano'],
+                'Risaralda': ['Pereira', 'Dosquebradas', 'Santa Rosa de Cabal', 'La Virginia'],
+                'Caldas': ['Manizales', 'La Dorada', 'Chinchiná', 'Villamaría'],
+                'Quindío': ['Armenia', 'Calarcá', 'Montenegro', 'La Tebaida', 'Quimbaya'],
+                'Meta': ['Villavicencio', 'Acacías', 'Granada', 'Puerto López'],
+                'Huila': ['Neiva', 'Pitalito', 'Garzón', 'La Plata'],
+                'Nariño': ['Pasto', 'Tumaco', 'Ipiales', 'Túquerres'],
+                'Cauca': ['Popayán', 'Santander de Quilichao', 'Puerto Tejada', 'Patía'],
+                'Córdoba': ['Montería', 'Lorica', 'Sahagún', 'Cereté', 'Montelíbano'],
+                'Magdalena': ['Santa Marta', 'Ciénaga', 'Fundación', 'El Banco'],
+                'Cesar': ['Valledupar', 'Aguachica', 'Agustín Codazzi', 'Bosconia'],
+                'Boyacá': ['Tunja', 'Duitama', 'Sogamoso', 'Chiquinquirá', 'Paipa'],
+                'Sucre': ['Sincelejo', 'Corozal', 'San Marcos', 'Tolú'],
+                'La Guajira': ['Riohacha', 'Maicao', 'Uribia', 'San Juan del Cesar'],
+                'Casanare': ['Yopal', 'Aguazul', 'Villanueva', 'Paz de Ariporo'],
+                'Caquetá': ['Florencia', 'San Vicente del Caguán', 'Cartagena del Chairá'],
+                'Putumayo': ['Mocoa', 'Puerto Asís', 'Orito', 'Valle del Guamuez'],
+                'Arauca': ['Arauca', 'Saravena', 'Tame', 'Arauquita'],
+                'Chocó': ['Quibdó', 'Istmina', 'Tadó', 'Condoto'],
+                'Amazonas': ['Leticia', 'Puerto Nariño'],
+                'Guainía': ['Inírida'],
+                'Guaviare': ['San José del Guaviare', 'El Retorno'],
+                'San Andrés y Providencia': ['San Andrés', 'Providencia'],
+                'Vaupés': ['Mitú'],
+                'Vichada': ['Puerto Carreño', 'Cumaribo']
         },
         "Costa Rica": {
-            "San José": ["San José", "Desamparados", "Escazú", "Goicoechea", "Santa Ana", "Tibás"],
-            "Alajuela": ["Alajuela", "San Ramón", "Grecia", "San Carlos", "Poás"],
-            "Cartago": ["Cartago", "Paraíso", "La Unión", "Turrialba", "El Guarco"],
-            "Heredia": ["Heredia", "Belén", "San Pablo", "Santo Domingo", "Flores"],
-            "Guanacaste": ["Liberia", "Nicoya", "Santa Cruz", "Carrillo", "Cañas"]
+                'San José': ['San José', 'Escazú', 'Desamparados', 'Puriscal', 'Goicoechea', 'Santa Ana', 'Alajuelita', 'Tibás', 'Moravia', 'Montes de Oca', 'Curridabat', 'Pérez Zeledón'],
+                'Alajuela': ['Alajuela', 'San Ramón', 'Grecia', 'San Mateo', 'Atenas', 'Naranjo', 'Palmares', 'Poás', 'Orotina', 'San Carlos', 'Zarcero', 'Upala'],
+                'Cartago': ['Cartago', 'Paraíso', 'La Unión', 'Jiménez', 'Turrialba', 'Alvarado', 'Oreamuno', 'El Guarco'],
+                'Heredia': ['Heredia', 'Barva', 'Santo Domingo', 'Santa Bárbara', 'San Rafael', 'San Isidro', 'Belén', 'Flores', 'San Pablo', 'Sarapiquí'],
+                'Guanacaste': ['Liberia', 'Nicoya', 'Santa Cruz', 'Bagaces', 'Carrillo', 'Cañas', 'Abangares', 'Tilarán', 'Nandayure', 'La Cruz', 'Hojancha'],
+                'Puntarenas': ['Puntarenas', 'Esparza', 'Buenos Aires', 'Montes de Oro', 'Osa', 'Quepos', 'Golfito', 'Coto Brus', 'Parrita', 'Corredores', 'Garabito'],
+                'Limón': ['Limón', 'Pococí', 'Siquirres', 'Talamanca', 'Matina', 'Guácimo']
         },
         "México": {
-            "Ciudad de México": ["Álvaro Obregón", "Benito Juárez", "Coyoacán", "Cuauhtémoc", "Miguel Hidalgo", "Tlalpan"],
-            "Jalisco": ["Guadalajara", "Zapopan", "Tlaquepaque", "Tonalá", "Puerto Vallarta"],
-            "Nuevo León": ["Monterrey", "San Pedro Garza García", "San Nicolás de los Garza", "Guadalupe", "Apodaca"],
-            "Estado de México": ["Ecatepec de Morelos", "Naucalpan de Juárez", "Tlalnepantla de Baz", "Toluca", "Nezahualcóyotl"]
+                'Ciudad de México': ['Ciudad de México', 'Coyoacán', 'Iztapalapa', 'Gustavo A. Madero', 'Cuauhtémoc', 'Benito Juárez', 'Miguel Hidalgo', 'Álvaro Obregón'],
+                'Aguascalientes': ['Aguascalientes', 'Jesús María', 'Calvillo', 'Rincón de Romos'],
+                'Baja California': ['Tijuana', 'Mexicali', 'Ensenada', 'Rosarito', 'Tecate'],
+                'Baja California Sur': ['La Paz', 'Cabo San Lucas', 'San José del Cabo', 'Ciudad Constitución'],
+                'Campeche': ['San Francisco de Campeche', 'Ciudad del Carmen', 'Champotón'],
+                'Chiapas': ['Tuxtla Gutiérrez', 'Tapachula', 'San Cristóbal de las Casas', 'Comitán', 'Palenque'],
+                'Chihuahua': ['Chihuahua', 'Ciudad Juárez', 'Cuauhtémoc', 'Delicias', 'Parral'],
+                'Coahuila': ['Saltillo', 'Torreón', 'Monclova', 'Piedras Negras', 'Acuña'],
+                'Colima': ['Colima', 'Manzanillo', 'Tecomán', 'Villa de Álvarez'],
+                'Durango': ['Victoria de Durango', 'Gómez Palacio', 'Lerdo'],
+                'Estado de México': ['Toluca', 'Ecatepec', 'Nezahualcóyotl', 'Naucalpan', 'Tlalnepantla', 'Metepec', 'Texcoco'],
+                'Guanajuato': ['León', 'Irapuato', 'Celaya', 'Salamanca', 'Guanajuato', 'San Miguel de Allende'],
+                'Guerrero': ['Acapulco', 'Chilpancingo', 'Iguala', 'Zihuatanejo', 'Taxco'],
+                'Hidalgo': ['Pachuca', 'Tulancingo', 'Tula de Allende', 'Tizayuca'],
+                'Jalisco': ['Guadalajara', 'Zapopan', 'Tlaquepaque', 'Tonalá', 'Puerto Vallarta', 'Tlajomulco', 'Lagos de Moreno'],
+                'Michoacán': ['Morelia', 'Uruapan', 'Zamora', 'Lázaro Cárdenas', 'Pátzcuaro'],
+                'Morelos': ['Cuernavaca', 'Jiutepec', 'Cuautla', 'Temixco'],
+                'Nayarit': ['Tepic', 'Bahía de Banderas', 'Santiago Ixcuintla', 'Compostela'],
+                'Nuevo León': ['Monterrey', 'Guadalupe', 'Apodaca', 'San Nicolás de los Garza', 'San Pedro Garza García', 'Santa Catarina', 'Escobedo'],
+                'Oaxaca': ['Oaxaca de Juárez', 'Salina Cruz', 'Tuxtepec', 'Juchitán', 'Huatulco'],
+                'Puebla': ['Puebla', 'Tehuacán', 'San Martín Texmelucan', 'Atlixco', 'Cholula'],
+                'Querétaro': ['Santiago de Querétaro', 'San Juan del Río', 'Corregidora', 'El Marqués'],
+                'Quintana Roo': ['Cancún', 'Playa del Carmen', 'Chetumal', 'Cozumel', 'Tulum'],
+                'San Luis Potosí': ['San Luis Potosí', 'Soledad de Graciano Sánchez', 'Ciudad Valles', 'Matehuala'],
+                'Sinaloa': ['Culiacán', 'Mazatlán', 'Los Mochis', 'Guasave'],
+                'Sonora': ['Hermosillo', 'Ciudad Obregón', 'Nogales', 'San Luis Río Colorado', 'Guaymas'],
+                'Tabasco': ['Villahermosa', 'Cárdenas', 'Comalcalco', 'Paraíso'],
+                'Tamaulipas': ['Reynosa', 'Matamoros', 'Nuevo Laredo', 'Tampico', 'Ciudad Victoria'],
+                'Tlaxcala': ['Tlaxcala', 'Apizaco', 'Huamantla', 'Chiautempan'],
+                'Veracruz': ['Veracruz', 'Xalapa', 'Coatzacoalcos', 'Córdoba', 'Poza Rica', 'Orizaba', 'Boca del Río'],
+                'Yucatán': ['Mérida', 'Valladolid', 'Tizimín', 'Progreso'],
+                'Zacatecas': ['Zacatecas', 'Fresnillo', 'Guadalupe', 'Jerez']
         },
         "Estados Unidos": {
-            "Florida": ["Miami", "Orlando", "Tampa", "Hialeah", "Fort Lauderdale", "Jacksonville"],
-            "Texas": ["Houston", "Dallas", "Austin", "San Antonio", "Fort Worth", "El Paso"],
-            "California": ["Los Ángeles", "San Diego", "San José", "San Francisco", "Fresno", "Sacramento"],
-            "Nueva York": ["Nueva York", "Búfalo", "Yonkers", "Rochester", "Syracuse"]
+                'Florida': ['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'Fort Lauderdale'],
+                'Texas': ['Houston', 'Dallas', 'Austin', 'San Antonio', 'El Paso'],
+                'California': ['Los Ángeles', 'San Diego', 'San Francisco', 'San José', 'Sacramento'],
+                'New York': ['Nueva York', 'Buffalo', 'Rochester', 'Albany'],
+                'Illinois': ['Chicago', 'Aurora', 'Naperville'],
+                'Georgia': ['Atlanta', 'Savannah', 'Augusta'],
+                'Arizona': ['Phoenix', 'Tucson', 'Mesa'],
+                'Washington': ['Seattle', 'Tacoma', 'Spokane']
         }
     };
 
@@ -1409,7 +1509,7 @@
         });
     }
 
-    function inicializarCatalogoUbicacionCotizacion(paisInicial = "Panamá", regionInicial = "", municipioInicial = "") {
+    function inicializarCatalogoUbicacionCotizacion(paisInicial = '', regionInicial = '', municipioInicial = '') {
         const selectPais = document.getElementById("quote-country");
         const selectRegion = document.getElementById("quote-region");
         const selectMunicipio = document.getElementById("quote-municipality");
@@ -1502,7 +1602,7 @@
     window.actualizarResumenUbicacionCotizacion = actualizarResumenUbicacionCotizacion;
 
     function iniciarUbicacion() {
-        inicializarCatalogoUbicacionCotizacion("Panamá");
+        inicializarCatalogoUbicacionCotizacion('');
     }
 
     if (document.readyState === "loading") {
