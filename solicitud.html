@@ -1521,7 +1521,9 @@
         try {
             const raw = localStorage.getItem(CLAVE_SOLICITUDES_COTIZADOR);
             const lista = raw ? JSON.parse(raw) : [];
-            const actuales = Array.isArray(lista) ? lista : [];
+            const actuales = (Array.isArray(lista) ? lista : []).filter(
+                item => item.folio !== datos.numeroSolicitud
+            );
 
             const nuevaSolicitud = {
                 id: `sol-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
@@ -1529,6 +1531,7 @@
                 numeroSolicitud: datos.numeroSolicitud,
                 fecha: formatearFechaSolicitudKYG(new Date()),
                 nombre: datos.nombre || 'Cliente',
+                correo: datos.correo || '',
                 telefono: datos.telefono || 'Sin especificar',
                 ubicacion: datos.ubicacion || 'No especificada',
                 servicio: datos.servicio || 'Cotización General',
@@ -1627,7 +1630,8 @@
             '',
             'Detalle de la solicitud:',
             datos.mensaje || 'Sin detalles adicionales.'
-        ].filter(Boolean).join('\n');
+        ].filter(Boolean).join('
+');
     }
 
     function abrirCorreoRespaldo(datos) {
