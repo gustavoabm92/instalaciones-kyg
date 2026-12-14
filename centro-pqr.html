@@ -1,47 +1,19 @@
+<!DOCTYPE html>
 <html lang="es" class="scroll-smooth">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <title>Centro PQR | INSTALACIONES KYG</title>
-<!-- Favicon / Icono de la pestaña del navegador desde Google Drive -->
     <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128">
-    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w256">
-<!-- Carga de Tailwind CSS -->
     <script src="https://cdn.tailwindcss.com"></script>
-<!-- Fuente Inter de Google Fonts -->
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w256">
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
     <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
-<!-- Iconos FontAwesome -->
     <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
-    
-<!-- Configuración personalizada de Tailwind -->
-    <script>
-        tailwind.config = {
-            theme: {
-                extend: {
-                    fontFamily: {
-                        sans: ['Inter', 'sans-serif'],
-                    },
-                    colors: {
-                        navy: {
-                            950: '#040914',
-                            900: '#0A1628',
-                            800: '#112240',
-                            700: '#1D3557',
-                        },
-                        cyan: {
-                            400: '#22D3EE',
-                            500: '#06B6D4',
-                            600: '#0891B2',
-                        }
-                    }
-                }
-            }
-        }
-    </script>
 </head>
-<body class="bg-slate-50 text-slate-800 font-sans antialiased selection:bg-cyan-500 selection:text-white flex flex-col min-h-screen">
+
+<body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
 
 <!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
 <header class="fixed w-full top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg transition-all duration-300">
@@ -93,6 +65,11 @@
                                 <a id="admin-pqr-link-desktop" href="centro-pqr.html" onclick="toggleDropdownUsuario()"
                                    class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
                                     <span><i class="fa-solid fa-headset w-5 text-amber-400"></i> Centro PQR</span>
+                                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                                </a>
+                                <a id="admin-usuarios-link-desktop" href="usuarios.html" onclick="toggleDropdownUsuario()"
+                                   class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                                    <span><i class="fa-solid fa-headset w-5 text-amber-400"></i>Usuarios</span>
                                     <i class="fa-solid fa-arrow-right text-xs"></i>
                                 </a>
                                 <a href="solicitud.html" onclick="toggleDropdownUsuario()" class="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
@@ -178,9 +155,13 @@
                         Salir
                     </button>
                 </div>
-                <!-- Acceso exclusivo para usuario admin móvil en la misma página -->
+<!---------------Acceso exclusivo para usuario admin móvil en la misma página----------------------------------------->
                 <a id="admin-pqr-link-mobile" href="centro-pqr.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
-                    <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Centro PQR (Admin)</span>
+                    <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>Centro PQR</span>
+                    <i class="fa-solid fa-arrow-right text-xs"></i>
+                </a>
+                <a id="admin-usuarios-link-mobile" href="usuarios.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                    <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>Usuarios</span>
                     <i class="fa-solid fa-arrow-right text-xs"></i>
                 </a>
             </div>
@@ -251,7 +232,7 @@
                     <!-- Alerta de estado dentro del Modal -->
                     <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium flex items-center gap-2"></div>
 
-                    <!-- FORMULARIO INICIAR SESIÓN -->
+<!--------------------------------------FORMULARIO INICIAR SESIÓN------------------------------------------>
                     <form id="form-login" onsubmit="procesarLogin(event)" class="space-y-4">
                         <div class="group">
                             <label for="login-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
@@ -689,64 +670,7 @@
 </div>
 </main>
 
-<!-- ==================== BURBUJA FLOTANTE (COTIZACIÓN / CONTACTO) ==================== -->
-<div id="burbuja-flotante-kyg" class="fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-    <!-- Panel desplegable de acciones rápidas -->
-    <div id="burbuja-panel-kyg"
-         class="hidden w-72 rounded-2xl bg-navy-900/95 backdrop-blur-md border border-slate-700/80 shadow-2xl p-4 space-y-2.5 text-white transition-all">
-        <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
-            <div>
-                <p class="text-xs font-extrabold uppercase tracking-wider text-cyan-400">INSTALACIONES KYG</p>
-                <p class="text-[11px] text-slate-400">Cotizaciones, CCTV y Soporte IT</p>
-            </div>
-            <button type="button" onclick="toggleBurbujaKYG(false)" aria-label="Cerrar menú flotante"
-                    class="w-7 h-7 rounded-lg bg-navy-800 hover:bg-white text-slate-300 hover:text-navy-950 flex items-center justify-center text-xs transition-colors">
-                <i class="fa-solid fa-xmark"></i>
-            </button>
-        </div>
-
-        <a href="solicitud.html" onclick="toggleBurbujaKYG(false)"
-           class="w-full px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-white hover:text-navy-950 focus:text-navy-950 text-xs font-bold flex items-center justify-between transition-all duration-200 group">
-            <span class="flex items-center gap-2.5">
-                <i class="fa-solid fa-file-invoice-dollar text-cyan-400 group-hover:text-navy-950 transition-colors"></i>
-                <span>Solicitud</span>
-            </span>
-            <i class="fa-solid fa-arrow-up text-[10px] opacity-70"></i>
-        </a>
-
-        <a href="https://wa.me/50766846175?text=Hola%20INSTALACIONES%20KYG%2C%20deseo%20solicitar%20una%20cotizaci%C3%B3n."
-           target="_blank" rel="noopener noreferrer"
-           class="w-full px-3.5 py-2.5 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-white hover:text-navy-950 focus:text-navy-950 text-xs font-bold flex items-center justify-between transition-all duration-200 group">
-            <span class="flex items-center gap-2.5">
-                <i class="fa-brands fa-whatsapp text-emerald-400 group-hover:text-emerald-600 text-sm transition-colors"></i>
-                <span>WhatsApp</span>
-            </span>
-            <i class="fa-solid fa-arrow-up-right-from-square text-[10px] opacity-70"></i>
-        </a>
-
-        <div class="grid grid-cols-2 gap-2 pt-0.5">
-            <button type="button" onclick="copiarDatoBurbujaKYG('+507 6684-6175', this)"
-                    class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-200">
-                <i class="fa-regular fa-copy text-cyan-400"></i>
-                <span>Copiar Tel.</span>
-            </button>
-            <a href="pqr.html"
-               class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-200">
-                <i class="fa-solid fa-clipboard-question text-cyan-400"></i>
-                <span>Centro PQR</span>
-            </a>
-        </div>
-    </div>
-
-    <!-- Botón principal flotante -->
-    <button type="button" id="btn-burbuja-kyg" onclick="toggleBurbujaKYG()" aria-expanded="false" aria-controls="burbuja-panel-kyg"
-            class="h-14 px-5 rounded-full bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-2xl shadow-cyan-500/30 hover:shadow-white/30 border border-cyan-300/60 hover:border-white flex items-center gap-2.5 transition-all duration-200 hover:scale-105 cursor-pointer">
-        <i id="icono-burbuja-kyg" class="fa-solid fa-comment-dollar text-lg"></i>
-        <span>Solicitud</span>
-    </button>
-</div>
-
-<!-- ==================== FOOTER ==================== -->
+<!===================================FOOTER===================================>
     <footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800/80">
         <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
             <div class="flex items-center gap-2">
@@ -781,12 +705,27 @@
         </div>
     </footer>
 
-<!-- ==================== SCRIPTS ==================== -->
+<!=================================SCRIPTS=====================================>
     <script>
-/////Inicio de session y contraseña/////
-     (() => {
+/////Configuración personalizada de Tailwind, Carga de Tailwind CSS/////
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+                colors: {
+                    navy: { 950: '#040914', 900: '#0A1628', 800: '#112240', 700: '#1D3557' },
+                    cyan: { 400: '#22D3EE', 500: '#06B6D4', 600: '#0891B2' }
+                }
+            }
+        }
+    };
+    
+/////------------------Inicio de session y contraseña (Sincronizado con usuarios_7.html)-------------------------/////
+(() => {
     const STORAGE_KEY_SESSION = 'kyg_session_user';
-    const STORAGE_KEY_USERS = 'kyg_registered_users';
+    const STORAGE_KEY_ADMIN_SESSION = 'kyg_admin_sesion_activa_v1';
+    const STORAGE_KEY_USERS_PRIMARY = 'kyg_usuarios_sistema_v1';
+    const STORAGE_KEY_USERS_LEGACY = 'kyg_registered_users';
 
     const ADMIN_EMAILS = [
         'instalacioneskyg@gmail.com'
@@ -796,10 +735,36 @@
         'instalacioneskyg@gmail.com': 'AdminKYG2026!'
     };
 
+    function normalizarCorreo(email) {
+        return String(email ?? '').trim().toLowerCase();
+    }
+
+    function normalizarRol(rolRaw, isAdminRaw, emailNorm) {
+        const rolStr = String(rolRaw ?? '').trim().toLowerCase();
+        if (
+            isAdminRaw === true ||
+            ['admin', 'administrador', 'administrator', 'superadmin', 'super_admin'].includes(rolStr) ||
+            ADMIN_EMAILS.includes(emailNorm)
+        ) {
+            return 'admin';
+        }
+        return rolStr || 'user';
+    }
+
     function esUsuarioAdmin(usuario) {
         if (!usuario) return false;
-        if (usuario.role === 'admin' || usuario.isAdmin === true) return true;
-        return ADMIN_EMAILS.includes((usuario.email || '').trim().toLowerCase());
+        const emailNorm = normalizarCorreo(usuario.email || usuario.correo || usuario.mail);
+        return normalizarRol(usuario.role || usuario.rol, usuario.isAdmin, emailNorm) === 'admin';
+    }
+
+    function esUsuarioActivo(u) {
+        if (!u) return true;
+        if (u.activo === false || u.active === false) return false;
+        const estadoStr = String(u.estado ?? u.status ?? '').trim().toLowerCase();
+        if (['inactivo', 'inactive', 'suspendido', 'bloqueado', 'desactivado'].includes(estadoStr)) {
+            return false;
+        }
+        return true;
     }
 
     async function hashPassword(texto) {
@@ -814,23 +779,76 @@
         return btoa(unescape(encodeURIComponent(valor)));
     }
 
-    function obtenerUsuariosRegistrados() {
+    function encodeBase64Safe(texto) {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY_USERS);
-            const lista = raw ? JSON.parse(raw) : [];
-            return Array.isArray(lista) ? lista : [];
+            return btoa(unescape(encodeURIComponent(String(texto ?? ''))));
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function leerListaStorage(clave) {
+        try {
+            const raw = localStorage.getItem(clave);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
         } catch (_) {
             return [];
         }
     }
 
+    function obtenerUsuariosRegistrados() {
+        const primarios = leerListaStorage(STORAGE_KEY_USERS_PRIMARY);
+        const secundarios = leerListaStorage(STORAGE_KEY_USERS_LEGACY);
+
+        // Prioriza kyg_usuarios_sistema_v1 (usuarios.html) y completa con legacy si no existe ahí
+        const mapa = new Map();
+        secundarios.forEach((u) => {
+            const email = normalizarCorreo(u?.email || u?.correo || u?.mail);
+            if (email) mapa.set(email, u);
+        });
+        primarios.forEach((u) => {
+            const email = normalizarCorreo(u?.email || u?.correo || u?.mail);
+            if (email) mapa.set(email, u);
+        });
+
+        return Array.from(mapa.values()).map((u) => {
+            const email = normalizarCorreo(u?.email || u?.correo || u?.mail);
+            const rolOriginal = String(u?.rol || u?.role || '').trim();
+            const role = normalizarRol(rolOriginal, u?.isAdmin, email);
+            const isAdmin = role === 'admin';
+            return {
+                ...u,
+                name: String(u?.nombre || u?.name || u?.usuario || u?.fullName || '').trim(),
+                email,
+                rol: rolOriginal || (isAdmin ? 'Administrador' : 'Usuario'),
+                role,
+                isAdmin,
+                permisos: u?.permisos && typeof u.permisos === 'object'
+                    ? u.permisos
+                    : { cotizador: true, pqr: true },
+                activo: esUsuarioActivo(u)
+            };
+        });
+    }
+
     function guardarUsuariosRegistrados(lista) {
-        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(lista));
+        localStorage.setItem(STORAGE_KEY_USERS_PRIMARY, JSON.stringify(lista));
+        localStorage.setItem(STORAGE_KEY_USERS_LEGACY, JSON.stringify(lista));
     }
 
     function guardarSesionActiva(sesion) {
         localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesion));
         sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesion));
+        if (sesion?.isAdmin) {
+            sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, JSON.stringify(sesion));
+        }
+    }
+
+    function limpiarSesionStorage() {
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+        sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
     }
 
     function obtenerSesionActiva() {
@@ -839,8 +857,30 @@
         try {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.email) {
-                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(parsed));
-                return parsed;
+                const emailNorm = normalizarCorreo(parsed.email);
+                const usuarios = obtenerUsuariosRegistrados();
+                const registroActual = usuarios.find((u) => u.email === emailNorm);
+
+                if (registroActual && registroActual.activo === false) {
+                    limpiarSesionStorage();
+                    return null;
+                }
+
+                const role = registroActual
+                    ? registroActual.role
+                    : normalizarRol(parsed.role || parsed.rol, parsed.isAdmin, emailNorm);
+                const isAdmin = role === 'admin';
+                const sesionSincronizada = {
+                    ...parsed,
+                    email: emailNorm,
+                    name: (registroActual?.name || parsed.name || emailNorm.split('@')[0]),
+                    rol: registroActual?.rol || parsed.rol || (isAdmin ? 'Administrador' : 'Usuario'),
+                    role,
+                    isAdmin,
+                    permisos: registroActual?.permisos || parsed.permisos || { cotizador: true, pqr: true }
+                };
+                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesionSincronizada));
+                return sesionSincronizada;
             }
             return null;
         } catch (_) {
@@ -848,7 +888,85 @@
         }
     }
 
-    // Menú móvil y dropdowns de contacto
+    async function validarCredencialUsuario(usuario, passwordIngresada, emailNorm) {
+        const clave = String(passwordIngresada ?? '');
+        const hashIngresado = await hashPassword(clave);
+        const b64Ingresado = encodeBase64Safe(clave);
+
+        if (usuario) {
+            if (usuario.activo === false) {
+                return { ok: false, motivo: 'Esta cuenta está desactivada. Contacta al administrador.' };
+            }
+            const claveGuardada = usuario.password ?? usuario.clave;
+            if (typeof claveGuardada === 'string' && claveGuardada.length > 0) {
+                if (claveGuardada === clave || claveGuardada === hashIngresado) {
+                    return { ok: true, usuarioActualizado: usuario };
+                }
+                return { ok: false, motivo: 'Contraseña incorrecta para esta cuenta registrada.' };
+            }
+            if (usuario.passwordHash) {
+                if (usuario.passwordHash === hashIngresado) {
+                    return { ok: true, usuarioActualizado: usuario };
+                }
+                return { ok: false, motivo: 'Contraseña incorrecta para esta cuenta registrada.' };
+            }
+            if (usuario.passwordBase64) {
+                if (usuario.passwordBase64 === b64Ingresado) {
+                    return { ok: true, usuarioActualizado: usuario };
+                }
+                return { ok: false, motivo: 'Contraseña incorrecta para esta cuenta registrada.' };
+            }
+            if (ADMIN_EMAILS.includes(emailNorm) && ADMIN_DEFAULT_PASSWORDS[emailNorm]) {
+                if (clave !== ADMIN_DEFAULT_PASSWORDS[emailNorm]) {
+                    return { ok: false, motivo: 'Contraseña incorrecta para la cuenta administradora.' };
+                }
+                return { ok: true, usuarioActualizado: { ...usuario, password: clave, passwordHash: hashIngresado } };
+            }
+            return { ok: true, usuarioActualizado: { ...usuario, password: clave, passwordHash: hashIngresado } };
+        }
+
+        if (ADMIN_EMAILS.includes(emailNorm)) {
+            const claveAdminEsperada = ADMIN_DEFAULT_PASSWORDS[emailNorm] || 'AdminKYG2026!';
+            if (clave !== claveAdminEsperada) {
+                return { ok: false, motivo: 'Contraseña incorrecta para la cuenta administradora.' };
+            }
+            return { ok: true, usuarioActualizado: null };
+        }
+
+        return { ok: false, motivo: 'No encontramos una cuenta registrada con ese correo. Crea una cuenta primero.' };
+    }
+
+    function verificarPasswordRegistrada() {
+        const statusEl = document.getElementById('login-password-status');
+        const email = normalizarCorreo(document.getElementById('login-email')?.value);
+        const pass = document.getElementById('login-password')?.value || '';
+        if (!statusEl) return;
+
+        if (!email || !pass) {
+            statusEl.classList.add('hidden');
+            statusEl.textContent = '';
+            return;
+        }
+
+        const usuarios = obtenerUsuariosRegistrados();
+        const encontrado = usuarios.find((u) => u.email === email);
+        if (!encontrado && !ADMIN_EMAILS.includes(email)) {
+            statusEl.classList.remove('hidden');
+            statusEl.className = 'mt-1.5 text-xs font-semibold flex items-center gap-1.5 text-amber-300';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Correo no encontrado en usuarios registrados.</span>';
+            return;
+        }
+
+        if (encontrado && encontrado.activo === false) {
+            statusEl.classList.remove('hidden');
+            statusEl.className = 'mt-1.5 text-xs font-semibold flex items-center gap-1.5 text-rose-400';
+            statusEl.innerHTML = '<i class="fa-solid fa-user-slash"></i><span>Usuario inactivo.</span>';
+            return;
+        }
+
+        statusEl.classList.add('hidden');
+    }
+
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn?.addEventListener('click', () => {
@@ -933,13 +1051,6 @@
         }
     }
 
-    function autocompletarDemoAdmin() {
-        const emailInput = document.getElementById('login-email');
-        const passInput = document.getElementById('login-password');
-        if (emailInput) emailInput.value = 'instalacioneskyg@gmail.com';
-        if (passInput) passInput.value = 'AdminKYG2026!';
-    }
-
     function mostrarAlertaAuth(mensaje, tipo = 'info') {
         const alertBox = document.getElementById('auth-alert');
         if (!alertBox) return;
@@ -974,14 +1085,14 @@
     }
 
     async function recuperarPassword() {
-        const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+        const email = normalizarCorreo(document.getElementById('login-email')?.value);
         if (!email) {
             mostrarAlertaAuth('Ingresa tu correo electrónico para enviar las instrucciones.', 'info');
             return;
         }
 
         const usuarios = obtenerUsuariosRegistrados();
-        const idx = usuarios.findIndex((u) => (u.email || '').toLowerCase() === email);
+        const idx = usuarios.findIndex((u) => u.email === email);
         if (idx === -1 && !ADMIN_EMAILS.includes(email)) {
             mostrarAlertaAuth('Ese correo no está registrado en este navegador.', 'error');
             return;
@@ -991,14 +1102,20 @@
         const passwordHash = await hashPassword(claveTemporal);
 
         if (idx >= 0) {
-            usuarios[idx].passwordHash = passwordHash;
+            usuarios[idx] = { ...usuarios[idx], password: claveTemporal, passwordHash };
             guardarUsuariosRegistrados(usuarios);
         } else {
             usuarios.push({
-                name: 'Admin',
+                id: `usr-${Date.now()}`,
+                nombre: 'AdminKYG',
+                name: 'AdminKYG',
                 email,
+                rol: 'Administrador',
                 role: 'admin',
                 isAdmin: true,
+                permisos: { cotizador: true, pqr: true },
+                activo: true,
+                password: claveTemporal,
                 passwordHash
             });
             guardarUsuariosRegistrados(usuarios);
@@ -1016,7 +1133,7 @@
         event?.preventDefault();
         event?.stopPropagation();
 
-        const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+        const email = normalizarCorreo(document.getElementById('login-email')?.value);
         const password = document.getElementById('login-password')?.value || '';
 
         if (!email || !password) {
@@ -1025,55 +1142,39 @@
         }
 
         const usuariosGuardados = obtenerUsuariosRegistrados();
-        const encontrado = usuariosGuardados.find((u) => (u.email || '').toLowerCase() === email);
+        const idx = usuariosGuardados.findIndex((u) => u.email === email);
+        const encontrado = idx >= 0 ? usuariosGuardados[idx] : null;
         const isAdminEmail = ADMIN_EMAILS.includes(email);
-        const hashIngresado = await hashPassword(password);
 
-        // Si el usuario está registrado, exigir que su contraseña coincida
-        if (encontrado) {
-            if (encontrado.passwordHash) {
-                if (encontrado.passwordHash !== hashIngresado) {
-                    mostrarAlertaAuth('Contraseña incorrecta para esta cuenta registrada.', 'error');
-                    document.getElementById('login-password')?.focus();
-                    return;
-                }
-            } else if (isAdminEmail && ADMIN_DEFAULT_PASSWORDS[email] && password !== ADMIN_DEFAULT_PASSWORDS[email]) {
-                mostrarAlertaAuth('Contraseña incorrecta para la cuenta administradora.', 'error');
-                document.getElementById('login-password')?.focus();
-                return;
-            } else {
-                // Cuentas antiguas sin hash guardado: registrar su contraseña en el primer acceso válido
-                encontrado.passwordHash = hashIngresado;
-                guardarUsuariosRegistrados(usuariosGuardados);
-            }
-        } else if (isAdminEmail) {
-            const claveAdminEsperada = ADMIN_DEFAULT_PASSWORDS[email] || 'AdminKYG2026!';
-            if (password !== claveAdminEsperada) {
-                mostrarAlertaAuth('Contraseña incorrecta para la cuenta administradora.', 'error');
-                document.getElementById('login-password')?.focus();
-                return;
-            }
-        } else {
-            mostrarAlertaAuth('No encontramos una cuenta registrada con ese correo. Crea una cuenta primero.', 'error');
+        const validacion = await validarCredencialUsuario(encontrado, password, email);
+        if (!validacion.ok) {
+            mostrarAlertaAuth(validacion.motivo, 'error');
+            document.getElementById('login-password')?.focus();
             return;
         }
 
-        const nombreMostrar = encontrado?.name || (isAdminEmail ? 'Admin' : email.split('@')[0]);
+        let usuarioFinal = encontrado;
+        if (validacion.usuarioActualizado && idx >= 0) {
+            usuarioFinal = validacion.usuarioActualizado;
+            usuariosGuardados[idx] = usuarioFinal;
+            guardarUsuariosRegistrados(usuariosGuardados);
+        }
+
+        const esAdmin = Boolean(usuarioFinal?.role === 'admin' || usuarioFinal?.isAdmin === true || isAdminEmail);
+        const nombreMostrar = usuarioFinal?.name || (isAdminEmail ? 'AdminKYG' : email.split('@')[0]);
         const sesion = {
             name: nombreMostrar,
             email,
-            role: (encontrado?.role === 'admin' || isAdminEmail) ? 'admin' : 'user',
-            isAdmin: Boolean(encontrado?.isAdmin || isAdminEmail),
+            rol: usuarioFinal?.rol || (esAdmin ? 'Administrador' : 'Usuario'),
+            role: esAdmin ? 'admin' : (usuarioFinal?.role || 'user'),
+            isAdmin: esAdmin,
+            permisos: usuarioFinal?.permisos || { cotizador: true, pqr: true },
             loginAt: new Date().toISOString()
         };
 
         guardarSesionActiva(sesion);
         actualizarUIUsuario(sesion);
         cerrarModalAuth();
-
-        if (esUsuarioAdmin(sesion)) {
-            window.location.href = 'index.html';
-        }
     }
 
     async function procesarRegistro(event) {
@@ -1081,7 +1182,7 @@
         event?.stopPropagation();
 
         const name = (document.getElementById('reg-name')?.value || '').trim();
-        const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
+        const email = normalizarCorreo(document.getElementById('reg-email')?.value);
         const password = document.getElementById('reg-password')?.value || '';
 
         if (!name || !email) {
@@ -1098,16 +1199,23 @@
         const passwordHash = await hashPassword(password);
 
         const nuevoUsuario = {
+            id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            nombre: name,
             name,
             email,
+            rol: isAdminEmail ? 'Administrador' : 'Asesor Comercial',
             role: isAdminEmail ? 'admin' : 'user',
             isAdmin: isAdminEmail,
-            passwordHash
+            permisos: { cotizador: true, pqr: true },
+            activo: true,
+            password,
+            passwordHash,
+            creadoEn: new Date().toLocaleDateString('es-PA')
         };
 
-        const idx = usuariosGuardados.findIndex((u) => (u.email || '').toLowerCase() === email);
+        const idx = usuariosGuardados.findIndex((u) => u.email === email);
         if (idx >= 0) {
-            usuariosGuardados[idx] = { ...usuariosGuardados[idx], ...nuevoUsuario };
+            usuariosGuardados[idx] = { ...usuariosGuardados[idx], ...nuevoUsuario, id: usuariosGuardados[idx].id };
         } else {
             usuariosGuardados.push(nuevoUsuario);
         }
@@ -1116,8 +1224,10 @@
         const sesion = {
             name,
             email,
+            rol: nuevoUsuario.rol,
             role: nuevoUsuario.role,
             isAdmin: nuevoUsuario.isAdmin,
+            permisos: nuevoUsuario.permisos,
             loginAt: new Date().toISOString()
         };
 
@@ -1127,9 +1237,6 @@
         setTimeout(() => {
             actualizarUIUsuario(sesion);
             cerrarModalAuth();
-            if (esUsuarioAdmin(sesion)) {
-                window.location.href = 'index.html';
-            }
         }, 400);
     }
 
@@ -1139,23 +1246,18 @@
     }
 
     function cerrarSesion() {
-        localStorage.removeItem(STORAGE_KEY_SESSION);
-        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+        limpiarSesionStorage();
         actualizarUIUsuario(null);
         document.getElementById('user-dropdown')?.classList.add('hidden');
     }
 
     window.addEventListener('storage', (event) => {
-        if (event.key === STORAGE_KEY_SESSION) {
-            if (!event.newValue) {
-                actualizarUIUsuario(null);
-                return;
-            }
-            try {
-                actualizarUIUsuario(JSON.parse(event.newValue));
-            } catch (_) {
-                actualizarUIUsuario(null);
-            }
+        if (
+            event.key === STORAGE_KEY_SESSION ||
+            event.key === STORAGE_KEY_USERS_PRIMARY ||
+            event.key === STORAGE_KEY_USERS_LEGACY
+        ) {
+            actualizarUIUsuario(obtenerSesionActiva());
         }
     });
 
@@ -1168,6 +1270,8 @@
         const adminPqrMobile = document.getElementById('admin-pqr-link-mobile');
         const adminBadgeDesktop = document.getElementById('admin-badge-desktop');
         const adminBadgeMobile = document.getElementById('admin-badge-mobile');
+        const adminUsersDesktop = document.getElementById('admin-usuarios-link-desktop') || document.getElementById('admin-usuario-link-desktop');
+        const adminUsersMobile = document.getElementById('admin-usuarios-link-mobile');
 
         if (sesion && sesion.email) {
             const inicial = (sesion.name || sesion.email).charAt(0).toUpperCase();
@@ -1196,6 +1300,10 @@
             adminPqrMobile?.classList.toggle('flex', isAdmin);
             adminBadgeDesktop?.classList.toggle('hidden', !isAdmin);
             adminBadgeMobile?.classList.toggle('hidden', !isAdmin);
+            adminUsersDesktop?.classList.toggle('hidden', !isAdmin);
+            adminUsersDesktop?.classList.toggle('flex', isAdmin);
+            adminUsersMobile?.classList.toggle('hidden', !isAdmin);
+            adminUsersMobile?.classList.toggle('flex', isAdmin);
         } else {
             btnLoginDesktop?.classList.remove('hidden');
             userMenuDesktop?.classList.add('hidden');
@@ -1208,26 +1316,30 @@
             adminPqrMobile?.classList.remove('flex');
             adminBadgeDesktop?.classList.add('hidden');
             adminBadgeMobile?.classList.add('hidden');
+            adminUsersDesktop?.classList.add('hidden');
+            adminUsersDesktop?.classList.remove('flex');
+            adminUsersMobile?.classList.add('hidden');
+            adminUsersMobile?.classList.remove('flex');
         }
     }
 
-    // Exponer funciones al ámbito global para los atributos HTML (onclick / onsubmit)
     window.toggleContactoDesktop = toggleContactoDesktop;
     window.toggleContactoMobile = toggleContactoMobile;
     window.copiarDatoContacto = copiarDatoContacto;
     window.abrirModalAuth = abrirModalAuth;
     window.cerrarModalAuth = cerrarModalAuth;
     window.cambiarTabAuth = cambiarTabAuth;
-    window.autocompletarDemoAdmin = autocompletarDemoAdmin;
     window.mostrarAlertaAuth = mostrarAlertaAuth;
     window.togglePasswordVisibility = togglePasswordVisibility;
     window.recuperarPassword = recuperarPassword;
     window.procesarLogin = procesarLogin;
     window.procesarRegistro = procesarRegistro;
+    window.verificarPasswordRegistrada = verificarPasswordRegistrada;
     window.toggleDropdownUsuario = toggleDropdownUsuario;
     window.cerrarSesion = cerrarSesion;
     window.actualizarUIUsuario = actualizarUIUsuario;
     window.esUsuarioAdmin = esUsuarioAdmin;
+    window.obtenerUsuariosRegistrados = obtenerUsuariosRegistrados;
 
     actualizarUIUsuario(obtenerSesionActiva());
 })();

@@ -1,0 +1,989 @@
+<!DOCTYPE html>
+<html lang="es" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Gestión de Usuarios | INSTALACIONES KYG</title>
+    <link rel="icon" type="image/jpeg" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w128">
+    <link rel="apple-touch-icon" href="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w256">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+</head>
+<body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
+
+<!-- ===================== BARRA DE NAVEGACIÓN ===================== -->
+<header class="fixed w-full top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg transition-all duration-300">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+        <div class="flex justify-between items-center h-20">
+            <!-- Logotipo -->
+            <a href="index.html" class="flex items-center space-x-3 group">
+                <div class="w-11 h-11 rounded-xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shadow-lg shadow-cyan-500/20 group-hover:scale-105 group-hover:border-cyan-400 transition-all shrink-0">
+                    <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w200"
+                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=114pJqyQF8GSVM_OTN05dWYzaw5022nE7&sz=w200';"
+                         alt="Logo INSTALACIONES KYG"
+                         class="w-full h-full object-contain p-0.5">
+                </div>
+                <div>
+                    <span class="text-white group-hover:text-cyan-400 font-extrabold text-xl tracking-tight block leading-none transition-colors">INSTALACIONES <span class="text-cyan-400 group-hover:text-white transition-colors">KYG</span></span>
+                    <span class="text-slate-400 group-hover:text-white text-[11px] font-medium tracking-widest uppercase transition-colors">Seguridad &amp; Soporte IT</span>
+                </div>
+            </a>
+
+            <!-- Menú Desktop -->
+            <nav class="hidden md:flex items-center space-x-3 lg:space-x-4">
+                <a href="index.html" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">Inicio</a>
+                <a href="index.html#camaras" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">Cámaras IP y Análogas</a>
+                <a href="index.html#mantenimiento" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">Mantenimiento de Cómputo</a>
+                <a href="pqr.html" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">PQR</a>
+
+                <div class="flex items-center space-x-3 pl-2 border-l border-slate-700/80">
+                    <!-- Botón Iniciar Sesión (Estado desconectado) -->
+                    <a id="btn-open-login-desktop" href="index.html" class="group text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 border border-slate-700 hover:border-white focus:border-white bg-navy-800/60 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
+                        <span>Iniciar Sesión</span>
+                    </a>
+
+                    <!-- Menú de Usuario (Estado conectado) -->
+                    <div id="user-menu-desktop" class="hidden relative">
+                        <button type="button" onclick="toggleDropdownUsuario(event)" class="group flex items-center gap-2.5 bg-navy-800 hover:bg-white focus:bg-white border border-cyan-500/40 hover:border-white focus:border-white text-white hover:text-navy-950 focus:text-navy-950 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+                            <span id="user-avatar-desktop" class="w-6 h-6 rounded-full bg-cyan-500 group-hover:bg-navy-950 group-focus:bg-navy-950 text-navy-950 group-hover:text-white group-focus:text-white font-extrabold text-xs flex items-center justify-center transition-colors">U</span>
+                            <span id="user-name-desktop" class="max-w-[110px] truncate">Admin</span>
+                            <span id="admin-badge-desktop" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-wider">Admin</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
+                        </button>
+                        <!-- Dropdown -->
+                        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-navy-800 border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
+                            <div class="px-4 py-2 border-b border-slate-700">
+                                <p class="text-xs text-slate-400">Sesión iniciada como</p>
+                                <p id="user-email-desktop" class="text-xs font-semibold text-cyan-400 truncate">usuario@correo.com</p>
+                            </div>
+                            <a id="admin-pqr-link-desktop" href="centro-pqr.html"
+                               class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                                <span><i class="fa-solid fa-headset w-5 text-amber-400"></i>Centro PQR</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a id="admin-usuarios-link-desktop" href="usuarios.html"
+                               class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                                <span><i class="fa-solid fa-users-gear w-5 text-amber-400"></i>Usuarios</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="solicitud.html" class="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                                <i class="fa-solid fa-file-invoice w-5 text-cyan-400"></i> Nueva Solicitud
+                            </a>
+                            <button type="button" onclick="cerrarSesion()" class="w-full text-left px-4 py-2.5 text-sm text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                                <i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión
+                            </button>
+                        </div>
+                    </div>
+
+                    <!-- Botón Contacto -->
+                    <div id="contact-menu-desktop" class="relative">
+                        <button type="button" id="btn-contacto-desktop" onclick="toggleContactoDesktop(event)" aria-expanded="false" aria-controls="contacto-dropdown-desktop"
+                                class="bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-500/20 hover:shadow-white/30 inline-flex items-center gap-2">
+                            <span>Contacto</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-desktop"></i>
+                        </button>
+
+                        <div id="contacto-dropdown-desktop" class="hidden absolute right-0 mt-2.5 w-72 bg-navy-800 border border-slate-700 rounded-2xl shadow-2xl p-3 space-y-2 z-50">
+                            <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
+                                <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
+                                <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
+                                        class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                            <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
+                                <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
+                                <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
+                                        class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </nav>
+
+            <!-- Botón Menú Móvil -->
+            <div class="md:hidden flex items-center gap-2">
+                <a id="btn-open-login-mobile-icon" href="index.html" aria-label="Iniciar sesión" class="text-cyan-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg bg-navy-800 border border-slate-700 hover:border-white focus:border-white transition-colors">
+                    <i class="fa-solid fa-user text-lg"></i>
+                </a>
+                <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-white transition-colors">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
+            </div>
+        </div>
+    </div>
+
+    <!-- Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-b border-slate-700 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+        <a href="index.html" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-house w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Inicio
+        </a>
+        <a href="index.html#camaras" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-video w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Cámaras IP y Análogas
+        </a>
+        <a href="index.html#mantenimiento" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-laptop-medical w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Mantenimiento de Cómputo
+        </a>
+        <a href="pqr.html" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-clipboard-question w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> PQR
+        </a>
+
+        <!-- Control de sesión móvil -->
+        <div id="mobile-auth-logged-out" class="pt-2 border-t border-slate-700">
+            <a href="index.html" class="group w-full px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 bg-navy-900 border border-slate-700 hover:border-white focus:border-white transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Iniciar Sesión / Registro
+            </a>
+        </div>
+        <div id="mobile-auth-logged-in" class="hidden pt-2 border-t border-slate-700 space-y-2">
+            <div class="px-4 py-2 bg-navy-900/70 rounded-xl flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <p id="user-name-mobile" class="text-sm font-bold text-white">Admin</p>
+                        <span id="admin-badge-mobile" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase">Admin</span>
+                    </div>
+                    <p id="user-email-mobile" class="text-xs text-cyan-400">usuario@correo.com</p>
+                </div>
+                <button type="button" onclick="cerrarSesion()" class="text-xs font-bold text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 hover:border-white focus:border-white transition-colors">
+                    Salir
+                </button>
+            </div>
+            <a id="admin-pqr-link-mobile" href="centro-pqr.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>Centro PQR</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a id="admin-usuarios-link-mobile" href="usuarios.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                <span><i class="fa-solid fa-users-gear mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>Usuarios</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+
+        <!-- Botón Contacto Móvil -->
+        <div class="pt-3 border-t border-slate-700">
+            <button type="button" id="btn-contacto-mobile" onclick="toggleContactoMobile()" aria-expanded="false" aria-controls="contacto-panel-mobile"
+                    class="w-full px-4 py-3 rounded-xl text-base font-bold bg-cyan-500 text-navy-950 hover:bg-white focus:bg-white transition-colors flex items-center justify-center gap-2">
+                <span>Contacto</span>
+                <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-mobile"></i>
+            </button>
+            <div id="contacto-panel-mobile" class="hidden mt-2 space-y-2 bg-navy-900/90 border border-slate-700 rounded-xl p-3">
+                <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
+                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
+                    <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
+                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
+                        <i class="fa-regular fa-copy text-xs"></i>
+                    </button>
+                </div>
+                <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
+                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
+                    <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
+                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
+                        <i class="fa-regular fa-copy text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!-- AVISO DE ACCESO RESTRINGIDO (solo visible si no hay sesión admin) -->
+<section id="bloqueo-acceso" class="hidden flex-1 max-w-lg w-full mx-auto px-4 pt-32 pb-12 flex items-center justify-center">
+    <div class="w-full rounded-2xl bg-navy-900 border border-rose-500/40 p-6 text-center space-y-4 shadow-2xl">
+        <div class="w-12 h-12 rounded-2xl bg-rose-500/15 border border-rose-500/30 text-rose-400 flex items-center justify-center mx-auto text-xl">
+            <i class="fa-solid fa-shield-halved"></i>
+        </div>
+        <h1 class="text-lg font-extrabold text-white">Acceso Restringido</h1>
+        <p class="text-xs text-slate-400">
+            Debes iniciar sesión con una cuenta de <strong class="text-amber-300">Administrador</strong> para gestionar usuarios del sistema.
+        </p>
+        <a href="index.html" class="inline-flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 font-extrabold text-xs transition-all">
+            <i class="fa-solid fa-arrow-left"></i>
+            <span>Ir al inicio e iniciar sesión</span>
+        </a>
+    </div>
+</section>
+
+<!-- ====================================== CONTENIDO PRINCIPAL ====================================== -->
+<main id="panel-usuarios-main" class="hidden flex-1 max-w-6xl w-full mx-auto px-4 sm:px-6 pt-28 pb-8 space-y-6">
+
+    <!-- Alerta dinámica -->
+    <div id="alerta-usuarios" class="hidden rounded-2xl border px-4 py-3 text-xs font-semibold flex items-center justify-between gap-3">
+        <div class="flex items-center gap-2">
+            <i id="alerta-icono" class="fa-solid fa-circle-check"></i>
+            <span id="alerta-texto"></span>
+        </div>
+        <button type="button" onclick="ocultarAlerta()" class="opacity-70 hover:opacity-100 cursor-pointer">
+            <i class="fa-solid fa-xmark"></i>
+        </button>
+    </div>
+
+    <!-- Formulario de Creación / Edición de Usuario -->
+    <section class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-5 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 pb-4 border-b border-slate-800">
+            <div>
+                <span class="text-[11px] font-extrabold uppercase tracking-widest text-cyan-400">Control de Acceso</span>
+                <h1 id="titulo-formulario" class="text-lg sm:text-xl font-extrabold text-white mt-0.5">
+                    Crear Nuevo Usuario
+                </h1>
+                <p class="text-xs text-slate-400">Asigna credenciales y define a qué módulos puede ingresar cada usuario.</p>
+            </div>
+            <button id="btn-cancelar-edicion" type="button" onclick="cancelarEdicion()"
+                    class="hidden px-3.5 py-2 rounded-xl bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-slate-300 hover:text-navy-950 text-xs font-bold transition-all cursor-pointer">
+                <i class="fa-solid fa-xmark mr-1"></i> Cancelar edición
+            </button>
+        </div>
+
+        <form id="form-usuario" onsubmit="guardarUsuario(event)" class="space-y-4">
+            <input type="hidden" id="usr-id" value="">
+
+            <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-4">
+                <div>
+                    <label for="usr-nombre" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Nombre Completo
+                    </label>
+                    <input type="text" id="usr-nombre" required placeholder="Ej. Carlos Mendoza"
+                           class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="usr-email" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Usuario / Correo
+                    </label>
+                    <input type="email" id="usr-email" required placeholder="usuario@instalacioneskyg.com"
+                           class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm focus:outline-none">
+                </div>
+
+                <div>
+                    <label for="usr-pass" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Contraseña
+                    </label>
+                    <div class="relative">
+                        <input type="password" id="usr-pass" required minlength="6" placeholder="Mínimo 6 caracteres"
+                               class="campo-llenado w-full pl-3.5 pr-10 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm focus:outline-none">
+                        <button type="button" onclick="togglePassForm()"
+                                class="absolute inset-y-0 right-0 pr-3 flex items-center text-slate-400 hover:text-cyan-400 cursor-pointer"
+                                title="Mostrar / ocultar contraseña">
+                            <i id="ico-pass-form" class="fa-regular fa-eye text-sm"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <div>
+                    <label for="usr-rol" class="block text-xs font-semibold uppercase tracking-wider text-slate-300 mb-1.5">
+                        Rol / Cargo
+                    </label>
+                    <select id="usr-rol"
+                            class="campo-llenado w-full px-3.5 py-2.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-sm font-semibold focus:outline-none cursor-pointer">
+                        <option value="Asesor Comercial">Asesor Comercial</option>
+                        <option value="Soporte PQR">Soporte PQR</option>
+                        <option value="Técnico / Operativo">Técnico / Operativo</option>
+                        <option value="Administrador">Administrador</option>
+                    </select>
+                </div>
+            </div>
+
+            <div class="rounded-xl bg-navy-950/80 border border-slate-800 p-4 space-y-3">
+                <span class="block text-xs font-extrabold uppercase tracking-wider text-cyan-400">
+                    Permisos de Acceso a Módulos
+                </span>
+                <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-navy-900 border border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer select-none">
+                        <input type="checkbox" id="perm-cotizador" checked
+                               class="mt-0.5 rounded border-slate-700 bg-navy-950 text-cyan-500 focus:ring-cyan-400 cursor-pointer">
+                        <div>
+                            <span class="text-sm font-bold text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-calculator text-cyan-400"></i>
+                                Cotizador Privado
+                            </span>
+                            <span class="text-xs text-slate-400 block mt-0.5">
+                                Crear, editar, imprimir y enviar cotizaciones y ver solicitudes.
+                            </span>
+                        </div>
+                    </label>
+
+                    <label class="flex items-start gap-3 p-3 rounded-xl bg-navy-900 border border-slate-800 hover:border-cyan-500/50 transition-all cursor-pointer select-none">
+                        <input type="checkbox" id="perm-pqr" checked
+                               class="mt-0.5 rounded border-slate-700 bg-navy-950 text-cyan-500 focus:ring-cyan-400 cursor-pointer">
+                        <div>
+                            <span class="text-sm font-bold text-white flex items-center gap-1.5">
+                                <i class="fa-solid fa-headset text-cyan-400"></i>
+                                Centro PQR
+                            </span>
+                            <span class="text-xs text-slate-400 block mt-0.5">
+                                Gestionar peticiones, quejas, reclamos y tickets de soporte.
+                            </span>
+                        </div>
+                    </label>
+                </div>
+            </div>
+
+            <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+                <label class="inline-flex items-center gap-2 text-xs text-slate-300 cursor-pointer select-none">
+                    <input type="checkbox" id="usr-activo" checked
+                           class="rounded border-slate-700 bg-navy-950 text-cyan-500 focus:ring-cyan-400 cursor-pointer">
+                    <span>Usuario activo (puede iniciar sesión inmediatamente)</span>
+                </label>
+
+                <button type="submit" id="btn-guardar-usuario"
+                        class="px-5 py-2.5 rounded-xl bg-cyan-500 hover:bg-white text-navy-950 font-extrabold text-xs sm:text-sm transition-all inline-flex items-center gap-2 shadow-lg shadow-cyan-500/20 cursor-pointer">
+                    <i class="fa-solid fa-user-plus"></i>
+                    <span>Guardar Usuario</span>
+                </button>
+            </div>
+        </form>
+    </section>
+
+    <!-- Listado de Usuarios Registrados -->
+    <section class="rounded-2xl bg-navy-900 border border-slate-800 p-5 sm:p-6 space-y-4 shadow-xl">
+        <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-3 pb-3 border-b border-slate-800">
+            <div>
+                <div class="flex items-center gap-2">
+                    <h2 class="text-sm font-extrabold uppercase tracking-wider text-cyan-400">Usuarios Registrados</h2>
+                    <span id="badge-total-usuarios" class="px-2 py-0.5 rounded-full bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-xs font-bold">0</span>
+                </div>
+                <p class="text-xs text-slate-400 mt-0.5">Administra los accesos activos para Cotizador y Centro PQR.</p>
+            </div>
+
+            <div class="flex flex-wrap items-center gap-2">
+                <select id="filtro-modulo" onchange="renderizarUsuarios()"
+                        class="campo-llenado px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-xs font-semibold focus:outline-none cursor-pointer">
+                    <option value="todos">Todos los módulos</option>
+                    <option value="cotizador">Solo Cotizador</option>
+                    <option value="pqr">Solo Centro PQR</option>
+                </select>
+                <input type="search" id="buscar-usuario" oninput="renderizarUsuarios()" placeholder="Buscar nombre, correo o rol..."
+                       class="campo-llenado px-3 py-1.5 rounded-xl bg-navy-950 border border-slate-700 focus:border-cyan-400 text-white text-xs focus:outline-none">
+            </div>
+        </div>
+
+        <div class="overflow-x-auto rounded-xl border border-slate-800">
+            <table class="w-full text-left border-collapse text-sm">
+                <thead>
+                    <tr class="bg-navy-950 text-slate-400 text-xs uppercase tracking-wider border-b border-slate-800">
+                        <th class="py-3 px-4">Usuario</th>
+                        <th class="py-3 px-3">Rol</th>
+                        <th class="py-3 px-3">Accesos</th>
+                        <th class="py-3 px-3 text-center">Estado</th>
+                        <th class="py-3 px-4 text-right">Acciones</th>
+                    </tr>
+                </thead>
+                <tbody id="tbody-usuarios" class="divide-y divide-slate-800/80"></tbody>
+            </table>
+        </div>
+    </section>
+
+</main>
+
+<!-- ==================== FOOTER ==================== -->
+<footer class="bg-navy-950 text-slate-400 py-10 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <div class="flex items-center gap-2">
+            <span class="font-extrabold text-white">INSTALACIONES <span class="text-cyan-400">KYG</span></span>
+            <span>•</span>
+            <span>Cámaras de Seguridad y Soporte Técnico</span>
+        </div>
+        <div class="flex items-center gap-4 text-xs">
+            <span class="inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-mobile-screen-button text-cyan-400" aria-hidden="true"></i>
+                <span>+507 6684-6175</span>
+            </span>
+            <span class="text-slate-600">·</span>
+            <span class="inline-flex items-center gap-1.5">
+                <i class="fa-solid fa-envelope text-cyan-400" aria-hidden="true"></i>
+                <span>instalacioneskyg@gmail.com</span>
+            </span>
+        </div>
+    </div>
+</footer>
+
+<script>
+    tailwind.config = {
+        theme: {
+            extend: {
+                fontFamily: { sans: ['Inter', 'sans-serif'] },
+                colors: {
+                    navy: { 950: '#040914', 900: '#0A1628', 800: '#112240', 700: '#1D3557' },
+                    cyan: { 400: '#22D3EE', 500: '#06B6D4', 600: '#0891B2' }
+                }
+            }
+        }
+    };
+
+//=========================================USUARIO Y CONTRASEÑA===========================//
+(() => {
+    const USUARIOS_KEY        = 'kyg_usuarios_sistema_v1';
+    const USUARIOS_LEGACY_KEY = 'kyg_registered_users';
+    const SESION_KEY          = 'kyg_admin_sesion_activa_v1';
+    const SESION_USER_KEY     = 'kyg_session_user';
+    const LOGIN_URL           = 'index.html';
+    const ADMIN_EMAILS        = ['instalacioneskyg@gmail.com'];
+    const CORREOS_ELIMINABLES = [
+        'gustavoabm1992@hotmail.com',
+        'gustavo150792@gmail.com'
+    ];
+
+    function normalizarCorreo(email) {
+        return String(email ?? '').trim().toLowerCase();
+    }
+
+    function esAdminSesion(sesion) {
+        if (!sesion || !sesion.email) return false;
+        const email = normalizarCorreo(sesion.email);
+        const rol = String(sesion.rol || sesion.role || '').trim().toLowerCase();
+        return (
+            sesion.isAdmin === true ||
+            ['admin', 'administrador', 'administrator'].includes(rol) ||
+            ADMIN_EMAILS.includes(email)
+        );
+    }
+
+    function obtenerSesionActual() {
+        try {
+            const raw = localStorage.getItem(SESION_USER_KEY) || sessionStorage.getItem(SESION_USER_KEY) || sessionStorage.getItem(SESION_KEY);
+            return raw ? JSON.parse(raw) : null;
+        } catch (_) {
+            return null;
+        }
+    }
+
+    function actualizarHeaderSesion(sesion) {
+        const btnLoginDesk = document.getElementById('btn-open-login-desktop');
+        const menuDesk = document.getElementById('user-menu-desktop');
+        const mobOut = document.getElementById('mobile-auth-logged-out');
+        const mobIn = document.getElementById('mobile-auth-logged-in');
+        const isAdmin = esAdminSesion(sesion);
+
+        if (sesion && sesion.email) {
+            const nombre = sesion.name || sesion.nombre || sesion.email.split('@')[0];
+            btnLoginDesk?.classList.add('hidden');
+            menuDesk?.classList.remove('hidden');
+            mobOut?.classList.add('hidden');
+            mobIn?.classList.remove('hidden');
+
+            const av = document.getElementById('user-avatar-desktop');
+            const nmD = document.getElementById('user-name-desktop');
+            const emD = document.getElementById('user-email-desktop');
+            const nmM = document.getElementById('user-name-mobile');
+            const emM = document.getElementById('user-email-mobile');
+
+            if (av) av.textContent = nombre.charAt(0).toUpperCase();
+            if (nmD) nmD.textContent = nombre;
+            if (emD) emD.textContent = sesion.email;
+            if (nmM) nmM.textContent = nombre;
+            if (emM) emM.textContent = sesion.email;
+
+            document.getElementById('admin-badge-desktop')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-badge-mobile')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-pqr-link-desktop')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-pqr-link-desktop')?.classList.toggle('flex', isAdmin);
+            document.getElementById('admin-usuarios-link-desktop')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-usuarios-link-desktop')?.classList.toggle('flex', isAdmin);
+            document.getElementById('admin-pqr-link-mobile')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-pqr-link-mobile')?.classList.toggle('flex', isAdmin);
+            document.getElementById('admin-usuarios-link-mobile')?.classList.toggle('hidden', !isAdmin);
+            document.getElementById('admin-usuarios-link-mobile')?.classList.toggle('flex', isAdmin);
+        } else {
+            btnLoginDesk?.classList.remove('hidden');
+            menuDesk?.classList.add('hidden');
+            mobOut?.classList.remove('hidden');
+            mobIn?.classList.add('hidden');
+        }
+    }
+
+    function verificarAccesoAdmin() {
+        const sesion = obtenerSesionActual();
+        actualizarHeaderSesion(sesion);
+        const esAdmin = esAdminSesion(sesion);
+        document.getElementById('panel-usuarios-main')?.classList.toggle('hidden', !esAdmin);
+        document.getElementById('bloqueo-acceso')?.classList.toggle('hidden', esAdmin);
+        return esAdmin;
+    }
+
+    function cerrarSesion() {
+        try {
+            sessionStorage.removeItem(SESION_KEY);
+            sessionStorage.removeItem(SESION_USER_KEY);
+            localStorage.removeItem(SESION_USER_KEY);
+        } catch (_) {}
+        window.location.href = encodeURI(LOGIN_URL);
+    }
+
+    function toggleDropdownUsuario(event) {
+        event?.stopPropagation();
+        document.getElementById('contacto-dropdown-desktop')?.classList.add('hidden');
+        document.getElementById('user-dropdown')?.classList.toggle('hidden');
+    }
+
+    function esc(str) {
+        return String(str ?? '')
+            .replace(/&/g, '&amp;')
+            .replace(/</g, '&lt;')
+            .replace(/>/g, '&gt;')
+            .replace(/"/g, '&quot;');
+    }
+
+    function mostrarAlerta(mensaje, tipo = 'ok') {
+        const box = document.getElementById('alerta-usuarios');
+        const ico = document.getElementById('alerta-icono');
+        const txt = document.getElementById('alerta-texto');
+        if (!box || !ico || !txt) return;
+
+        box.classList.remove(
+            'hidden',
+            'bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300',
+            'bg-rose-500/15', 'border-rose-500/40', 'text-rose-300'
+        );
+
+        if (tipo === 'error') {
+            box.classList.add('bg-rose-500/15', 'border-rose-500/40', 'text-rose-300');
+            ico.className = 'fa-solid fa-circle-exclamation';
+        } else {
+            box.classList.add('bg-emerald-500/15', 'border-emerald-500/40', 'text-emerald-300');
+            ico.className = 'fa-solid fa-circle-check';
+        }
+
+        txt.textContent = mensaje;
+    }
+
+    function ocultarAlerta() {
+        document.getElementById('alerta-usuarios')?.classList.add('hidden');
+    }
+
+    function togglePassForm() {
+        const inp = document.getElementById('usr-pass');
+        const ico = document.getElementById('ico-pass-form');
+        if (!inp || !ico) return;
+        if (inp.type === 'password') {
+            inp.type = 'text';
+            ico.classList.replace('fa-eye', 'fa-eye-slash');
+        } else {
+            inp.type = 'password';
+            ico.classList.replace('fa-eye-slash', 'fa-eye');
+        }
+    }
+
+    function leerArrayStorage(clave) {
+        try {
+            const raw = localStorage.getItem(clave);
+            const data = raw ? JSON.parse(raw) : [];
+            return Array.isArray(data) ? data : [];
+        } catch (_) {
+            return [];
+        }
+    }
+
+    function sincronizarUsuariosDesdeOtrasClaves() {
+        const principales = leerArrayStorage(USUARIOS_KEY);
+        const legacy = leerArrayStorage(USUARIOS_LEGACY_KEY);
+        if (legacy.length === 0) return;
+
+        const emailsExistentes = new Set(principales.map(u => normalizarCorreo(u?.email || u?.correo)));
+        let huboCambios = false;
+
+        legacy.forEach((u, idx) => {
+            const email = normalizarCorreo(u?.email || u?.correo);
+            if (!email || emailsExistentes.has(email)) return;
+
+            const rolRaw = String(u?.rol || u?.role || '').trim();
+            const esAdmin = rolRaw.toLowerCase() === 'admin' || rolRaw.toLowerCase() === 'administrador' || u?.isAdmin === true;
+
+            principales.push({
+                id: u?.id || `usr-sync-${Date.now()}-${idx}`,
+                nombre: String(u?.nombre || u?.name || email.split('@')[0]).trim(),
+                name: String(u?.nombre || u?.name || email.split('@')[0]).trim(),
+                email,
+                password: u?.password || '',
+                rol: esAdmin ? 'Administrador' : (rolRaw || 'Asesor Comercial'),
+                role: esAdmin ? 'admin' : 'user',
+                isAdmin: esAdmin,
+                permisos: u?.permisos && typeof u.permisos === 'object'
+                    ? u.permisos
+                    : { cotizador: true, pqr: true },
+                activo: u?.activo !== false,
+                protegido: email === 'instalacioneskyg@gmail.com',
+                creadoEn: u?.creadoEn || new Date().toLocaleDateString('es-PA')
+            });
+            emailsExistentes.add(email);
+            huboCambios = true;
+        });
+
+        if (huboCambios) {
+            guardarListaUsuarios(principales);
+        }
+    }
+
+    function obtenerUsuarios() {
+        return leerArrayStorage(USUARIOS_KEY);
+    }
+
+    function guardarListaUsuarios(lista) {
+        try {
+            localStorage.setItem(USUARIOS_KEY, JSON.stringify(lista));
+            localStorage.setItem(USUARIOS_LEGACY_KEY, JSON.stringify(lista));
+        } catch (_) {}
+    }
+
+    function limpiarCorreoDeOtrasClaves(emailNorm) {
+        try {
+            const legacyArr = leerArrayStorage(USUARIOS_LEGACY_KEY);
+            if (legacyArr.length > 0) {
+                const filtrados = legacyArr.filter(
+                    u => normalizarCorreo(u?.email || u?.correo) !== emailNorm
+                );
+                localStorage.setItem(USUARIOS_LEGACY_KEY, JSON.stringify(filtrados));
+            }
+        } catch (_) {}
+
+        [localStorage, sessionStorage].forEach((storage) => {
+            [SESION_USER_KEY, SESION_KEY].forEach((key) => {
+                try {
+                    const raw = storage.getItem(key);
+                    if (raw) {
+                        const ses = JSON.parse(raw);
+                        if (normalizarCorreo(ses?.email) === emailNorm) {
+                            storage.removeItem(key);
+                        }
+                    }
+                } catch (_) {}
+            });
+        });
+    }
+
+    function inicializarAdminPorDefecto() {
+        const actuales = obtenerUsuarios();
+        if (actuales.length === 0) {
+            guardarListaUsuarios([
+                {
+                    id: 'usr-admin-principal',
+                    nombre: 'AdminKYG',
+                    name: 'AdminKYG',
+                    email: 'instalacioneskyg@gmail.com',
+                    password: 'AdminKYG2026!',
+                    rol: 'Administrador',
+                    role: 'admin',
+                    isAdmin: true,
+                    permisos: { cotizador: true, pqr: true },
+                    activo: true,
+                    protegido: true,
+                    creadoEn: new Date().toLocaleDateString('es-PA')
+                }
+            ]);
+        }
+        sincronizarUsuariosDesdeOtrasClaves();
+    }
+
+    function guardarUsuario(event) {
+        event.preventDefault();
+
+        const idEdit    = (document.getElementById('usr-id')?.value || '').trim();
+        const nombre    = (document.getElementById('usr-nombre')?.value || '').trim();
+        const email     = normalizarCorreo(document.getElementById('usr-email')?.value);
+        const password  = document.getElementById('usr-pass')?.value || '';
+        const rol       = document.getElementById('usr-rol')?.value || 'Asesor Comercial';
+        const cotizador = Boolean(document.getElementById('perm-cotizador')?.checked);
+        const pqr       = Boolean(document.getElementById('perm-pqr')?.checked);
+        const activo    = Boolean(document.getElementById('usr-activo')?.checked);
+
+        if (!cotizador && !pqr) {
+            mostrarAlerta('Debes seleccionar al menos un módulo (Cotizador o Centro PQR).', 'error');
+            return;
+        }
+
+        const lista = obtenerUsuarios();
+        const duplicado = lista.some(u => normalizarCorreo(u.email) === email && u.id !== idEdit);
+        if (duplicado) {
+            mostrarAlerta('Ya existe otro usuario registrado con ese correo electrónico.', 'error');
+            return;
+        }
+
+        if (idEdit) {
+            const idx = lista.findIndex(u => u.id === idEdit);
+            if (idx !== -1) {
+                lista[idx] = {
+                    ...lista[idx],
+                    nombre,
+                    name: nombre,
+                    email,
+                    password,
+                    rol,
+                    role: rol === 'Administrador' ? 'admin' : 'user',
+                    isAdmin: rol === 'Administrador',
+                    permisos: { cotizador, pqr },
+                    activo: lista[idx].protegido ? true : activo
+                };
+                guardarListaUsuarios(lista);
+                mostrarAlerta(`Usuario "${nombre}" actualizado correctamente.`, 'ok');
+            }
+        } else {
+            lista.unshift({
+                id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                nombre,
+                name: nombre,
+                email,
+                password,
+                rol,
+                role: rol === 'Administrador' ? 'admin' : 'user',
+                isAdmin: rol === 'Administrador',
+                permisos: { cotizador, pqr },
+                activo,
+                protegido: false,
+                creadoEn: new Date().toLocaleDateString('es-PA')
+            });
+            guardarListaUsuarios(lista);
+            mostrarAlerta(`Usuario "${nombre}" creado y habilitado para iniciar sesión.`, 'ok');
+        }
+
+        cancelarEdicion();
+        renderizarUsuarios();
+    }
+
+    function editarUsuario(id) {
+        const usr = obtenerUsuarios().find(u => u.id === id);
+        if (!usr) return;
+
+        document.getElementById('usr-id').value = usr.id;
+        document.getElementById('usr-nombre').value = usr.nombre || usr.name || '';
+        document.getElementById('usr-email').value = usr.email;
+        document.getElementById('usr-pass').value = usr.password || '';
+        document.getElementById('usr-rol').value = usr.rol || 'Asesor Comercial';
+        document.getElementById('perm-cotizador').checked = Boolean(usr.permisos?.cotizador);
+        document.getElementById('perm-pqr').checked = Boolean(usr.permisos?.pqr);
+        document.getElementById('usr-activo').checked = Boolean(usr.activo);
+
+        document.getElementById('titulo-formulario').textContent = `Editando Usuario: ${usr.nombre || usr.name}`;
+        document.getElementById('btn-guardar-usuario').innerHTML = '<i class="fa-solid fa-floppy-disk"></i><span>Actualizar Usuario</span>';
+        document.getElementById('btn-cancelar-edicion').classList.remove('hidden');
+
+        window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function cancelarEdicion() {
+        document.getElementById('form-usuario')?.reset();
+        document.getElementById('usr-id').value = '';
+        document.getElementById('perm-cotizador').checked = true;
+        document.getElementById('perm-pqr').checked = true;
+        document.getElementById('usr-activo').checked = true;
+        document.getElementById('titulo-formulario').textContent = 'Crear Nuevo Usuario';
+        document.getElementById('btn-guardar-usuario').innerHTML = '<i class="fa-solid fa-user-plus"></i><span>Guardar Usuario</span>';
+        document.getElementById('btn-cancelar-edicion').classList.add('hidden');
+    }
+
+    function alternarEstadoUsuario(id) {
+        const lista = obtenerUsuarios();
+        const usr = lista.find(u => u.id === id);
+        if (!usr) return;
+        const emailNorm = normalizarCorreo(usr.email);
+        if (usr.protegido && !CORREOS_ELIMINABLES.includes(emailNorm)) {
+            mostrarAlerta('El administrador principal no puede desactivarse.', 'error');
+            return;
+        }
+        usr.activo = !usr.activo;
+        guardarListaUsuarios(lista);
+        renderizarUsuarios();
+    }
+
+    function eliminarUsuario(id) {
+        const lista = obtenerUsuarios();
+        const usr = lista.find(u => u.id === id);
+        if (!usr) return;
+
+        const emailNorm = normalizarCorreo(usr.email);
+        const esCorreoEliminable = CORREOS_ELIMINABLES.includes(emailNorm);
+
+        if (usr.protegido && !esCorreoEliminable) {
+            mostrarAlerta('El administrador principal no puede eliminarse.', 'error');
+            return;
+        }
+
+        const nombreUsr = usr.nombre || usr.name || emailNorm;
+        if (!confirm(`¿Eliminar permanentemente al usuario "${nombreUsr}" (${emailNorm})?`)) return;
+
+        guardarListaUsuarios(lista.filter(u => u.id !== id));
+        limpiarCorreoDeOtrasClaves(emailNorm);
+        renderizarUsuarios();
+        mostrarAlerta(`Usuario "${nombreUsr}" (${emailNorm}) eliminado correctamente.`, 'ok');
+    }
+
+    function renderizarUsuarios() {
+        const tbody  = document.getElementById('tbody-usuarios');
+        const badge  = document.getElementById('badge-total-usuarios');
+        const texto  = (document.getElementById('buscar-usuario')?.value || '').trim().toLowerCase();
+        const modulo = document.getElementById('filtro-modulo')?.value || 'todos';
+        if (!tbody) return;
+
+        const todos = obtenerUsuarios();
+        if (badge) badge.textContent = String(todos.length);
+
+        const filtrados = todos.filter(u => {
+            const pasaModulo =
+                modulo === 'todos' ||
+                (modulo === 'cotizador' && u.permisos?.cotizador) ||
+                (modulo === 'pqr' && u.permisos?.pqr);
+
+            const pasaTexto = !texto || [u.nombre, u.name, u.email, u.rol]
+                .some(campo => String(campo || '').toLowerCase().includes(texto));
+
+            return pasaModulo && pasaTexto;
+        });
+
+        if (filtrados.length === 0) {
+            tbody.innerHTML = `
+                <tr>
+                    <td colspan="5" class="py-8 px-4 text-center text-xs text-slate-400">
+                        No se encontraron usuarios con ese criterio.
+                    </td>
+                </tr>
+            `;
+            return;
+        }
+
+        tbody.innerHTML = filtrados.map(u => {
+            const nombreMostrar = u.nombre || u.name || 'Sin nombre';
+            const emailNorm = normalizarCorreo(u.email);
+            const puedeEliminar = !u.protegido || CORREOS_ELIMINABLES.includes(emailNorm);
+
+            const badgeCot = u.permisos?.cotizador
+                ? '<span class="px-2 py-0.5 rounded-md bg-cyan-500/15 border border-cyan-500/30 text-cyan-300 text-[11px] font-bold">Cotizador</span>'
+                : '';
+            const badgePqr = u.permisos?.pqr
+                ? '<span class="px-2 py-0.5 rounded-md bg-indigo-500/15 border border-indigo-500/30 text-indigo-300 text-[11px] font-bold">Centro PQR</span>'
+                : '';
+            const estadoHtml = u.activo !== false
+                ? '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-emerald-500/15 border border-emerald-500/30 text-emerald-300 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-emerald-400"></span>Activo</span>'
+                : '<span class="inline-flex items-center gap-1 px-2.5 py-0.5 rounded-full bg-rose-500/15 border border-rose-500/30 text-rose-300 text-[11px] font-bold"><span class="w-1.5 h-1.5 rounded-full bg-rose-400"></span>Inactivo</span>';
+
+            return `
+            <tr class="hover:bg-navy-950/60 transition-colors">
+                <td class="py-3 px-4">
+                    <div class="font-bold text-white text-sm">${esc(nombreMostrar)}</div>
+                    <div class="text-xs text-slate-400">${esc(u.email)}</div>
+                </td>
+                <td class="py-3 px-3 text-xs font-semibold text-slate-300">
+                    ${esc(u.rol)}
+                </td>
+                <td class="py-3 px-3">
+                    <div class="flex flex-wrap gap-1.5">${badgeCot}${badgePqr}</div>
+                </td>
+                <td class="py-3 px-3 text-center">
+                    ${estadoHtml}
+                </td>
+                <td class="py-3 px-4 text-right whitespace-nowrap space-x-1.5">
+                    <button type="button" onclick="editarUsuario('${esc(u.id)}')"
+                            class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-white border border-slate-700 hover:border-white text-cyan-300 hover:text-navy-950 text-xs font-bold transition-all cursor-pointer"
+                            title="Editar usuario">
+                        <i class="fa-regular fa-pen-to-square"></i>
+                    </button>
+                    ${puedeEliminar ? `
+                    <button type="button" onclick="alternarEstadoUsuario('${esc(u.id)}')"
+                            class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-amber-400 border border-slate-700 hover:border-amber-400 text-amber-300 hover:text-navy-950 text-xs font-bold transition-all cursor-pointer"
+                            title="${u.activo !== false ? 'Desactivar acceso' : 'Activar acceso'}">
+                        <i class="fa-solid ${u.activo !== false ? 'fa-user-slash' : 'fa-user-check'}"></i>
+                    </button>
+                    <button type="button" onclick="eliminarUsuario('${esc(u.id)}')"
+                            class="px-2.5 py-1.5 rounded-lg bg-navy-800 hover:bg-rose-500 border border-slate-700 hover:border-rose-500 text-rose-400 hover:text-white text-xs font-bold transition-all cursor-pointer"
+                            title="Eliminar usuario">
+                        <i class="fa-solid fa-trash"></i>
+                    </button>` : ''}
+                </td>
+            </tr>
+            `;
+        }).join('');
+    }
+
+    function toggleContactoDesktop(event) {
+        event?.stopPropagation();
+        const dropdown = document.getElementById('contacto-dropdown-desktop');
+        const chevron = document.getElementById('contacto-chevron-desktop');
+        const btn = document.getElementById('btn-contacto-desktop');
+        const isHidden = dropdown?.classList.contains('hidden');
+        document.getElementById('user-dropdown')?.classList.add('hidden');
+        dropdown?.classList.toggle('hidden', !isHidden);
+        chevron?.classList.toggle('rotate-180', Boolean(isHidden));
+        btn?.setAttribute('aria-expanded', String(Boolean(isHidden)));
+    }
+
+    function toggleContactoMobile() {
+        const panel = document.getElementById('contacto-panel-mobile');
+        const chevron = document.getElementById('contacto-chevron-mobile');
+        const btn = document.getElementById('btn-contacto-mobile');
+        const isHidden = panel?.classList.contains('hidden');
+        panel?.classList.toggle('hidden', !isHidden);
+        chevron?.classList.toggle('rotate-180', Boolean(isHidden));
+        btn?.setAttribute('aria-expanded', String(Boolean(isHidden)));
+    }
+
+    function copiarDatoContacto(texto, btnEl) {
+        navigator.clipboard?.writeText(texto).catch(() => {});
+        const icon = btnEl?.querySelector('i');
+        if (icon) {
+            icon.className = 'fa-solid fa-check text-xs text-emerald-400';
+            setTimeout(() => {
+                icon.className = 'fa-regular fa-copy text-xs';
+            }, 1500);
+        }
+    }
+
+    document.getElementById('mobile-menu-btn')?.addEventListener('click', () => {
+        document.getElementById('mobile-menu')?.classList.toggle('hidden');
+    });
+
+    document.addEventListener('click', (e) => {
+        const contactMenu = document.getElementById('contact-menu-desktop');
+        if (contactMenu && !contactMenu.contains(e.target)) {
+            document.getElementById('contacto-dropdown-desktop')?.classList.add('hidden');
+            document.getElementById('contacto-chevron-desktop')?.classList.remove('rotate-180');
+            document.getElementById('btn-contacto-desktop')?.setAttribute('aria-expanded', 'false');
+        }
+        const userMenu = document.getElementById('user-menu-desktop');
+        if (userMenu && !userMenu.contains(e.target)) {
+            document.getElementById('user-dropdown')?.classList.add('hidden');
+        }
+    });
+
+    window.addEventListener('storage', (event) => {
+        if (event.key === SESION_USER_KEY || event.key === USUARIOS_KEY || event.key === USUARIOS_LEGACY_KEY) {
+            if (verificarAccesoAdmin()) {
+                sincronizarUsuariosDesdeOtrasClaves();
+                renderizarUsuarios();
+            }
+        }
+    });
+
+    window.cerrarSesion = cerrarSesion;
+    window.toggleDropdownUsuario = toggleDropdownUsuario;
+    window.guardarUsuario = guardarUsuario;
+    window.editarUsuario = editarUsuario;
+    window.cancelarEdicion = cancelarEdicion;
+    window.alternarEstadoUsuario = alternarEstadoUsuario;
+    window.eliminarUsuario = eliminarUsuario;
+    window.renderizarUsuarios = renderizarUsuarios;
+    window.togglePassForm = togglePassForm;
+    window.ocultarAlerta = ocultarAlerta;
+    window.toggleContactoDesktop = toggleContactoDesktop;
+    window.toggleContactoMobile = toggleContactoMobile;
+    window.copiarDatoContacto = copiarDatoContacto;
+
+    document.addEventListener('DOMContentLoaded', () => {
+        inicializarAdminPorDefecto();
+        if (verificarAccesoAdmin()) {
+            renderizarUsuarios();
+        }
+    });
+})();
+</script>
+<style>
+    .campo-llenado {
+        transition: background-color 0.2s ease, border-color 0.2s ease, box-shadow 0.2s ease;
+    }
+    .campo-llenado:hover {
+        background-color: #112240;
+        border-color: #22d3ee;
+        box-shadow: 0 0 0 2px rgba(34, 211, 238, 0.14);
+    }
+</style>
+</body>
+</html>

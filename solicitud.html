@@ -15,7 +15,7 @@
 
 <body class="bg-navy-950 text-slate-100 font-sans antialiased min-h-screen flex flex-col">
 
-<!-- ==================== BARRA DE NAVEGACIÓN ==================== -->
+<!===================================BARRA DE NAVEGACIÓN ==================== -->
 <header class="no-print fixed w-full top-0 z-50 bg-navy-900/95 backdrop-blur-md border-b border-slate-800 shadow-lg transition-all duration-300">
     <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
         <div class="flex justify-between items-center h-20">
@@ -26,337 +26,326 @@
                          onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=114pJqyQF8GSVM_OTN05dWYzaw5022nE7&sz=w200';"
                          alt="Logo INSTALACIONES KYG"
                          class="w-full h-full object-contain p-0.5">
-                    </div>
-                    <div>
-                        <span class="text-white group-hover:text-cyan-400 font-extrabold text-xl tracking-tight block leading-none transition-colors">INSTALACIONES <span class="text-cyan-400 group-hover:text-white transition-colors">KYG</span></span>
-                        <span class="text-slate-400 group-hover:text-white text-[11px] font-medium tracking-widest uppercase transition-colors">Seguridad &amp; Soporte IT</span>
-                    </div>
-                </a>
-
-                <!-- Menú Desktop -->
-                <nav class="hidden md:flex items-center space-x-4 lg:space-x-6">
-                    <a href="index.html" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm transition-all duration-200">Inicio</a>
-                    <a href="index.html#camaras" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm transition-all duration-200">Cámaras IP y Análogas</a>
-                    <a href="index.html#mantenimiento" class="px-3 py-2 rounded-lg text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm transition-all duration-200">Mantenimiento de Cómputo</a>
-                    <a href="pqr.html" aria-current="page" class="px-3 py-2 rounded-lg text-cyan-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-semibold text-sm transition-all duration-200">PQR</a>
-                    
-                    <div class="flex items-center space-x-3 pl-2 border-l border-slate-700/80">
-                        <!-- Botón Iniciar Sesión (Estado desconectado) -->
-                        <button type="button" id="btn-open-login-desktop" onclick="abrirModalAuth('login')" class="group text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 border border-slate-700 hover:border-white focus:border-white bg-navy-800/60 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all flex items-center gap-2">
-                            <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
-                            <span>Iniciar Sesión</span>
-                        </button>
-
-                        <!-- Menú de Usuario (Estado conectado - oculto por defecto) -->
-                        <div id="user-menu-desktop" class="hidden relative">
-                            <button type="button" onclick="toggleDropdownUsuario()" class="group flex items-center gap-2.5 bg-navy-800 hover:bg-white focus:bg-white border border-cyan-500/40 hover:border-white focus:border-white text-white hover:text-navy-950 focus:text-navy-950 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
-                                <span id="user-avatar-desktop" class="w-6 h-6 rounded-full bg-cyan-500 group-hover:bg-navy-950 group-focus:bg-navy-950 text-navy-950 group-hover:text-white group-focus:text-white font-extrabold text-xs flex items-center justify-center transition-colors">U</span>
-                                <span id="user-name-desktop" class="max-w-[110px] truncate">Cliente</span>
-                                <span id="admin-badge-desktop" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-wider">Admin</span>
-                                <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
-                            </button>
-                            <!-- Dropdown -->
-                            <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-navy-800 border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
-                                <div class="px-4 py-2 border-b border-slate-700">
-                                    <p class="text-xs text-slate-400">Sesión iniciada como</p>
-                                    <p id="user-email-desktop" class="text-xs font-semibold text-cyan-400 truncate">usuario@correo.com</p>
-                                </div>
-                                <!-- Acceso exclusivo para usuario admin en la misma página -->
-                                <a id="admin-pqr-link-desktop" href="centro-pqr.html" onclick="toggleDropdownUsuario()"
-                                   class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
-                                    <span><i class="fa-solid fa-headset w-5 text-amber-400"></i> Centro PQR</span>
-                                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                                </a>
-                                <a href="solicitud.html" onclick="toggleDropdownUsuario()" class="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
-                                    <i class="fa-solid fa-file-invoice w-5 text-cyan-400"></i>Nueva Solicitud
-                                </a>
-                                <button type="button" onclick="cerrarSesion()" class="w-full text-left px-4 py-2.5 text-sm text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
-                                    <i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión
-                                </button>
-                            </div>
-                        </div>
-
-                        <!-- Botón Contacto (Muestra únicamente +507 6684-6175 y instalacioneskyg@gmail.com) -->
-                        <div id="contact-menu-desktop" class="relative">
-                            <button type="button" id="btn-contacto-desktop" onclick="toggleContactoDesktop(event)" aria-expanded="false" aria-controls="contacto-dropdown-desktop"
-                                    class="bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-500/20 hover:shadow-white/30 inline-flex items-center gap-2">
-                                <span>Contacto</span>
-                                <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-desktop"></i>
-                            </button>
-
-                            <div id="contacto-dropdown-desktop" class="hidden absolute right-0 mt-2.5 w-72 bg-navy-800 border border-slate-700 rounded-2xl shadow-2xl p-3 space-y-2 z-50">
-                                <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
-                                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
-                                    <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
-                                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
-                                        <i class="fa-regular fa-copy text-xs"></i>
-                                    </button>
-                                </div>
-                                <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
-                                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
-                                    <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
-                                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
-                                        <i class="fa-regular fa-copy text-xs"></i>
-                                    </button>
-                                </div>
-                            </div>
-                        </div>
-                    </div>
-                </nav>
-
-                <!-- Botón Menú Móvil -->
-                <div class="md:hidden flex items-center gap-2">
-                    <button type="button" id="btn-open-login-mobile-icon" onclick="abrirModalAuth('login')" aria-label="Iniciar sesión" class="text-cyan-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg bg-navy-800 border border-slate-700 hover:border-white focus:border-white transition-colors">
-                        <i class="fa-solid fa-user text-lg"></i>
-                    </button>
-                    <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-white transition-colors">
-                        <i class="fa-solid fa-bars text-2xl"></i>
-                    </button>
                 </div>
-            </div>
-        </div>
-
-        <!-- Menú Desplegable Móvil -->
-        <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-b border-slate-700 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
-            <a href="index.html#inicio" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
-                <i class="fa-solid fa-house w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Inicio
-            </a>
-            <a href="index.html#camaras" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
-                <i class="fa-solid fa-video w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Cámaras IP y Análogas
-            </a>
-            <a href="index.html#mantenimiento" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
-                <i class="fa-solid fa-laptop-medical w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Mantenimiento de Cómputo
-            </a>
-            <a href="pqr.html" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
-                <i class="fa-solid fa-clipboard-question w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> PQR
-            </a>
-
-            <!-- Control de sesión móvil -->
-            <div id="mobile-auth-logged-out" class="pt-2 border-t border-slate-700">
-                <button type="button" onclick="abrirModalAuth('login')" class="group w-full px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 bg-navy-900 border border-slate-700 hover:border-white focus:border-white transition-colors flex items-center justify-center gap-2">
-                    <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Iniciar Sesión / Registro
-                </button>
-            </div>
-            <div id="mobile-auth-logged-in" class="hidden pt-2 border-t border-slate-700 space-y-2">
-                <div class="px-4 py-2 bg-navy-900/70 rounded-xl flex items-center justify-between">
-                    <div>
-                        <div class="flex items-center gap-2">
-                            <p id="user-name-mobile" class="text-sm font-bold text-white">Cliente</p>
-                            <span id="admin-badge-mobile" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase">Admin</span>
-                        </div>
-                        <p id="user-email-mobile" class="text-xs text-cyan-400">usuario@correo.com</p>
-                    </div>
-                    <button type="button" onclick="cerrarSesion()" class="text-xs font-bold text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 hover:border-white focus:border-white transition-colors">
-                        Salir
-                    </button>
+                <div>
+                    <span class="text-white group-hover:text-cyan-400 font-extrabold text-xl tracking-tight block leading-none transition-colors">INSTALACIONES <span class="text-cyan-400 group-hover:text-white transition-colors">KYG</span></span>
+                    <span class="text-slate-400 group-hover:text-white text-[11px] font-medium tracking-widest uppercase transition-colors">Seguridad &amp; Soporte IT</span>
                 </div>
-                <!-- Acceso exclusivo para usuario admin móvil en la misma página -->
-                <a id="admin-pqr-link-mobile" href="centro-pqr.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
-                    <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Centro PQR (Admin)</span>
-                    <i class="fa-solid fa-arrow-right text-xs"></i>
-                </a>
-            </div>
+            </a>
 
-            <!-- Botón Contacto Móvil (Muestra únicamente +507 6684-6175 y instalacioneskyg@gmail.com) -->
-            <div class="pt-3 border-t border-slate-700">
-                <button type="button" id="btn-contacto-mobile" onclick="toggleContactoMobile()" aria-expanded="false" aria-controls="contacto-panel-mobile"
-                        class="w-full px-4 py-3 rounded-xl text-base font-bold bg-cyan-500 text-navy-950 hover:bg-white focus:bg-white transition-colors flex items-center justify-center gap-2">
-                    <span>Contacto</span>
-                    <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-mobile"></i>
-                </button>
-                <div id="contacto-panel-mobile" class="hidden mt-2 space-y-2 bg-navy-900/90 border border-slate-700 rounded-xl p-3">
-                    <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
-                        <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
-                        <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
-                                class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
-                            <i class="fa-regular fa-copy text-xs"></i>
-                        </button>
-                    </div>
-                    <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
-                        <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
-                        <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
-                                class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
-                            <i class="fa-regular fa-copy text-xs"></i>
-                        </button>
-                    </div>
-                </div>
-            </div>
-        </div>
-    </header>
-
-<!-- ==================== MODAL DE INICIO DE SESIÓN / REGISTRO ==================== -->
-    <div id="auth-modal" class="no-print hidden fixed inset-0 z-[60] overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
-        <!-- Fondo oscuro con desenfoque -->
-        <div onclick="cerrarModalAuth()" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity"></div>
-
-        <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
-            <div class="relative transform overflow-hidden rounded-2xl bg-navy-900 border border-slate-700/80 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md">
+<!===================================Menú Desktop -->
+            <nav class="hidden md:flex items-center space-x-3 lg:space-x-4">
+                <a href="index.html" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">Inicio</a>
+                <a href="#camaras" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">Cámaras IP y Análogas</a>
+                <a href="#mantenimiento" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">Mantenimiento de Cómputo</a>
+                <a href="pqr.html" class="text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 font-medium text-sm px-3 py-2 rounded-xl transition-all">PQR</a>
                 
-                <!-- Botón Cerrar -->
-                <button type="button" onclick="cerrarModalAuth()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-navy-800 text-slate-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 flex items-center justify-center transition-colors">
-                    <i class="fa-solid fa-xmark text-lg"></i>
-                </button>
+                <div class="flex items-center space-x-3 pl-2 border-l border-slate-700/80">
+                    <!-- Botón Iniciar Sesión (Estado desconectado) -->
+                    <button type="button" id="btn-open-login-desktop" onclick="abrirModalAuth('login')" class="group text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 border border-slate-700 hover:border-white focus:border-white bg-navy-800/60 font-semibold text-sm px-4 py-2.5 rounded-xl transition-all flex items-center gap-2">
+                        <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
+                        <span>Iniciar Sesión</span>
+                    </button>
 
-                <div class="p-6 sm:p-8">
-                    <!-- Encabezado del Modal -->
-                    <div class="text-center mb-6">
-                    <div class="w-16 h-16 rounded-2xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shadow-lg shadow-cyan-500/20 mx-auto mb-3 p-1">
-                        <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w200"
-                         onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=114pJqyQF8GSVM_OTN05dWYzaw5022nE7&sz=w200';"
-                         alt="Logo INSTALACIONES KYG"
-                         class="w-full h-full object-contain p-0.5">
-                    </div>
-                        <h3 id="modal-title" class="text-2xl font-extrabold text-white">Portal de Clientes</h3>
-                        <p class="text-slate-400 text-xs mt-1">Accede para gestionar tus servicios y soportes técnicos</p>
-                    </div>
-
-                    <!-- Pestañas Login / Registro -->
-                    <div class="grid grid-cols-2 gap-2 p-1 bg-navy-950 rounded-xl border border-slate-800 mb-6">
-                        <button type="button" id="tab-login" onclick="cambiarTabAuth('login')" class="py-2 text-sm font-bold rounded-lg bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 transition-all">
-                            Iniciar Sesión
+<!=================================Menú de Usuario (Estado conectado - oculto por defecto) -->
+                    <div id="user-menu-desktop" class="hidden relative">
+                        <button type="button" onclick="toggleDropdownUsuario()" class="group flex items-center gap-2.5 bg-navy-800 hover:bg-white focus:bg-white border border-cyan-500/40 hover:border-white focus:border-white text-white hover:text-navy-950 focus:text-navy-950 px-3.5 py-2 rounded-xl text-sm font-semibold transition-all">
+                            <span id="user-avatar-desktop" class="w-6 h-6 rounded-full bg-cyan-500 group-hover:bg-navy-950 group-focus:bg-navy-950 text-navy-950 group-hover:text-white group-focus:text-white font-extrabold text-xs flex items-center justify-center transition-colors">U</span>
+                            <span id="user-name-desktop" class="max-w-[110px] truncate">Cliente</span>
+                            <span id="admin-badge-desktop" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase tracking-wider">Admin</span>
+                            <i class="fa-solid fa-chevron-down text-xs text-slate-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>
                         </button>
-                        <button type="button" id="tab-register" onclick="cambiarTabAuth('register')" class="py-2 text-sm font-semibold rounded-lg text-slate-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-all">
-                            Crear Cuenta
-                        </button>
-                    </div>
-
-                    <!-- Alerta de estado dentro del Modal -->
-                    <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium flex items-center gap-2"></div>
-
-                    <!-- FORMULARIO INICIAR SESIÓN -->
-                    <form id="form-login" onsubmit="procesarLogin(event)" class="space-y-4">
-                        <div class="group">
-                            <label for="login-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </span>
-                                <input type="email" id="login-email" required placeholder="cliente@ejemplo.com"
-                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                        <!-- Dropdown -->
+                        <div id="user-dropdown" class="hidden absolute right-0 mt-2 w-60 bg-navy-800 border border-slate-700 rounded-xl shadow-2xl py-2 z-50">
+                            <div class="px-4 py-2 border-b border-slate-700">
+                                <p class="text-xs text-slate-400">Sesión iniciada como</p>
+                                <p id="user-email-desktop" class="text-xs font-semibold text-cyan-400 truncate">usuario@correo.com</p>
                             </div>
+                            <a id="admin-pqr-link-desktop" href="centro-pqr.html" onclick="toggleDropdownUsuario()"
+                               class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                                <span><i class="fa-solid fa-headset w-5 text-amber-400"></i>Centro PQR</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a id="admin-usuario-link-desktop" href="usuarios.html" onclick="toggleDropdownUsuario()"
+                               class="hidden px-4 py-2.5 text-sm font-semibold text-amber-300 bg-amber-500/10 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                                <span><i class="fa-solid fa-headset w-5 text-amber-400"></i>Usuarios</span>
+                                <i class="fa-solid fa-arrow-right text-xs"></i>
+                            </a>
+                            <a href="solicitud.html" onclick="toggleDropdownUsuario()" class="block px-4 py-2.5 text-sm text-slate-200 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                                <i class="fa-solid fa-file-invoice w-5 text-cyan-400"></i> Nueva Solicitud
+                            </a>
+                            <button type="button" onclick="cerrarSesion()" class="w-full text-left px-4 py-2.5 text-sm text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+                                <i class="fa-solid fa-right-from-bracket w-5"></i> Cerrar Sesión
+                            </button>
                         </div>
+                    </div>
 
-                        <div class="group">
-                            <div class="flex items-center justify-between mb-1.5">
-                                <label for="login-password" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider transition-colors">Contraseña</label>
-                                <button type="button" onclick="recuperarPassword()" class="text-xs text-cyan-400 hover:text-white focus:text-white hover:underline transition-colors">¿Olvidaste tu contraseña?</button>
+<!====================Botón Contacto (Muestra únicamente +507 6684-6175 y instalacioneskyg@gmail.com) -->
+                    <div id="contact-menu-desktop" class="relative">
+                        <button type="button" id="btn-contacto-desktop" onclick="toggleContactoDesktop(event)" aria-expanded="false" aria-controls="contacto-dropdown-desktop"
+                                class="bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-bold text-sm px-5 py-2.5 rounded-xl transition-all shadow-md shadow-cyan-500/20 hover:shadow-white/30 inline-flex items-center gap-2">
+                            <span>Contacto</span>
+                            <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-desktop"></i>
+                        </button>
+
+                        <div id="contacto-dropdown-desktop" class="hidden absolute right-0 mt-2.5 w-72 bg-navy-800 border border-slate-700 rounded-2xl shadow-2xl p-3 space-y-2 z-50">
+                            <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
+                                <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
+                                <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
+                                        class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
+                                    <i class="fa-regular fa-copy text-xs"></i>
+                                </button>
                             </div>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
-                                    <i class="fa-solid fa-lock"></i>
-                                </span>
-                                <input type="password" id="login-password" required placeholder="••••••••"
-                                       class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
-                                <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-950 focus:text-navy-950 transition-colors">
-                                    <i class="fa-solid fa-eye"></i>
+                            <div class="group flex items-center justify-between gap-2 px-3 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white focus-within:bg-white border border-slate-700/80 hover:border-white focus-within:border-white transition-colors">
+                                <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
+                                <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
+                                        class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg hover:bg-slate-200/70 transition-colors shrink-0">
+                                    <i class="fa-regular fa-copy text-xs"></i>
                                 </button>
                             </div>
                         </div>
-
-                        <div class="flex items-center justify-between pt-1">
-                            <label class="inline-flex items-center gap-2 cursor-pointer">
-                                <input type="checkbox" id="remember-me" checked class="rounded bg-navy-800 border-slate-700 text-cyan-500 focus:ring-cyan-500">
-                                <span class="text-xs text-slate-300">Mantener sesión iniciada</span>
-                            </label>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
-                            <span>Ingresar al Portal</span>
-                            <i class="fa-solid fa-right-to-bracket"></i>
-                        </button>
-                    </form>
-
-                    <!-- FORMULARIO REGISTRO -->
-                    <form id="form-register" onsubmit="procesarRegistro(event)" class="hidden space-y-4">
-                        <div class="group">
-                            <label for="reg-name" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Nombre Completo o Empresa</label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
-                                    <i class="fa-solid fa-user"></i>
-                                </span>
-                                <input type="text" id="reg-name" required placeholder="Ej. Juan Pérez"
-                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
-                            </div>
-                        </div>
-
-                        <div class="group">
-                            <label for="reg-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
-                                    <i class="fa-solid fa-envelope"></i>
-                                </span>
-                                <input type="email" id="reg-email" required placeholder="cliente@ejemplo.com"
-                                       class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
-                            </div>
-                        </div>
-
-                        <div class="group">
-                            <label for="reg-password" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Contraseña (mín. 8 caracteres)</label>
-                            <div class="relative">
-                                <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
-                                    <i class="fa-solid fa-lock"></i>
-                                </span>
-                                <input type="password" id="reg-password" required minlength="8" placeholder="Crea una contraseña segura"
-                                       class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
-                                <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-950 focus:text-navy-950 transition-colors">
-                                    <i class="fa-solid fa-eye"></i>
-                                </button>
-                            </div>
-                        </div>
-
-                        <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
-                            <span>Registrarme</span>
-                            <i class="fa-solid fa-user-plus"></i>
-                        </button>
-                    </form>
+                    </div>
                 </div>
+            </nav>
+
+<!===================================Botón Menú Móvil -->
+            <div class="md:hidden flex items-center gap-2">
+                <button type="button" id="btn-open-login-mobile-icon" onclick="abrirModalAuth('login')" aria-label="Iniciar sesión" class="text-cyan-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg bg-navy-800 border border-slate-700 hover:border-white focus:border-white transition-colors">
+                    <i class="fa-solid fa-user text-lg"></i>
+                </button>
+                <button type="button" id="mobile-menu-btn" aria-label="Abrir menú" class="text-slate-300 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 p-2 rounded-lg focus:outline-none focus:ring-2 focus:ring-white transition-colors">
+                    <i class="fa-solid fa-bars text-2xl"></i>
+                </button>
             </div>
         </div>
     </div>
 
-<!-- ==================== SECCIÓN DE SOLICITUD COTIZACION ==================== -->
+<!===================================Menú Desplegable Móvil -->
+    <div id="mobile-menu" class="hidden md:hidden bg-navy-800 border-b border-slate-700 px-4 pt-2 pb-6 space-y-2 shadow-2xl">
+        <a href="#inicio" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-house w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Inicio
+        </a>
+        <a href="#camaras" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-video w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Cámaras IP y Análogas
+        </a>
+        <a href="#mantenimiento" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-laptop-medical w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Mantenimiento de Cómputo
+        </a>
+        <a href="pqr.html" class="mobile-link group block px-4 py-3 rounded-xl text-base font-medium text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors">
+            <i class="fa-solid fa-clipboard-question w-6 text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> PQR
+        </a>
+
+        <!-- Control de sesión móvil -->
+        <div id="mobile-auth-logged-out" class="pt-2 border-t border-slate-700">
+            <button type="button" onclick="abrirModalAuth('login')" class="group w-full px-4 py-3 rounded-xl text-base font-semibold text-white hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 bg-navy-900 border border-slate-700 hover:border-white focus:border-white transition-colors flex items-center justify-center gap-2">
+                <i class="fa-solid fa-user-lock text-cyan-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i> Iniciar Sesión / Registro
+            </button>
+        </div>
+        <div id="mobile-auth-logged-in" class="hidden pt-2 border-t border-slate-700 space-y-2">
+            <div class="px-4 py-2 bg-navy-900/70 rounded-xl flex items-center justify-between">
+                <div>
+                    <div class="flex items-center gap-2">
+                        <p id="user-name-mobile" class="text-sm font-bold text-white">Cliente</p>
+                        <span id="admin-badge-mobile" class="hidden px-2 py-0.5 rounded-md bg-amber-500/20 text-amber-300 border border-amber-400/40 text-[10px] font-extrabold uppercase">Admin</span>
+                    </div>
+                    <p id="user-email-mobile" class="text-xs text-cyan-400">usuario@correo.com</p>
+                </div>
+                <button type="button" onclick="cerrarSesion()" class="text-xs font-bold text-rose-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 px-3 py-1.5 rounded-lg bg-rose-500/10 border border-rose-500/30 hover:border-white focus:border-white transition-colors">
+                    Salir
+                </button>
+            </div>
+            <a id="admin-pqr-link-mobile" href="centro-pqr.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>Centro PQR</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+            <a id="admin-usuarios-link-mobile" href="usuarios.html" class="mobile-link group hidden w-full px-4 py-3 rounded-xl text-sm font-bold text-amber-300 bg-amber-500/15 border border-amber-400/40 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-colors flex items-center justify-between">
+                <span><i class="fa-solid fa-headset mr-2 text-amber-400 group-hover:text-navy-950 group-focus:text-navy-950 transition-colors"></i>Usuarios</span>
+                <i class="fa-solid fa-arrow-right text-xs"></i>
+            </a>
+        </div>
+
+<!====================Botón Contacto Móvil (Muestra únicamente +507 6684-6175 y instalacioneskyg@gmail.com) -->
+        <div class="pt-3 border-t border-slate-700">
+            <button type="button" id="btn-contacto-mobile" onclick="toggleContactoMobile()" aria-expanded="false" aria-controls="contacto-panel-mobile"
+                    class="w-full px-4 py-3 rounded-xl text-base font-bold bg-cyan-500 text-navy-950 hover:bg-white focus:bg-white transition-colors flex items-center justify-center gap-2">
+                <span>Contacto</span>
+                <i class="fa-solid fa-chevron-down text-xs transition-transform" id="contacto-chevron-mobile"></i>
+            </button>
+            <div id="contacto-panel-mobile" class="hidden mt-2 space-y-2 bg-navy-900/90 border border-slate-700 rounded-xl p-3">
+                <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
+                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-sm font-semibold select-all truncate transition-colors">+507 6684-6175</span>
+                    <button type="button" onclick="copiarDatoContacto('+507 6684-6175', this)" title="Copiar"
+                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
+                        <i class="fa-regular fa-copy text-xs"></i>
+                    </button>
+                </div>
+                <div class="group flex items-center justify-between gap-2 px-3 py-2 rounded-lg bg-navy-800/90 hover:bg-white focus-within:bg-white transition-colors">
+                    <span class="text-white group-hover:text-navy-950 group-focus-within:text-navy-950 text-xs font-semibold select-all truncate transition-colors">instalacioneskyg@gmail.com</span>
+                    <button type="button" onclick="copiarDatoContacto('instalacioneskyg@gmail.com', this)" title="Copiar"
+                            class="text-slate-400 group-hover:text-navy-950 hover:text-cyan-600 focus:text-cyan-600 p-1.5 rounded-lg shrink-0 transition-colors">
+                        <i class="fa-regular fa-copy text-xs"></i>
+                    </button>
+                </div>
+            </div>
+        </div>
+    </div>
+</header>
+
+<!===========================MODAL DE INICIO DE SESIÓN / REGISTRO==============================>
+<div id="auth-modal" class="no-print hidden fixed inset-0 z-[60] overflow-y-auto" aria-labelledby="modal-title" role="dialog" aria-modal="true">
+    <div onclick="cerrarModalAuth()" class="fixed inset-0 bg-navy-950/80 backdrop-blur-sm transition-opacity"></div>
+
+    <div class="flex min-h-full items-center justify-center p-4 text-center sm:p-0">
+        <div class="relative transform overflow-hidden rounded-2xl bg-navy-900 border border-slate-700/80 text-left shadow-2xl transition-all sm:my-8 sm:w-full sm:max-w-md">
+            
+            <button type="button" onclick="cerrarModalAuth()" aria-label="Cerrar ventana" class="absolute top-4 right-4 w-9 h-9 rounded-lg bg-navy-800 text-slate-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 flex items-center justify-center transition-colors">
+                <i class="fa-solid fa-xmark text-lg"></i>
+            </button>
+
+            <div class="p-6 sm:p-8">
+                <div class="text-center mb-6">
+                    <div class="w-16 h-16 rounded-2xl bg-[#0b2749] border border-cyan-500/40 flex items-center justify-center overflow-hidden shadow-lg shadow-cyan-500/20 mx-auto mb-3 p-1">
+                        <img src="https://lh3.googleusercontent.com/d/114pJqyQF8GSVM_OTN05dWYzaw5022nE7=w200"
+                             onerror="this.onerror=null; this.src='https://drive.google.com/thumbnail?id=114pJqyQF8GSVM_OTN05dWYzaw5022nE7&sz=w200';"
+                             alt="Logo INSTALACIONES KYG"
+                             class="w-full h-full object-contain p-0.5">
+                    </div>
+                    <h3 id="modal-title" class="text-2xl font-extrabold text-white">Portal de Clientes</h3>
+                    <p class="text-slate-400 text-xs mt-1">Accede para gestionar tus servicios y soportes técnicos</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-2 p-1 bg-navy-950 rounded-xl border border-slate-800 mb-6">
+                    <button type="button" id="tab-login" onclick="cambiarTabAuth('login')" class="py-2 text-sm font-bold rounded-lg bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 transition-all">
+                        Iniciar Sesión
+                    </button>
+                    <button type="button" id="tab-register" onclick="cambiarTabAuth('register')" class="py-2 text-sm font-semibold rounded-lg text-slate-400 hover:bg-white hover:text-navy-950 focus:bg-white focus:text-navy-950 transition-all">
+                        Crear Cuenta
+                    </button>
+                </div>
+
+                <div id="auth-alert" class="hidden mb-4 p-3 rounded-xl text-xs font-medium flex items-center gap-2"></div>
+
+                <form id="form-login" onsubmit="procesarLogin(event)" class="space-y-4">
+                    <div class="group">
+                        <label for="login-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <input type="email" id="login-email" required placeholder="cliente@ejemplo.com"
+                                   class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <div class="flex items-center justify-between mb-1.5">
+                            <label for="login-password" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider transition-colors">Contraseña</label>
+                            <button type="button" onclick="recuperarPassword()" class="text-xs text-cyan-400 hover:text-white focus:text-white hover:underline transition-colors">¿Olvidaste tu contraseña?</button>
+                        </div>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="login-password" required placeholder="••••••••" autocomplete="current-password" oninput="verificarPasswordRegistrada()" class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                            <button type="button" onclick="togglePasswordVisibility('login-password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-950 focus:text-navy-950 transition-colors">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                        <p id="login-password-status" class="hidden mt-1.5 text-xs font-semibold flex items-center gap-1.5"></p>
+                    </div>
+
+                    <div class="flex items-center justify-between pt-1">
+                        <label class="inline-flex items-center gap-2 cursor-pointer">
+                            <input type="checkbox" id="remember-me" checked class="rounded bg-navy-800 border-slate-700 text-cyan-500 focus:ring-cyan-500">
+                            <span class="text-xs text-slate-300">Mantener sesión iniciada</span>
+                        </label>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+                        <span>Ingresar al Portal</span>
+                        <i class="fa-solid fa-right-to-bracket"></i>
+                    </button>
+                </form>
+
+                <form id="form-register" onsubmit="procesarRegistro(event)" class="hidden space-y-4">
+                    <div class="group">
+                        <label for="reg-name" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Nombre Completo o Empresa</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                <i class="fa-solid fa-user"></i>
+                            </span>
+                            <input type="text" id="reg-name" required placeholder="Ej. Juan Pérez"
+                                   class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <label for="reg-email" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Correo Electrónico</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                <i class="fa-solid fa-envelope"></i>
+                            </span>
+                            <input type="email" id="reg-email" required placeholder="cliente@ejemplo.com" autocomplete="email"
+                                   class="w-full pl-10 pr-4 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                        </div>
+                    </div>
+
+                    <div class="group">
+                        <label for="reg-password" class="block text-xs font-semibold text-slate-300 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider mb-1.5 transition-colors">Contraseña (mín. 8 caracteres)</label>
+                        <div class="relative">
+                            <span class="absolute inset-y-0 left-0 pl-3.5 flex items-center text-slate-400 group-hover:text-navy-950 group-focus-within:text-navy-950 transition-colors pointer-events-none">
+                                <i class="fa-solid fa-lock"></i>
+                            </span>
+                            <input type="password" id="reg-password" required minlength="8" autocomplete="new-password" placeholder="Crea una contraseña segura"
+                                   class="w-full pl-10 pr-11 py-3 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all">
+                            <button type="button" onclick="togglePasswordVisibility('reg-password', this)" class="absolute inset-y-0 right-0 pr-3.5 flex items-center text-slate-400 hover:text-navy-950 focus:text-navy-950 transition-colors">
+                                <i class="fa-solid fa-eye"></i>
+                            </button>
+                        </div>
+                    </div>
+
+                    <button type="submit" class="w-full py-3.5 px-4 rounded-xl bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-lg shadow-cyan-500/25 transition-all flex items-center justify-center gap-2">
+                        <span>Registrarme</span>
+                        <i class="fa-solid fa-user-plus"></i>
+                    </button>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<!=================================SECCIÓN DE SOLICITUD COTIZACION ==================== -->
 <section id="contacto" class="relative py-20 lg:py-28 bg-navy-900 border-b border-slate-800/80 overflow-hidden">
     <div class="no-print absolute inset-0 bg-[radial-gradient(circle_at_top_right,_var(--tw-gradient-stops))] from-cyan-500/10 via-navy-900 to-navy-950 pointer-events-none"></div>
     <div class="relative max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
 
-        <!-- Hoja dedicada para impresión directa (window.print) -->
-        <div id="hoja-impresion-solicitud">
-            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:16px; border-bottom:2px solid #000000; padding-bottom:12px; margin-bottom:16px;">
-                <div>
-                    <div class="marca-kyg-print" style="display:inline-block; font-weight:800; font-size:15px; margin-bottom:6px;">
+<!====================Hoja dedicada para impresión directa (window.print)====================>
+        <div id="hoja-impresion-solicitud" aria-label="Comprobante de Solicitud de Cotización">
+            <header class="print-encabezado">
+                <div class="print-marca-bloque">
+                    <div class="marca-kyg-print">
                         INSTALACIONES <span class="marca-kyg-kyg">KYG</span>
                     </div>
-                    <h1 style="margin:0; font-size:18px; font-weight:800;">SOLICITUD DE COTIZACIÓN</h1>
-                    <p style="margin:4px 0 0; font-size:12px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
-                        <span style="display:inline-flex; align-items:center; gap:5px;">
-                            <i class="fa-solid fa-phone print-icono" aria-hidden="true"></i>
-                            <span>+507 6684-6175</span>
-                        </span>
-                        <span>·</span>
-                        <span style="display:inline-flex; align-items:center; gap:5px;">
-                            <i class="fa-solid fa-envelope print-icono" aria-hidden="true"></i>
-                            <span>instalacioneskyg@gmail.com</span>
-                        </span>
-                    </p>
-                    <p style="margin:2px 0 0; font-size:12px; display:flex; align-items:center; flex-wrap:wrap; gap:6px;">
-                        <span style="display:inline-flex; align-items:center; gap:5px;">
-                            <i class="fa-brands fa-facebook print-icono" aria-hidden="true"></i>
-                            <span>Instalaciones Kyg</span>
-                        </span>
-                        <span>·</span>
-                        <span style="display:inline-flex; align-items:center; gap:5px;">
-                            <i class="fa-brands fa-instagram print-icono" aria-hidden="true"></i>
-                            <span>Instalaciones Kyg</span>
-                        </span>
-                    </p>
+                    <h1 class="print-titulo">SOLICITUD DE COTIZACIÓN</h1>
+                    <div class="print-contacto-linea">
+                        <span><i class="fa-solid fa-phone print-icono" aria-hidden="true"></i> +507 6684-6175</span>
+                        <span class="print-sep">·</span>
+                        <span><i class="fa-solid fa-envelope print-icono" aria-hidden="true"></i> instalacioneskyg@gmail.com</span>
+                    </div>
+                    <div class="print-contacto-linea">
+                        <span><i class="fa-brands fa-facebook print-icono" aria-hidden="true"></i> Instalaciones Kyg</span>
+                        <span class="print-sep">·</span>
+                        <span><i class="fa-brands fa-instagram print-icono" aria-hidden="true"></i> Instalaciones Kyg</span>
+                    </div>
                 </div>
-                <div style="text-align:right; font-size:12px;">
-                    <strong id="print-sol-numero">SOL-2026-000001</strong><br>
-                    <span id="print-sol-fecha">—</span>
-                </div>
-            </div>
+                <aside class="print-folio">
+                    <span class="print-folio-etiqueta">N° de Solicitud</span>
+                    <strong id="print-sol-numero" class="print-folio-numero">SOL-2026-000001</strong>
+                    <span id="print-sol-fecha" class="print-folio-fecha">—</span>
+                </aside>
+            </header>
 
-            <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:14px;">
+            <section class="print-grid" aria-label="Datos del cliente y servicio">
                 <div class="print-campo">
                     <span class="print-etiqueta">Cliente / Empresa</span>
                     <span id="print-sol-cliente" class="print-valor">Por completar</span>
@@ -373,12 +362,17 @@
                     <span class="print-etiqueta">Tipo de Servicio</span>
                     <span id="print-sol-servicio" class="print-valor">Por seleccionar</span>
                 </div>
-            </div>
+            </section>
 
-            <div class="print-campo">
+            <section class="print-campo print-descripcion-box" aria-label="Detalle técnico">
                 <span class="print-etiqueta">Detalle Técnico / Requerimientos</span>
-                <div id="print-sol-descripcion" class="print-valor" style="min-height:90px;">Sin detalles adicionales.</div>
-            </div>
+                <div id="print-sol-descripcion" class="print-valor print-descripcion-texto">Sin detalles adicionales.</div>
+            </section>
+
+            <footer class="print-pie">
+                <span>INSTALACIONES KYG · Seguridad Electrónica y Soporte IT</span>
+                <span>Destino: instalacioneskyg@gmail.com</span>
+            </footer>
         </div>
 
         <div class="no-print bg-navy-800/90 rounded-3xl p-6 sm:p-12 shadow-2xl border border-slate-700/80 space-y-8">
@@ -393,14 +387,13 @@
                     Completa los datos y envíanos los detalles de tu proyecto o equipo.
                 </p>
 
-                <!-- Número de Solicitud Asignado -->
                 <div class="mt-4 inline-flex flex-wrap items-center justify-center gap-2.5 px-4 py-2 rounded-2xl bg-navy-950/90 border border-cyan-500/40 text-xs">
                     <span class="text-slate-400 font-semibold uppercase tracking-wider">Número de Solicitud Asignado:</span>
                     <span id="solicitud-numero-asignado" class="font-mono font-extrabold text-sm text-cyan-300 tracking-wide">SOL-2026-000001</span>
                 </div>
             </div>
 
-            <!-- ==================== FORMULARIO DE CAPTURA ==================== -->
+<!========================FORMULARIO DE CAPTURA ========================>
             <form id="quote-form" oninput="sincronizarHojaCotizacion()" onchange="sincronizarHojaCotizacion()" onsubmit="enviarCotizacion(event)" class="grid grid-cols-1 sm:grid-cols-2 gap-5">
                 <input type="hidden" id="solicitud-numero-input" name="Número de Solicitud" value="SOL-2026-000001">
 
@@ -416,7 +409,7 @@
                            class="w-full px-4 py-3 rounded-xl bg-navy-900 hover:bg-white focus:bg-white border border-slate-700 hover:border-cyan-400 focus:border-cyan-400 text-white hover:text-navy-900 focus:text-navy-900 placeholder-slate-500 hover:placeholder-slate-400 focus:placeholder-slate-400 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all duration-300">
                 </div>
 
-                <!-- Módulo de Ubicación: País, Provincia o Estado, Municipio -->
+<!=======================Módulo de Ubicación: País, Provincia o Estado, Municipio -->
                 <div class="sm:col-span-2 rounded-2xl bg-navy-900/60 border border-slate-700/80 p-4 sm:p-5 space-y-4">
                     <div class="flex items-center justify-between gap-2 border-b border-slate-800 pb-2.5">
                         <span class="text-xs font-bold text-cyan-400 uppercase tracking-wider flex items-center gap-2">
@@ -480,7 +473,7 @@
                     </select>
                 </div>
 
-                <!-- Cuadro de Descripción Detallada organizado a ancho completo -->
+<!=============================Cuadro de Descripción Detallada organizado a ancho completo -->
                 <div class="sm:col-span-2 rounded-2xl bg-navy-900/60 border border-slate-700/80 p-4 sm:p-5 group">
                     <div class="flex flex-wrap items-center justify-between gap-2 pb-2.5 mb-3 border-b border-slate-800">
                         <label for="pqr-mensaje" class="text-xs font-bold text-slate-200 group-hover:text-cyan-300 group-focus-within:text-cyan-400 uppercase tracking-wider flex items-center gap-2 transition-colors">
@@ -493,7 +486,7 @@
                               class="w-full px-4 py-3 rounded-xl bg-navy-900 hover:bg-white focus:bg-white border border-slate-700 hover:border-white focus:border-cyan-400 text-white hover:text-navy-950 focus:text-navy-950 placeholder-slate-400 hover:placeholder-slate-500 focus:placeholder-slate-500 text-sm focus:outline-none focus:ring-2 focus:ring-cyan-400/40 transition-all duration-200"></textarea>
                 </div>
 
-                <!-- Separación entre Destino y Botones Imprimir / Enviar Solicitud -->
+<!=============================Separación entre Destino y Botones Imprimir / Enviar Solicitud -->
                 <div class="sm:col-span-2 pt-3 mt-1 border-t border-slate-700/80 flex flex-col sm:flex-row items-stretch sm:items-center justify-between gap-4">
                     <div class="group px-4 py-2.5 rounded-xl bg-navy-900/90 hover:bg-white border border-slate-700/80 hover:border-white flex items-center gap-3 transition-all duration-200">
                         <i class="fa-solid fa-envelope-circle-check text-cyan-400 group-hover:text-navy-950 text-sm shrink-0 transition-colors"></i>
@@ -521,9 +514,8 @@
     </div>
 </section>
 
-<!-- ==================== BURBUJA FLOTANTE (COTIZACIÓN / CONTACTO) ==================== -->
+<!====================================BURBUJA FLOTANTE (COTIZACIÓN / CONTACTO)========================>
 <div id="burbuja-flotante-kyg" class="no-print fixed bottom-5 right-5 z-50 flex flex-col items-end gap-3">
-    <!-- Panel desplegable de acciones rápidas -->
     <div id="burbuja-panel-kyg"
          class="hidden w-72 rounded-2xl bg-navy-900/95 backdrop-blur-md border border-slate-700/80 shadow-2xl p-4 space-y-2.5 text-white transition-all">
         <div class="flex items-center justify-between border-b border-slate-800 pb-2.5">
@@ -565,12 +557,11 @@
             <a href="pqr.html"
                class="px-3 py-2 rounded-xl bg-navy-800 hover:bg-white focus:bg-white border border-slate-700 hover:border-white text-slate-200 hover:text-navy-950 focus:text-navy-950 text-[11px] font-semibold flex items-center justify-center gap-1.5 transition-all duration-200">
                 <i class="fa-solid fa-clipboard-question text-cyan-400"></i>
-                <span>Centro PQR</span>
+                <span>PQR</span>
             </a>
         </div>
     </div>
 
-    <!-- Botón principal flotante -->
     <button type="button" id="btn-burbuja-kyg" onclick="toggleBurbujaKYG()" aria-expanded="false" aria-controls="burbuja-panel-kyg"
             class="h-14 px-5 rounded-full bg-cyan-500 hover:bg-white focus:bg-white text-navy-950 font-extrabold text-sm shadow-2xl shadow-cyan-500/30 hover:shadow-white/30 border border-cyan-300/60 hover:border-white flex items-center gap-2.5 transition-all duration-200 hover:scale-105 cursor-pointer">
         <i id="icono-burbuja-kyg" class="fa-solid fa-comment-dollar text-lg"></i>
@@ -578,45 +569,43 @@
     </button>
 </div>
 
-<!-- ==================== FOOTER ==================== -->
-    <footer class="no-print bg-navy-950 text-slate-400 py-10 border-t border-slate-800/80">
-        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
-            <div class="flex items-center gap-2">
-                <span class="font-extrabold text-white">INSTALACIONES <span class="text-cyan-400">KYG</span></span>
-                <span>•</span>
-                <span>Cámaras de Seguridad y Soporte Técnico</span>
-            </div>
-            <div class="flex items-center gap-4 text-xs">
-                <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
-                    <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-mobile-screen-button text-cyan-400" aria-hidden="true"></i>
-                        <span>+507 6684-6175</span>
-                    </span>
-                    <span class="text-slate-600">·</span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-solid fa-envelope text-cyan-400" aria-hidden="true"></i>
-                        <span>instalacioneskyg@gmail.com</span>
-                    </span>
-                </p>
-                <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
-                    <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-brands fa-facebook text-cyan-400" aria-hidden="true"></i>
-                        <span>Instalaciones Kyg</span>
-                    </span>
-                    <span class="text-slate-600">·</span>
-                    <span class="inline-flex items-center gap-1.5">
-                        <i class="fa-brands fa-instagram text-cyan-400" aria-hidden="true"></i>
-                        <span>Instalaciones Kyg</span>
-                    </span>
-                </p>
-            </div>
+<!===================================FOOTER===================================>
+<footer class="no-print bg-navy-950 text-slate-400 py-10 border-t border-slate-800/80">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-sm">
+        <div class="flex items-center gap-2">
+            <span class="font-extrabold text-white">INSTALACIONES <span class="text-cyan-400">KYG</span></span>
+            <span>•</span>
+            <span>Cámaras de Seguridad y Soporte Técnico</span>
         </div>
-    </footer>
+        <div class="flex items-center gap-4 text-xs">
+            <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-0.5">
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-mobile-screen-button text-cyan-400" aria-hidden="true"></i>
+                    <span>+507 6684-6175</span>
+                </span>
+                <span class="text-slate-600">·</span>
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-solid fa-envelope text-cyan-400" aria-hidden="true"></i>
+                    <span>instalacioneskyg@gmail.com</span>
+                </span>
+            </p>
+            <p class="text-xs text-slate-400 flex flex-wrap items-center gap-x-3 gap-y-1 mt-1">
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-brands fa-facebook text-cyan-400" aria-hidden="true"></i>
+                    <span>Instalaciones Kyg</span>
+                </span>
+                <span class="text-slate-600">·</span>
+                <span class="inline-flex items-center gap-1.5">
+                    <i class="fa-brands fa-instagram text-cyan-400" aria-hidden="true"></i>
+                    <span>Instalaciones Kyg</span>
+                </span>
+            </p>
+        </div>
+    </div>
+</footer>
 
-<!-- ==================== SCRIPTS ==================== -->
-    <script>
-
-/////Configuración personalizada de Tailwind, Carga de Tailwind CSS/////
+<!=================================SCRIPTS=====================================>
+<script>
     tailwind.config = {
         theme: {
             extend: {
@@ -629,10 +618,12 @@
         }
     };
 
-/////Inicio de session y contraseña/////
-    (() => {
+/////------------------Inicio de session y contraseña (Sincronizado con usuarios_7.html)-------------------------/////
+(() => {
     const STORAGE_KEY_SESSION = 'kyg_session_user';
-    const STORAGE_KEY_USERS = 'kyg_registered_users';
+    const STORAGE_KEY_ADMIN_SESSION = 'kyg_admin_sesion_activa_v1';
+    const STORAGE_KEY_USERS_PRIMARY = 'kyg_usuarios_sistema_v1';
+    const STORAGE_KEY_USERS_LEGACY = 'kyg_registered_users';
 
     const ADMIN_EMAILS = [
         'instalacioneskyg@gmail.com'
@@ -642,10 +633,36 @@
         'instalacioneskyg@gmail.com': 'AdminKYG2026!'
     };
 
+    function normalizarCorreo(email) {
+        return String(email ?? '').trim().toLowerCase();
+    }
+
+    function normalizarRol(rolRaw, isAdminRaw, emailNorm) {
+        const rolStr = String(rolRaw ?? '').trim().toLowerCase();
+        if (
+            isAdminRaw === true ||
+            ['admin', 'administrador', 'administrator', 'superadmin', 'super_admin'].includes(rolStr) ||
+            ADMIN_EMAILS.includes(emailNorm)
+        ) {
+            return 'admin';
+        }
+        return rolStr || 'user';
+    }
+
     function esUsuarioAdmin(usuario) {
         if (!usuario) return false;
-        if (usuario.role === 'admin' || usuario.isAdmin === true) return true;
-        return ADMIN_EMAILS.includes((usuario.email || '').trim().toLowerCase());
+        const emailNorm = normalizarCorreo(usuario.email || usuario.correo || usuario.mail);
+        return normalizarRol(usuario.role || usuario.rol, usuario.isAdmin, emailNorm) === 'admin';
+    }
+
+    function esUsuarioActivo(u) {
+        if (!u) return true;
+        if (u.activo === false || u.active === false) return false;
+        const estadoStr = String(u.estado ?? u.status ?? '').trim().toLowerCase();
+        if (['inactivo', 'inactive', 'suspendido', 'bloqueado', 'desactivado'].includes(estadoStr)) {
+            return false;
+        }
+        return true;
     }
 
     async function hashPassword(texto) {
@@ -660,23 +677,76 @@
         return btoa(unescape(encodeURIComponent(valor)));
     }
 
-    function obtenerUsuariosRegistrados() {
+    function encodeBase64Safe(texto) {
         try {
-            const raw = localStorage.getItem(STORAGE_KEY_USERS);
-            const lista = raw ? JSON.parse(raw) : [];
-            return Array.isArray(lista) ? lista : [];
+            return btoa(unescape(encodeURIComponent(String(texto ?? ''))));
+        } catch (_) {
+            return '';
+        }
+    }
+
+    function leerListaStorage(clave) {
+        try {
+            const raw = localStorage.getItem(clave);
+            const parsed = raw ? JSON.parse(raw) : [];
+            return Array.isArray(parsed) ? parsed : [];
         } catch (_) {
             return [];
         }
     }
 
+    function obtenerUsuariosRegistrados() {
+        const primarios = leerListaStorage(STORAGE_KEY_USERS_PRIMARY);
+        const secundarios = leerListaStorage(STORAGE_KEY_USERS_LEGACY);
+
+        // Prioriza kyg_usuarios_sistema_v1 (usuarios.html) y completa con legacy si no existe ahí
+        const mapa = new Map();
+        secundarios.forEach((u) => {
+            const email = normalizarCorreo(u?.email || u?.correo || u?.mail);
+            if (email) mapa.set(email, u);
+        });
+        primarios.forEach((u) => {
+            const email = normalizarCorreo(u?.email || u?.correo || u?.mail);
+            if (email) mapa.set(email, u);
+        });
+
+        return Array.from(mapa.values()).map((u) => {
+            const email = normalizarCorreo(u?.email || u?.correo || u?.mail);
+            const rolOriginal = String(u?.rol || u?.role || '').trim();
+            const role = normalizarRol(rolOriginal, u?.isAdmin, email);
+            const isAdmin = role === 'admin';
+            return {
+                ...u,
+                name: String(u?.nombre || u?.name || u?.usuario || u?.fullName || '').trim(),
+                email,
+                rol: rolOriginal || (isAdmin ? 'Administrador' : 'Usuario'),
+                role,
+                isAdmin,
+                permisos: u?.permisos && typeof u.permisos === 'object'
+                    ? u.permisos
+                    : { cotizador: true, pqr: true },
+                activo: esUsuarioActivo(u)
+            };
+        });
+    }
+
     function guardarUsuariosRegistrados(lista) {
-        localStorage.setItem(STORAGE_KEY_USERS, JSON.stringify(lista));
+        localStorage.setItem(STORAGE_KEY_USERS_PRIMARY, JSON.stringify(lista));
+        localStorage.setItem(STORAGE_KEY_USERS_LEGACY, JSON.stringify(lista));
     }
 
     function guardarSesionActiva(sesion) {
         localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesion));
         sessionStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesion));
+        if (sesion?.isAdmin) {
+            sessionStorage.setItem(STORAGE_KEY_ADMIN_SESSION, JSON.stringify(sesion));
+        }
+    }
+
+    function limpiarSesionStorage() {
+        localStorage.removeItem(STORAGE_KEY_SESSION);
+        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+        sessionStorage.removeItem(STORAGE_KEY_ADMIN_SESSION);
     }
 
     function obtenerSesionActiva() {
@@ -685,8 +755,30 @@
         try {
             const parsed = JSON.parse(raw);
             if (parsed && parsed.email) {
-                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(parsed));
-                return parsed;
+                const emailNorm = normalizarCorreo(parsed.email);
+                const usuarios = obtenerUsuariosRegistrados();
+                const registroActual = usuarios.find((u) => u.email === emailNorm);
+
+                if (registroActual && registroActual.activo === false) {
+                    limpiarSesionStorage();
+                    return null;
+                }
+
+                const role = registroActual
+                    ? registroActual.role
+                    : normalizarRol(parsed.role || parsed.rol, parsed.isAdmin, emailNorm);
+                const isAdmin = role === 'admin';
+                const sesionSincronizada = {
+                    ...parsed,
+                    email: emailNorm,
+                    name: (registroActual?.name || parsed.name || emailNorm.split('@')[0]),
+                    rol: registroActual?.rol || parsed.rol || (isAdmin ? 'Administrador' : 'Usuario'),
+                    role,
+                    isAdmin,
+                    permisos: registroActual?.permisos || parsed.permisos || { cotizador: true, pqr: true }
+                };
+                localStorage.setItem(STORAGE_KEY_SESSION, JSON.stringify(sesionSincronizada));
+                return sesionSincronizada;
             }
             return null;
         } catch (_) {
@@ -694,7 +786,85 @@
         }
     }
 
-    // Menú móvil y dropdowns de contacto
+    async function validarCredencialUsuario(usuario, passwordIngresada, emailNorm) {
+        const clave = String(passwordIngresada ?? '');
+        const hashIngresado = await hashPassword(clave);
+        const b64Ingresado = encodeBase64Safe(clave);
+
+        if (usuario) {
+            if (usuario.activo === false) {
+                return { ok: false, motivo: 'Esta cuenta está desactivada. Contacta al administrador.' };
+            }
+            const claveGuardada = usuario.password ?? usuario.clave;
+            if (typeof claveGuardada === 'string' && claveGuardada.length > 0) {
+                if (claveGuardada === clave || claveGuardada === hashIngresado) {
+                    return { ok: true, usuarioActualizado: usuario };
+                }
+                return { ok: false, motivo: 'Contraseña incorrecta para esta cuenta registrada.' };
+            }
+            if (usuario.passwordHash) {
+                if (usuario.passwordHash === hashIngresado) {
+                    return { ok: true, usuarioActualizado: usuario };
+                }
+                return { ok: false, motivo: 'Contraseña incorrecta para esta cuenta registrada.' };
+            }
+            if (usuario.passwordBase64) {
+                if (usuario.passwordBase64 === b64Ingresado) {
+                    return { ok: true, usuarioActualizado: usuario };
+                }
+                return { ok: false, motivo: 'Contraseña incorrecta para esta cuenta registrada.' };
+            }
+            if (ADMIN_EMAILS.includes(emailNorm) && ADMIN_DEFAULT_PASSWORDS[emailNorm]) {
+                if (clave !== ADMIN_DEFAULT_PASSWORDS[emailNorm]) {
+                    return { ok: false, motivo: 'Contraseña incorrecta para la cuenta administradora.' };
+                }
+                return { ok: true, usuarioActualizado: { ...usuario, password: clave, passwordHash: hashIngresado } };
+            }
+            return { ok: true, usuarioActualizado: { ...usuario, password: clave, passwordHash: hashIngresado } };
+        }
+
+        if (ADMIN_EMAILS.includes(emailNorm)) {
+            const claveAdminEsperada = ADMIN_DEFAULT_PASSWORDS[emailNorm] || 'AdminKYG2026!';
+            if (clave !== claveAdminEsperada) {
+                return { ok: false, motivo: 'Contraseña incorrecta para la cuenta administradora.' };
+            }
+            return { ok: true, usuarioActualizado: null };
+        }
+
+        return { ok: false, motivo: 'No encontramos una cuenta registrada con ese correo. Crea una cuenta primero.' };
+    }
+
+    function verificarPasswordRegistrada() {
+        const statusEl = document.getElementById('login-password-status');
+        const email = normalizarCorreo(document.getElementById('login-email')?.value);
+        const pass = document.getElementById('login-password')?.value || '';
+        if (!statusEl) return;
+
+        if (!email || !pass) {
+            statusEl.classList.add('hidden');
+            statusEl.textContent = '';
+            return;
+        }
+
+        const usuarios = obtenerUsuariosRegistrados();
+        const encontrado = usuarios.find((u) => u.email === email);
+        if (!encontrado && !ADMIN_EMAILS.includes(email)) {
+            statusEl.classList.remove('hidden');
+            statusEl.className = 'mt-1.5 text-xs font-semibold flex items-center gap-1.5 text-amber-300';
+            statusEl.innerHTML = '<i class="fa-solid fa-circle-info"></i><span>Correo no encontrado en usuarios registrados.</span>';
+            return;
+        }
+
+        if (encontrado && encontrado.activo === false) {
+            statusEl.classList.remove('hidden');
+            statusEl.className = 'mt-1.5 text-xs font-semibold flex items-center gap-1.5 text-rose-400';
+            statusEl.innerHTML = '<i class="fa-solid fa-user-slash"></i><span>Usuario inactivo.</span>';
+            return;
+        }
+
+        statusEl.classList.add('hidden');
+    }
+
     const mobileMenuBtn = document.getElementById('mobile-menu-btn');
     const mobileMenu = document.getElementById('mobile-menu');
     mobileMenuBtn?.addEventListener('click', () => {
@@ -779,13 +949,6 @@
         }
     }
 
-    function autocompletarDemoAdmin() {
-        const emailInput = document.getElementById('login-email');
-        const passInput = document.getElementById('login-password');
-        if (emailInput) emailInput.value = 'instalacioneskyg@gmail.com';
-        if (passInput) passInput.value = 'AdminKYG2026!';
-    }
-
     function mostrarAlertaAuth(mensaje, tipo = 'info') {
         const alertBox = document.getElementById('auth-alert');
         if (!alertBox) return;
@@ -820,14 +983,14 @@
     }
 
     async function recuperarPassword() {
-        const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+        const email = normalizarCorreo(document.getElementById('login-email')?.value);
         if (!email) {
             mostrarAlertaAuth('Ingresa tu correo electrónico para enviar las instrucciones.', 'info');
             return;
         }
 
         const usuarios = obtenerUsuariosRegistrados();
-        const idx = usuarios.findIndex((u) => (u.email || '').toLowerCase() === email);
+        const idx = usuarios.findIndex((u) => u.email === email);
         if (idx === -1 && !ADMIN_EMAILS.includes(email)) {
             mostrarAlertaAuth('Ese correo no está registrado en este navegador.', 'error');
             return;
@@ -837,14 +1000,20 @@
         const passwordHash = await hashPassword(claveTemporal);
 
         if (idx >= 0) {
-            usuarios[idx].passwordHash = passwordHash;
+            usuarios[idx] = { ...usuarios[idx], password: claveTemporal, passwordHash };
             guardarUsuariosRegistrados(usuarios);
         } else {
             usuarios.push({
-                name: 'Admin',
+                id: `usr-${Date.now()}`,
+                nombre: 'AdminKYG',
+                name: 'AdminKYG',
                 email,
+                rol: 'Administrador',
                 role: 'admin',
                 isAdmin: true,
+                permisos: { cotizador: true, pqr: true },
+                activo: true,
+                password: claveTemporal,
                 passwordHash
             });
             guardarUsuariosRegistrados(usuarios);
@@ -862,7 +1031,7 @@
         event?.preventDefault();
         event?.stopPropagation();
 
-        const email = (document.getElementById('login-email')?.value || '').trim().toLowerCase();
+        const email = normalizarCorreo(document.getElementById('login-email')?.value);
         const password = document.getElementById('login-password')?.value || '';
 
         if (!email || !password) {
@@ -871,55 +1040,39 @@
         }
 
         const usuariosGuardados = obtenerUsuariosRegistrados();
-        const encontrado = usuariosGuardados.find((u) => (u.email || '').toLowerCase() === email);
+        const idx = usuariosGuardados.findIndex((u) => u.email === email);
+        const encontrado = idx >= 0 ? usuariosGuardados[idx] : null;
         const isAdminEmail = ADMIN_EMAILS.includes(email);
-        const hashIngresado = await hashPassword(password);
 
-        // Si el usuario está registrado, exigir que su contraseña coincida
-        if (encontrado) {
-            if (encontrado.passwordHash) {
-                if (encontrado.passwordHash !== hashIngresado) {
-                    mostrarAlertaAuth('Contraseña incorrecta para esta cuenta registrada.', 'error');
-                    document.getElementById('login-password')?.focus();
-                    return;
-                }
-            } else if (isAdminEmail && ADMIN_DEFAULT_PASSWORDS[email] && password !== ADMIN_DEFAULT_PASSWORDS[email]) {
-                mostrarAlertaAuth('Contraseña incorrecta para la cuenta administradora.', 'error');
-                document.getElementById('login-password')?.focus();
-                return;
-            } else {
-                // Cuentas antiguas sin hash guardado: registrar su contraseña en el primer acceso válido
-                encontrado.passwordHash = hashIngresado;
-                guardarUsuariosRegistrados(usuariosGuardados);
-            }
-        } else if (isAdminEmail) {
-            const claveAdminEsperada = ADMIN_DEFAULT_PASSWORDS[email] || 'AdminKYG2026!';
-            if (password !== claveAdminEsperada) {
-                mostrarAlertaAuth('Contraseña incorrecta para la cuenta administradora.', 'error');
-                document.getElementById('login-password')?.focus();
-                return;
-            }
-        } else {
-            mostrarAlertaAuth('No encontramos una cuenta registrada con ese correo. Crea una cuenta primero.', 'error');
+        const validacion = await validarCredencialUsuario(encontrado, password, email);
+        if (!validacion.ok) {
+            mostrarAlertaAuth(validacion.motivo, 'error');
+            document.getElementById('login-password')?.focus();
             return;
         }
 
-        const nombreMostrar = encontrado?.name || (isAdminEmail ? 'Admin' : email.split('@')[0]);
+        let usuarioFinal = encontrado;
+        if (validacion.usuarioActualizado && idx >= 0) {
+            usuarioFinal = validacion.usuarioActualizado;
+            usuariosGuardados[idx] = usuarioFinal;
+            guardarUsuariosRegistrados(usuariosGuardados);
+        }
+
+        const esAdmin = Boolean(usuarioFinal?.role === 'admin' || usuarioFinal?.isAdmin === true || isAdminEmail);
+        const nombreMostrar = usuarioFinal?.name || (isAdminEmail ? 'AdminKYG' : email.split('@')[0]);
         const sesion = {
             name: nombreMostrar,
             email,
-            role: (encontrado?.role === 'admin' || isAdminEmail) ? 'admin' : 'user',
-            isAdmin: Boolean(encontrado?.isAdmin || isAdminEmail),
+            rol: usuarioFinal?.rol || (esAdmin ? 'Administrador' : 'Usuario'),
+            role: esAdmin ? 'admin' : (usuarioFinal?.role || 'user'),
+            isAdmin: esAdmin,
+            permisos: usuarioFinal?.permisos || { cotizador: true, pqr: true },
             loginAt: new Date().toISOString()
         };
 
         guardarSesionActiva(sesion);
         actualizarUIUsuario(sesion);
         cerrarModalAuth();
-
-        if (esUsuarioAdmin(sesion)) {
-            window.location.href = 'index.html';
-        }
     }
 
     async function procesarRegistro(event) {
@@ -927,7 +1080,7 @@
         event?.stopPropagation();
 
         const name = (document.getElementById('reg-name')?.value || '').trim();
-        const email = (document.getElementById('reg-email')?.value || '').trim().toLowerCase();
+        const email = normalizarCorreo(document.getElementById('reg-email')?.value);
         const password = document.getElementById('reg-password')?.value || '';
 
         if (!name || !email) {
@@ -944,16 +1097,23 @@
         const passwordHash = await hashPassword(password);
 
         const nuevoUsuario = {
+            id: `usr-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+            nombre: name,
             name,
             email,
+            rol: isAdminEmail ? 'Administrador' : 'Asesor Comercial',
             role: isAdminEmail ? 'admin' : 'user',
             isAdmin: isAdminEmail,
-            passwordHash
+            permisos: { cotizador: true, pqr: true },
+            activo: true,
+            password,
+            passwordHash,
+            creadoEn: new Date().toLocaleDateString('es-PA')
         };
 
-        const idx = usuariosGuardados.findIndex((u) => (u.email || '').toLowerCase() === email);
+        const idx = usuariosGuardados.findIndex((u) => u.email === email);
         if (idx >= 0) {
-            usuariosGuardados[idx] = { ...usuariosGuardados[idx], ...nuevoUsuario };
+            usuariosGuardados[idx] = { ...usuariosGuardados[idx], ...nuevoUsuario, id: usuariosGuardados[idx].id };
         } else {
             usuariosGuardados.push(nuevoUsuario);
         }
@@ -962,8 +1122,10 @@
         const sesion = {
             name,
             email,
+            rol: nuevoUsuario.rol,
             role: nuevoUsuario.role,
             isAdmin: nuevoUsuario.isAdmin,
+            permisos: nuevoUsuario.permisos,
             loginAt: new Date().toISOString()
         };
 
@@ -973,9 +1135,6 @@
         setTimeout(() => {
             actualizarUIUsuario(sesion);
             cerrarModalAuth();
-            if (esUsuarioAdmin(sesion)) {
-                window.location.href = 'index.html';
-            }
         }, 400);
     }
 
@@ -985,23 +1144,18 @@
     }
 
     function cerrarSesion() {
-        localStorage.removeItem(STORAGE_KEY_SESSION);
-        sessionStorage.removeItem(STORAGE_KEY_SESSION);
+        limpiarSesionStorage();
         actualizarUIUsuario(null);
         document.getElementById('user-dropdown')?.classList.add('hidden');
     }
 
     window.addEventListener('storage', (event) => {
-        if (event.key === STORAGE_KEY_SESSION) {
-            if (!event.newValue) {
-                actualizarUIUsuario(null);
-                return;
-            }
-            try {
-                actualizarUIUsuario(JSON.parse(event.newValue));
-            } catch (_) {
-                actualizarUIUsuario(null);
-            }
+        if (
+            event.key === STORAGE_KEY_SESSION ||
+            event.key === STORAGE_KEY_USERS_PRIMARY ||
+            event.key === STORAGE_KEY_USERS_LEGACY
+        ) {
+            actualizarUIUsuario(obtenerSesionActiva());
         }
     });
 
@@ -1014,6 +1168,8 @@
         const adminPqrMobile = document.getElementById('admin-pqr-link-mobile');
         const adminBadgeDesktop = document.getElementById('admin-badge-desktop');
         const adminBadgeMobile = document.getElementById('admin-badge-mobile');
+        const adminUsersDesktop = document.getElementById('admin-usuarios-link-desktop') || document.getElementById('admin-usuario-link-desktop');
+        const adminUsersMobile = document.getElementById('admin-usuarios-link-mobile');
 
         if (sesion && sesion.email) {
             const inicial = (sesion.name || sesion.email).charAt(0).toUpperCase();
@@ -1042,6 +1198,10 @@
             adminPqrMobile?.classList.toggle('flex', isAdmin);
             adminBadgeDesktop?.classList.toggle('hidden', !isAdmin);
             adminBadgeMobile?.classList.toggle('hidden', !isAdmin);
+            adminUsersDesktop?.classList.toggle('hidden', !isAdmin);
+            adminUsersDesktop?.classList.toggle('flex', isAdmin);
+            adminUsersMobile?.classList.toggle('hidden', !isAdmin);
+            adminUsersMobile?.classList.toggle('flex', isAdmin);
         } else {
             btnLoginDesktop?.classList.remove('hidden');
             userMenuDesktop?.classList.add('hidden');
@@ -1054,138 +1214,137 @@
             adminPqrMobile?.classList.remove('flex');
             adminBadgeDesktop?.classList.add('hidden');
             adminBadgeMobile?.classList.add('hidden');
+            adminUsersDesktop?.classList.add('hidden');
+            adminUsersDesktop?.classList.remove('flex');
+            adminUsersMobile?.classList.add('hidden');
+            adminUsersMobile?.classList.remove('flex');
         }
     }
 
-    // Exponer funciones al ámbito global para los atributos HTML (onclick / onsubmit)
     window.toggleContactoDesktop = toggleContactoDesktop;
     window.toggleContactoMobile = toggleContactoMobile;
     window.copiarDatoContacto = copiarDatoContacto;
     window.abrirModalAuth = abrirModalAuth;
     window.cerrarModalAuth = cerrarModalAuth;
     window.cambiarTabAuth = cambiarTabAuth;
-    window.autocompletarDemoAdmin = autocompletarDemoAdmin;
     window.mostrarAlertaAuth = mostrarAlertaAuth;
     window.togglePasswordVisibility = togglePasswordVisibility;
     window.recuperarPassword = recuperarPassword;
     window.procesarLogin = procesarLogin;
     window.procesarRegistro = procesarRegistro;
+    window.verificarPasswordRegistrada = verificarPasswordRegistrada;
     window.toggleDropdownUsuario = toggleDropdownUsuario;
     window.cerrarSesion = cerrarSesion;
     window.actualizarUIUsuario = actualizarUIUsuario;
     window.esUsuarioAdmin = esUsuarioAdmin;
+    window.obtenerUsuariosRegistrados = obtenerUsuariosRegistrados;
 
     actualizarUIUsuario(obtenerSesionActiva());
 })();
 
 /////---------------------Burbuja flotante-----------------------/////
-(() => {
-    function toggleBurbujaKYG(forzarEstado) {
-        const panel = document.getElementById("burbuja-panel-kyg");
-        const boton = document.getElementById("btn-burbuja-kyg");
-        const icono = document.getElementById("icono-burbuja-kyg");
-        if (!panel || !boton) return;
+    (() => {
+        function toggleBurbujaKYG(forzarEstado) {
+            const panel = document.getElementById("burbuja-panel-kyg");
+            const boton = document.getElementById("btn-burbuja-kyg");
+            const icono = document.getElementById("icono-burbuja-kyg");
+            if (!panel || !boton) return;
 
-        const abrir = typeof forzarEstado === "boolean"
-            ? forzarEstado
-            : panel.classList.contains("hidden");
+            const abrir = typeof forzarEstado === "boolean"
+                ? forzarEstado
+                : panel.classList.contains("hidden");
 
-        panel.classList.toggle("hidden", !abrir);
-        boton.setAttribute("aria-expanded", String(abrir));
+            panel.classList.toggle("hidden", !abrir);
+            boton.setAttribute("aria-expanded", String(abrir));
 
-        if (icono) {
-            icono.className = abrir
-                ? "fa-solid fa-xmark text-lg"
-                : "fa-solid fa-comment-dollar text-lg";
-        }
-    }
-
-    async function copiarTextoSeguro(texto) {
-        const valor = String(texto ?? "");
-        if (!valor) return false;
-
-        if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
-            try {
-                await navigator.clipboard.writeText(valor);
-                return true;
-            } catch (_) {
-                // Continúa al método de respaldo
+            if (icono) {
+                icono.className = abrir
+                    ? "fa-solid fa-xmark text-lg"
+                    : "fa-solid fa-comment-dollar text-lg";
             }
         }
 
-        try {
-            const area = document.createElement("textarea");
-            area.value = valor;
-            area.setAttribute("readonly", "");
-            area.style.position = "fixed";
-            area.style.opacity = "0";
-            area.style.pointerEvents = "none";
-            document.body.appendChild(area);
-            area.select();
-            area.setSelectionRange(0, area.value.length);
-            const copiado = document.execCommand("copy");
-            area.remove();
-            return Boolean(copiado);
-        } catch (_) {
-            return false;
+        async function copiarTextoSeguro(texto) {
+            const valor = String(texto ?? "");
+            if (!valor) return false;
+
+            if (navigator.clipboard && typeof navigator.clipboard.writeText === "function") {
+                try {
+                    await navigator.clipboard.writeText(valor);
+                    return true;
+                } catch (_) {}
+            }
+
+            try {
+                const area = document.createElement("textarea");
+                area.value = valor;
+                area.setAttribute("readonly", "");
+                area.style.position = "fixed";
+                area.style.opacity = "0";
+                area.style.pointerEvents = "none";
+                document.body.appendChild(area);
+                area.select();
+                area.setSelectionRange(0, area.value.length);
+                const copiado = document.execCommand("copy");
+                area.remove();
+                return Boolean(copiado);
+            } catch (_) {
+                return false;
+            }
         }
-    }
 
-    async function copiarDatoBurbujaKYG(texto, btnEl) {
-        const ok = await copiarTextoSeguro(texto);
-        if (!btnEl) return;
+        async function copiarDatoBurbujaKYG(texto, btnEl) {
+            const ok = await copiarTextoSeguro(texto);
+            if (!btnEl) return;
 
-        if (btnEl._kygCopyTimer) {
-            clearTimeout(btnEl._kygCopyTimer);
+            if (btnEl._kygCopyTimer) {
+                clearTimeout(btnEl._kygCopyTimer);
+            }
+
+            if (!btnEl.dataset.kygOriginalHtml) {
+                btnEl.dataset.kygOriginalHtml = btnEl.innerHTML;
+            }
+
+            btnEl.innerHTML = ok
+                ? `<i class="fa-solid fa-check text-emerald-600"></i><span>¡Copiado!</span>`
+                : `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i><span>No copiado</span>`;
+
+            btnEl._kygCopyTimer = setTimeout(() => {
+                btnEl.innerHTML = btnEl.dataset.kygOriginalHtml;
+                delete btnEl._kygCopyTimer;
+            }, 1500);
         }
 
-        if (!btnEl.dataset.kygOriginalHtml) {
-            btnEl.dataset.kygOriginalHtml = btnEl.innerHTML;
-        }
+        document.addEventListener("click", (e) => {
+            const contenedor = document.getElementById("burbuja-flotante-kyg");
+            const panel = document.getElementById("burbuja-panel-kyg");
+            if (!contenedor || !panel || panel.classList.contains("hidden")) return;
 
-        btnEl.innerHTML = ok
-            ? `<i class="fa-solid fa-check text-emerald-600"></i><span>¡Copiado!</span>`
-            : `<i class="fa-solid fa-triangle-exclamation text-amber-500"></i><span>No copiado</span>`;
+            const ruta = typeof e.composedPath === "function" ? e.composedPath() : [];
+            const clicDentro = ruta.includes(contenedor) || contenedor.contains(e.target);
+            if (!clicDentro) {
+                toggleBurbujaKYG(false);
+            }
+        });
 
-        btnEl._kygCopyTimer = setTimeout(() => {
-            btnEl.innerHTML = btnEl.dataset.kygOriginalHtml;
-            delete btnEl._kygCopyTimer;
-        }, 1500);
-    }
+        document.addEventListener("keydown", (e) => {
+            if (e.key !== "Escape") return;
+            const panel = document.getElementById("burbuja-panel-kyg");
+            if (panel && !panel.classList.contains("hidden")) {
+                toggleBurbujaKYG(false);
+                document.getElementById("btn-burbuja-kyg")?.focus();
+            }
+        });
 
-    document.addEventListener("click", (e) => {
-        const contenedor = document.getElementById("burbuja-flotante-kyg");
-        const panel = document.getElementById("burbuja-panel-kyg");
-        if (!contenedor || !panel || panel.classList.contains("hidden")) return;
+        window.toggleBurbujaKYG = toggleBurbujaKYG;
+        window.copiarDatoBurbujaKYG = copiarDatoBurbujaKYG;
+    })();
 
-        const ruta = typeof e.composedPath === "function" ? e.composedPath() : [];
-        const clicDentro = ruta.includes(contenedor) || contenedor.contains(e.target);
-        if (!clicDentro) {
-            toggleBurbujaKYG(false);
-        }
-    });
+    (() => {
+        const SOLICITUD_SEQ_KEY = 'kyg_solicitud_seq_v1';
 
-    document.addEventListener("keydown", (e) => {
-        if (e.key !== "Escape") return;
-        const panel = document.getElementById("burbuja-panel-kyg");
-        if (panel && !panel.classList.contains("hidden")) {
-            toggleBurbujaKYG(false);
-            document.getElementById("btn-burbuja-kyg")?.focus();
-        }
-    });
-
-    window.toggleBurbujaKYG = toggleBurbujaKYG;
-    window.copiarDatoBurbujaKYG = copiarDatoBurbujaKYG;
-})();
-
-/////------------------Numeración y Ubicación de Solicitud------------------------/////
-(() => {
-    const CORREO_DESTINO = 'instalacioneskyg@gmail.com';
-    const TELEFONO_WHATSAPP = '+50766846175';
-    const SOLICITUD_SEQ_KEY = 'kyg_solicitud_seq_v1';
-
-    const CATALOGO_UBICACION_KYG = {
-        "Panamá": {
+        const CATALOGO_UBICACION_KYG = {
+            "Panamá": {
                 'Panamá': ['Ciudad de Panamá', 'San Miguelito', 'Tocumen', 'Pacora', 'Chepo', 'Taboga'],
                 'Panamá Oeste': ['La Chorrera', 'Arraiján', 'Capira', 'Chame', 'San Carlos'],
                 'Colón': ['Colón', 'Sabanitas', 'Cristóbal', 'Portobelo', 'Santa Isabel', 'Donoso'],
@@ -1199,8 +1358,8 @@
                 'Emberá-Wounaan': ['Unión Chocó', 'Cémaco', 'Sambú'],
                 'Guna Yala': ['El Porvenir', 'Ailigandí', 'Narganá', 'Puerto Obaldía'],
                 'Ngäbe-Buglé': ['Llano Tugrí', 'Kankintú', 'Kusapín', 'Müna', 'Nole Duima']
-        },
-        "Colombia": {
+            },
+            "Colombia": {
                 'Bogotá D.C.': ['Bogotá'],
                 'Antioquia': ['Medellín', 'Bello', 'Itagüí', 'Envigado', 'Rionegro', 'Apartadó', 'Turbo'],
                 'Valle del Cauca': ['Cali', 'Palmira', 'Buenaventura', 'Tuluá', 'Cartago', 'Buga', 'Jamundí'],
@@ -1234,8 +1393,8 @@
                 'San Andrés y Providencia': ['San Andrés', 'Providencia'],
                 'Vaupés': ['Mitú'],
                 'Vichada': ['Puerto Carreño', 'Cumaribo']
-        },
-        "Costa Rica": {
+            },
+            "Costa Rica": {
                 'San José': ['San José', 'Escazú', 'Desamparados', 'Puriscal', 'Goicoechea', 'Santa Ana', 'Alajuelita', 'Tibás', 'Moravia', 'Montes de Oca', 'Curridabat', 'Pérez Zeledón'],
                 'Alajuela': ['Alajuela', 'San Ramón', 'Grecia', 'San Mateo', 'Atenas', 'Naranjo', 'Palmares', 'Poás', 'Orotina', 'San Carlos', 'Zarcero', 'Upala'],
                 'Cartago': ['Cartago', 'Paraíso', 'La Unión', 'Jiménez', 'Turrialba', 'Alvarado', 'Oreamuno', 'El Guarco'],
@@ -1243,8 +1402,8 @@
                 'Guanacaste': ['Liberia', 'Nicoya', 'Santa Cruz', 'Bagaces', 'Carrillo', 'Cañas', 'Abangares', 'Tilarán', 'Nandayure', 'La Cruz', 'Hojancha'],
                 'Puntarenas': ['Puntarenas', 'Esparza', 'Buenos Aires', 'Montes de Oro', 'Osa', 'Quepos', 'Golfito', 'Coto Brus', 'Parrita', 'Corredores', 'Garabito'],
                 'Limón': ['Limón', 'Pococí', 'Siquirres', 'Talamanca', 'Matina', 'Guácimo']
-        },
-        "México": {
+            },
+            "México": {
                 'Ciudad de México': ['Ciudad de México', 'Coyoacán', 'Iztapalapa', 'Gustavo A. Madero', 'Cuauhtémoc', 'Benito Juárez', 'Miguel Hidalgo', 'Álvaro Obregón'],
                 'Aguascalientes': ['Aguascalientes', 'Jesús María', 'Calvillo', 'Rincón de Romos'],
                 'Baja California': ['Tijuana', 'Mexicali', 'Ensenada', 'Rosarito', 'Tecate'],
@@ -1277,8 +1436,8 @@
                 'Veracruz': ['Veracruz', 'Xalapa', 'Coatzacoalcos', 'Córdoba', 'Poza Rica', 'Orizaba', 'Boca del Río'],
                 'Yucatán': ['Mérida', 'Valladolid', 'Tizimín', 'Progreso'],
                 'Zacatecas': ['Zacatecas', 'Fresnillo', 'Guadalupe', 'Jerez']
-        },
-        "Estados Unidos": {
+            },
+            "Estados Unidos": {
                 'Florida': ['Miami', 'Orlando', 'Tampa', 'Jacksonville', 'Fort Lauderdale'],
                 'Texas': ['Houston', 'Dallas', 'Austin', 'San Antonio', 'El Paso'],
                 'California': ['Los Ángeles', 'San Diego', 'San Francisco', 'San José', 'Sacramento'],
@@ -1287,598 +1446,726 @@
                 'Georgia': ['Atlanta', 'Savannah', 'Augusta'],
                 'Arizona': ['Phoenix', 'Tucson', 'Mesa'],
                 'Washington': ['Seattle', 'Tacoma', 'Spokane']
-        }
-    };
-
-    function escaparHTML(str) {
-        return String(str ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function formatearFechaDDMMAAAA(fecha = new Date()) {
-        const dd = String(fecha.getDate()).padStart(2, '0');
-        const mm = String(fecha.getMonth() + 1).padStart(2, '0');
-        const aaaa = String(fecha.getFullYear());
-        return `${dd}/${mm}/${aaaa}`;
-    }
-
-    function obtenerSecuenciaSolicitud() {
-        const num = parseInt(localStorage.getItem(SOLICITUD_SEQ_KEY) || '1', 10);
-        return Number.isFinite(num) && num > 0 ? num : 1;
-    }
-
-    function formatearNumeroSolicitud(seq = obtenerSecuenciaSolicitud(), fecha = new Date()) {
-        const anio = fecha.getFullYear();
-        return `SOL-${anio}-${String(seq).padStart(6, '0')}`;
-    }
-
-    function obtenerNumeroSolicitudActual() {
-        return formatearNumeroSolicitud(obtenerSecuenciaSolicitud(), new Date());
-    }
-
-    function sincronizarNumeroSolicitudUI() {
-        const numero = obtenerNumeroSolicitudActual();
-        const badgeEl = document.getElementById('solicitud-numero-asignado');
-        const inputEl = document.getElementById('solicitud-numero-input');
-        if (badgeEl) badgeEl.textContent = numero;
-        if (inputEl) inputEl.value = numero;
-        return numero;
-    }
-
-    function avanzarNumeroSolicitudAutomatico() {
-        const siguiente = obtenerSecuenciaSolicitud() + 1;
-        localStorage.setItem(SOLICITUD_SEQ_KEY, String(siguiente));
-        return sincronizarNumeroSolicitudUI();
-    }
-
-    function poblarSelectConOpciones(selectEl, opciones, placeholderTexto) {
-        if (!selectEl) return;
-        selectEl.innerHTML = `<option value="" disabled selected class="bg-navy-900 text-slate-400">${escaparHTML(placeholderTexto)}</option>`;
-        opciones.forEach((valor) => {
-            const option = document.createElement('option');
-            option.value = valor;
-            option.textContent = valor;
-            option.className = 'bg-navy-900 text-white';
-            selectEl.appendChild(option);
-        });
-    }
-
-    function inicializarCatalogoUbicacionCotizacion(paisInicial = '', regionInicial = '', municipioInicial = '') {
-        const selectPais = document.getElementById('quote-country');
-        const selectRegion = document.getElementById('quote-region');
-        const selectMunicipio = document.getElementById('quote-municipality');
-        if (!selectPais || !selectRegion || !selectMunicipio) return;
-
-        poblarSelectConOpciones(selectPais, Object.keys(CATALOGO_UBICACION_KYG), 'Seleccionar país...');
-
-        if (paisInicial && CATALOGO_UBICACION_KYG[paisInicial]) {
-            selectPais.value = paisInicial;
-            onCambioPaisCotizacion(regionInicial, municipioInicial);
-        } else {
-            poblarSelectConOpciones(selectRegion, [], 'Selecciona provincia o estado...');
-            poblarSelectConOpciones(selectMunicipio, [], 'Selecciona municipio...');
-            selectRegion.disabled = true;
-            selectMunicipio.disabled = true;
-            actualizarResumenUbicacionCotizacion();
-        }
-    }
-
-    function onCambioPaisCotizacion(regionPreseleccionada = '', municipioPreseleccionado = '') {
-        const selectPais = document.getElementById('quote-country');
-        const selectRegion = document.getElementById('quote-region');
-        const selectMunicipio = document.getElementById('quote-municipality');
-        if (!selectPais || !selectRegion || !selectMunicipio) return;
-
-        const pais = selectPais.value;
-        const regiones = pais && CATALOGO_UBICACION_KYG[pais] ? Object.keys(CATALOGO_UBICACION_KYG[pais]) : [];
-
-        poblarSelectConOpciones(selectRegion, regiones, 'Selecciona provincia o estado...');
-        selectRegion.disabled = regiones.length === 0;
-
-        poblarSelectConOpciones(selectMunicipio, [], 'Selecciona municipio...');
-        selectMunicipio.disabled = true;
-
-        if (regionPreseleccionada && CATALOGO_UBICACION_KYG[pais]?.[regionPreseleccionada]) {
-            selectRegion.value = regionPreseleccionada;
-            onCambioRegionCotizacion(municipioPreseleccionado);
-        } else {
-            actualizarResumenUbicacionCotizacion();
-        }
-    }
-
-    function onCambioRegionCotizacion(municipioPreseleccionado = '') {
-        const selectPais = document.getElementById('quote-country');
-        const selectRegion = document.getElementById('quote-region');
-        const selectMunicipio = document.getElementById('quote-municipality');
-        if (!selectPais || !selectRegion || !selectMunicipio) return;
-
-        const pais = selectPais.value;
-        const region = selectRegion.value;
-        const municipios = pais && region && CATALOGO_UBICACION_KYG[pais]?.[region]
-            ? CATALOGO_UBICACION_KYG[pais][region]
-            : [];
-
-        poblarSelectConOpciones(selectMunicipio, municipios, 'Selecciona municipio...');
-        selectMunicipio.disabled = municipios.length === 0;
-
-        if (municipioPreseleccionado && municipios.includes(municipioPreseleccionado)) {
-            selectMunicipio.value = municipioPreseleccionado;
-        }
-        actualizarResumenUbicacionCotizacion();
-    }
-
-    function obtenerUbicacionFormateada() {
-        const pais = document.getElementById('quote-country')?.value || '';
-        const region = document.getElementById('quote-region')?.value || '';
-        const municipio = document.getElementById('quote-municipality')?.value || '';
-        return [municipio, region, pais].filter(Boolean).join(', ');
-    }
-
-    function actualizarResumenUbicacionCotizacion() {
-        const resumen = document.getElementById('quote-location-summary');
-        const texto = obtenerUbicacionFormateada();
-        if (resumen) {
-            resumen.textContent = texto || 'Seleccionar país, provincia/estado y municipio';
-        }
-    }
-
-    function sincronizarHojaImpresion() {
-        const numeroSolicitud =
-            document.getElementById('solicitud-numero-input')?.value || obtenerNumeroSolicitudActual();
-        const fecha = formatearFechaDDMMAAAA(new Date());
-        const cliente = (document.getElementById('quote-name')?.value || '').trim() || 'Por completar';
-        const telefono = (document.getElementById('quote-phone')?.value || '').trim() || 'Por completar';
-        const ubicacion = obtenerUbicacionFormateada() || 'Por seleccionar';
-
-        const servicioSel = document.getElementById('quote-service');
-        const servicio = servicioSel?.value
-            ? (servicioSel.selectedOptions?.[0]?.text || servicioSel.value)
-            : 'Por seleccionar';
-
-        const mensajeEl = document.getElementById('quote-message') || document.getElementById('pqr-mensaje');
-        const descripcion = (mensajeEl?.value || '').trim() || 'Sin detalles adicionales.';
-
-        const setText = (id, val) => {
-            const el = document.getElementById(id);
-            if (el) el.textContent = val;
+            }
         };
 
-        setText('print-sol-numero', numeroSolicitud);
-        setText('print-sol-fecha', fecha);
-        setText('print-sol-cliente', cliente);
-        setText('print-sol-telefono', telefono);
-        setText('print-sol-ubicacion', ubicacion);
-        setText('print-sol-servicio', servicio);
-        setText('print-sol-descripcion', descripcion);
-    }
+        function escaparHTML(str) {
+            return String(str ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
 
-    function sincronizarHojaCotizacion() {
-        sincronizarNumeroSolicitudUI();
-        actualizarResumenUbicacionCotizacion();
-        sincronizarHojaImpresion();
-    }
+        function formatearFechaDDMMAAAA(fecha = new Date()) {
+            const dd = String(fecha.getDate()).padStart(2, '0');
+            const mm = String(fecha.getMonth() + 1).padStart(2, '0');
+            const aaaa = String(fecha.getFullYear());
+            return `${dd}/${mm}/${aaaa}`;
+        }
 
-    function imprimirHojaCotizacion() {
-        sincronizarHojaCotizacion();
-        window.print();
-    }
+        function obtenerSecuenciaSolicitud() {
+            const num = parseInt(localStorage.getItem(SOLICITUD_SEQ_KEY) || '1', 10);
+            return Number.isFinite(num) && num > 0 ? num : 1;
+        }
 
-    function precargarDatosSesion() {
-        try {
-            const raw = localStorage.getItem('kyg_session_user') || sessionStorage.getItem('kyg_session_user');
-            if (!raw) return;
-            const sesion = JSON.parse(raw);
-            const nombreInput = document.getElementById('quote-name');
-            if (nombreInput && !nombreInput.value && sesion?.name) {
-                nombreInput.value = sesion.name;
+        function formatearNumeroSolicitud(seq = obtenerSecuenciaSolicitud(), fecha = new Date()) {
+            const anio = fecha.getFullYear();
+            return `SOL-${anio}-${String(seq).padStart(6, '0')}`;
+        }
+
+        function obtenerNumeroSolicitudActual() {
+            return formatearNumeroSolicitud(obtenerSecuenciaSolicitud(), new Date());
+        }
+
+        function sincronizarNumeroSolicitudUI() {
+            const numero = obtenerNumeroSolicitudActual();
+            const badgeEl = document.getElementById('solicitud-numero-asignado');
+            const inputEl = document.getElementById('solicitud-numero-input');
+            if (badgeEl) badgeEl.textContent = numero;
+            if (inputEl) inputEl.value = numero;
+            return numero;
+        }
+
+        function avanzarNumeroSolicitudAutomatico() {
+            const siguiente = obtenerSecuenciaSolicitud() + 1;
+            localStorage.setItem(SOLICITUD_SEQ_KEY, String(siguiente));
+            return sincronizarNumeroSolicitudUI();
+        }
+
+        function poblarSelectConOpciones(selectEl, opciones, placeholderTexto) {
+            if (!selectEl) return;
+            selectEl.innerHTML = `<option value="" disabled selected class="bg-navy-900 text-slate-400">${escaparHTML(placeholderTexto)}</option>`;
+            opciones.forEach((valor) => {
+                const option = document.createElement('option');
+                option.value = valor;
+                option.textContent = valor;
+                option.className = 'bg-navy-900 text-white';
+                selectEl.appendChild(option);
+            });
+        }
+
+        function inicializarCatalogoUbicacionCotizacion(paisInicial = '', regionInicial = '', municipioInicial = '') {
+            const selectPais = document.getElementById('quote-country');
+            const selectRegion = document.getElementById('quote-region');
+            const selectMunicipio = document.getElementById('quote-municipality');
+            if (!selectPais || !selectRegion || !selectMunicipio) return;
+
+            poblarSelectConOpciones(selectPais, Object.keys(CATALOGO_UBICACION_KYG), 'Seleccionar país...');
+
+            if (paisInicial && CATALOGO_UBICACION_KYG[paisInicial]) {
+                selectPais.value = paisInicial;
+                onCambioPaisCotizacion(regionInicial, municipioInicial);
+            } else {
+                poblarSelectConOpciones(selectRegion, [], 'Selecciona provincia o estado...');
+                poblarSelectConOpciones(selectMunicipio, [], 'Selecciona municipio...');
+                selectRegion.disabled = true;
+                selectMunicipio.disabled = true;
+                actualizarResumenUbicacionCotizacion();
             }
-        } catch (_) {}
-    }
+        }
 
-    window.obtenerNumeroSolicitudActual = obtenerNumeroSolicitudActual;
-    window.sincronizarNumeroSolicitudUI = sincronizarNumeroSolicitudUI;
-    window.avanzarNumeroSolicitudAutomatico = avanzarNumeroSolicitudAutomatico;
-    window.inicializarCatalogoUbicacionCotizacion = inicializarCatalogoUbicacionCotizacion;
-    window.onCambioPaisCotizacion = onCambioPaisCotizacion;
-    window.onCambioRegionCotizacion = onCambioRegionCotizacion;
-    window.actualizarResumenUbicacionCotizacion = actualizarResumenUbicacionCotizacion;
-    window.sincronizarHojaCotizacion = sincronizarHojaCotizacion;
-    window.imprimirHojaCotizacion = imprimirHojaCotizacion;
+        function onCambioPaisCotizacion(regionPreseleccionada = '', municipioPreseleccionado = '') {
+            const selectPais = document.getElementById('quote-country');
+            const selectRegion = document.getElementById('quote-region');
+            const selectMunicipio = document.getElementById('quote-municipality');
+            if (!selectPais || !selectRegion || !selectMunicipio) return;
 
-    function arrancarModuloCotizacion() {
-        sincronizarNumeroSolicitudUI();
-        inicializarCatalogoUbicacionCotizacion('');
-        precargarDatosSesion();
-        sincronizarHojaImpresion();
-    }
+            const pais = selectPais.value;
+            const regiones = pais && CATALOGO_UBICACION_KYG[pais] ? Object.keys(CATALOGO_UBICACION_KYG[pais]) : [];
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', arrancarModuloCotizacion);
-    } else {
-        arrancarModuloCotizacion();
-    }
-})();
+            poblarSelectConOpciones(selectRegion, regiones, 'Selecciona provincia o estado...');
+            selectRegion.disabled = regiones.length === 0;
 
-/////----------------Enviar Solicitud----------------/////
-(() => {
-    const CLAVE_SOLICITUDES_COTIZADOR = 'kyg_cotizaciones_recibidas_v1';
-    const CORREO_KYG = 'instalacioneskyg@gmail.com';
-    const URL_FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${CORREO_KYG}`;
-    const TIMEOUT_MS = 10000;
+            poblarSelectConOpciones(selectMunicipio, [], 'Selecciona municipio...');
+            selectMunicipio.disabled = true;
 
-    function formatearFechaSolicitudKYG(fecha = new Date()) {
-        const dd = String(fecha.getDate()).padStart(2, '0');
-        const mm = String(fecha.getMonth() + 1).padStart(2, '0');
-        const aaaa = String(fecha.getFullYear());
-        return `${dd}/${mm}/${aaaa}`;
-    }
+            if (regionPreseleccionada && CATALOGO_UBICACION_KYG[pais]?.[regionPreseleccionada]) {
+                selectRegion.value = regionPreseleccionada;
+                onCambioRegionCotizacion(municipioPreseleccionado);
+            } else {
+                actualizarResumenUbicacionCotizacion();
+            }
+        }
 
-    function guardarSolicitudEnCotizadorPrivado(datos) {
-        try {
-            const raw = localStorage.getItem(CLAVE_SOLICITUDES_COTIZADOR);
-            const lista = raw ? JSON.parse(raw) : [];
-            const actuales = (Array.isArray(lista) ? lista : []).filter(
-                item => item.folio !== datos.numeroSolicitud
-            );
+        function onCambioRegionCotizacion(municipioPreseleccionado = '') {
+            const selectPais = document.getElementById('quote-country');
+            const selectRegion = document.getElementById('quote-region');
+            const selectMunicipio = document.getElementById('quote-municipality');
+            if (!selectPais || !selectRegion || !selectMunicipio) return;
 
-            const nuevaSolicitud = {
-                id: `sol-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
-                folio: datos.numeroSolicitud,
-                numeroSolicitud: datos.numeroSolicitud,
-                fecha: formatearFechaSolicitudKYG(new Date()),
-                nombre: datos.nombre || 'Cliente',
-                correo: datos.correo || '',
-                telefono: datos.telefono || 'Sin especificar',
-                ubicacion: datos.ubicacion || 'No especificada',
-                servicio: datos.servicio || 'Cotización General',
-                mensaje: datos.mensaje || ''
+            const pais = selectPais.value;
+            const region = selectRegion.value;
+            const municipios = pais && region && CATALOGO_UBICACION_KYG[pais]?.[region]
+                ? CATALOGO_UBICACION_KYG[pais][region]
+                : [];
+
+            poblarSelectConOpciones(selectMunicipio, municipios, 'Selecciona municipio...');
+            selectMunicipio.disabled = municipios.length === 0;
+
+            if (municipioPreseleccionado && municipios.includes(municipioPreseleccionado)) {
+                selectMunicipio.value = municipioPreseleccionado;
+            }
+            actualizarResumenUbicacionCotizacion();
+        }
+
+        function obtenerUbicacionFormateada() {
+            const pais = document.getElementById('quote-country')?.value || '';
+            const region = document.getElementById('quote-region')?.value || '';
+            const municipio = document.getElementById('quote-municipality')?.value || '';
+            return [municipio, region, pais].filter(Boolean).join(', ');
+        }
+
+        function actualizarResumenUbicacionCotizacion() {
+            const resumen = document.getElementById('quote-location-summary');
+            const texto = obtenerUbicacionFormateada();
+            if (resumen) {
+                resumen.textContent = texto || 'Seleccionar país, provincia/estado y municipio';
+            }
+        }
+
+        function sincronizarHojaImpresion() {
+            const numeroSolicitud =
+                document.getElementById('solicitud-numero-input')?.value || obtenerNumeroSolicitudActual();
+            const fecha = formatearFechaDDMMAAAA(new Date());
+            const cliente = (document.getElementById('quote-name')?.value || '').trim() || 'Por completar';
+            const telefono = (document.getElementById('quote-phone')?.value || '').trim() || 'Por completar';
+            const ubicacion = obtenerUbicacionFormateada() || 'Por seleccionar';
+
+            const servicioSel = document.getElementById('quote-service');
+            const servicio = servicioSel?.value
+                ? (servicioSel.selectedOptions?.[0]?.text || servicioSel.value)
+                : 'Por seleccionar';
+
+            const mensajeEl = document.getElementById('quote-message') || document.getElementById('pqr-mensaje');
+            const descripcion = (mensajeEl?.value || '').trim() || 'Sin detalles adicionales.';
+
+            const setText = (id, val) => {
+                const el = document.getElementById(id);
+                if (el) el.textContent = val;
             };
 
-            actuales.unshift(nuevaSolicitud);
-            localStorage.setItem(CLAVE_SOLICITUDES_COTIZADOR, JSON.stringify(actuales.slice(0, 200)));
-        } catch (_) {}
-    }
-
-    function escaparHTML(texto) {
-        return String(texto ?? '')
-            .replace(/&/g, '&amp;')
-            .replace(/</g, '&lt;')
-            .replace(/>/g, '&gt;')
-            .replace(/"/g, '&quot;')
-            .replace(/'/g, '&#39;');
-    }
-
-    function obtenerFormularioCotizacion(btn, event) {
-        const submitterForm = event?.submitter?.closest?.('form');
-        if (submitterForm) return submitterForm;
-        if (btn && btn.closest('form')) return btn.closest('form');
-        return (
-            document.getElementById('cotizacion-form') ||
-            document.getElementById('form-cotizacion') ||
-            document.getElementById('quote-form') ||
-            document.getElementById('pqr-form') ||
-            document.querySelector('form')
-        );
-    }
-
-    function leerCampo(form, selectores) {
-        for (const sel of selectores) {
-            const el = form.querySelector(sel);
-            if (el && String(el.value ?? '').trim() !== '') {
-                return String(el.value).trim();
-            }
-        }
-        return '';
-    }
-
-    function extraerDatosCotizacion(form) {
-        const numeroSolicitud =
-            (typeof window.sincronizarNumeroSolicitudUI === 'function'
-                ? window.sincronizarNumeroSolicitudUI()
-                : null) ||
-            leerCampo(form, ['#solicitud-numero-input', '[name="Número de Solicitud"]']) ||
-            `SOL-${new Date().getFullYear()}-000001`;
-
-        const nombre = leerCampo(form, ['#quote-name', '#cot-nombre', '#pqr-nombre', '[name="Nombre o Empresa"]', '[name="Nombre"]', '[name="nombre"]']);
-        const correo = leerCampo(form, ['#cot-correo', '#pqr-correo', '[name="Correo_Cliente"]', '[name="Correo"]', '[name="email"]']);
-        const telefono = leerCampo(form, ['#quote-phone', '#cot-telefono', '#pqr-telefono', '[name="Teléfono / WhatsApp"]', '[name="Telefono"]', '[name="telefono"]']);
-        const pais = leerCampo(form, ['#quote-country', '[name="País"]']);
-        const region = leerCampo(form, ['#quote-region', '[name="Provincia o Estado"]']);
-        const municipio = leerCampo(form, ['#quote-municipality', '[name="Municipio"]']);
-        const ubicacion = [municipio, region, pais].filter(Boolean).join(', ');
-
-        const servicioEl = form.querySelector('#quote-service, #cot-servicio, #pqr-servicio, [name="Tipo de Servicio"], [name="Servicio"]');
-        const servicio = (servicioEl?.selectedOptions?.[0]?.text || servicioEl?.value || '').trim() || 'Cotización General';
-
-        const asunto = leerCampo(form, ['#cot-asunto', '#pqr-asunto', '[name="Asunto"]', '[name="asunto"]']) || `Solicitud ${numeroSolicitud} - ${servicio}`;
-        const mensaje = leerCampo(form, ['#quote-message', '#cot-mensaje', '#pqr-mensaje', '[name="Mensaje"]', '[name="mensaje"]', '[name="Descripcion"]', 'textarea']);
-
-        const formData = new FormData(form);
-        formData.set('Numero_de_Solicitud', numeroSolicitud);
-        formData.set('Destino_Correo', CORREO_KYG);
-        formData.set('Servicio_Solicitado', servicio);
-        formData.set('Asunto_Cotizacion', asunto);
-        if (nombre) formData.set('Nombre', nombre);
-        if (correo) {
-            formData.set('Correo_Cliente', correo);
-            formData.set('_replyto', correo);
-        }
-        if (telefono) formData.set('Telefono', telefono);
-        if (ubicacion) formData.set('Ubicacion', ubicacion);
-        if (mensaje) formData.set('Mensaje', mensaje);
-        formData.set('_subject', `Solicitud ${numeroSolicitud} (${servicio}) - ${nombre || 'Cliente'} - INSTALACIONES KYG`);
-        formData.set('_captcha', 'false');
-        formData.set('_template', 'table');
-
-        return { formData, numeroSolicitud, nombre, correo, telefono, ubicacion, servicio, asunto, mensaje };
-    }
-
-    function construirTextoCorreo(datos) {
-        return [
-            'SOLICITUD DE COTIZACIÓN - INSTALACIONES KYG',
-            `Número de Solicitud: ${datos.numeroSolicitud}`,
-            `Nombre / Empresa: ${datos.nombre || 'No indicado'}`,
-            datos.correo ? `Correo del cliente: ${datos.correo}` : null,
-            `Teléfono / WhatsApp: ${datos.telefono || 'No indicado'}`,
-            datos.ubicacion ? `Ubicación: ${datos.ubicacion}` : null,
-            `Servicio: ${datos.servicio}`,
-            `Asunto: ${datos.asunto}`,
-            '',
-            'Detalle de la solicitud:',
-            datos.mensaje || 'Sin detalles adicionales.'
-        ].filter(Boolean).join('
-');
-    }
-
-    function abrirCorreoRespaldo(datos) {
-        const subject = encodeURIComponent(`Solicitud ${datos.numeroSolicitud} (${datos.servicio}) - ${datos.asunto}`);
-        const body = encodeURIComponent(construirTextoCorreo(datos));
-        const enlace = document.createElement('a');
-        enlace.href = `mailto:${CORREO_KYG}?subject=${subject}&body=${body}`;
-        enlace.style.display = 'none';
-        document.body.appendChild(enlace);
-        enlace.click();
-        enlace.remove();
-    }
-
-    function mostrarMensajeCotizacion(form, htmlContenido, estado = 'ok') {
-        let alerta =
-            form.querySelector('#cotizacion-feedback') ||
-            document.getElementById('quote-feedback') ||
-            document.getElementById('pqr-feedback');
-
-        if (!alerta) {
-            alerta = document.createElement('div');
-            alerta.id = 'cotizacion-feedback';
-            form.prepend(alerta);
+            setText('print-sol-numero', numeroSolicitud);
+            setText('print-sol-fecha', fecha);
+            setText('print-sol-cliente', cliente);
+            setText('print-sol-telefono', telefono);
+            setText('print-sol-ubicacion', ubicacion);
+            setText('print-sol-servicio', servicio);
+            setText('print-sol-descripcion', descripcion);
         }
 
-        const estilos = {
-            ok: 'mb-5 p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex items-start gap-3',
-            warn: 'mb-5 p-4 rounded-xl bg-amber-950/80 border border-amber-500/40 text-amber-200 text-xs sm:text-sm flex items-start gap-3',
-            err: 'mb-5 p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-start gap-3'
-        };
-
-        const iconos = {
-            ok: 'fa-solid fa-circle-check text-emerald-400 text-base mt-0.5 shrink-0',
-            warn: 'fa-solid fa-triangle-exclamation text-amber-400 text-base mt-0.5 shrink-0',
-            err: 'fa-solid fa-circle-exclamation text-rose-400 text-base mt-0.5 shrink-0'
-        };
-
-        alerta.className = estilos[estado] || estilos.ok;
-        alerta.innerHTML = `<i class="${iconos[estado] || iconos.ok}"></i><div class="min-w-0">${htmlContenido}</div>`;
-        alerta.classList.remove('hidden');
-        alerta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
-    }
-
-    async function enviarConTimeout(url, options, ms = TIMEOUT_MS) {
-        const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
-        const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
-        try {
-            return await fetch(url, { ...options, signal: controller?.signal });
-        } finally {
-            if (timer) clearTimeout(timer);
-        }
-    }
-
-    async function manejarEnvioCotizacion(event) {
-        event?.preventDefault();
-        event?.stopImmediatePropagation();
-
-        const btn =
-            document.getElementById('pqr-submit-btn') ||
-            document.getElementById('btn-enviar-cotizacion') ||
-            event?.submitter?.closest?.('button') ||
-            event?.target?.querySelector?.('button[type="submit"]');
-
-        const form = obtenerFormularioCotizacion(btn, event);
-        if (!form) return;
-
-        if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
-            return;
+        function sincronizarHojaCotizacion() {
+            sincronizarNumeroSolicitudUI();
+            actualizarResumenUbicacionCotizacion();
+            sincronizarHojaImpresion();
         }
 
-        if (btn && btn.dataset.enviando === '1') return;
-
-        const datos = extraerDatosCotizacion(form);
-        if (!datos.mensaje) {
-            mostrarMensajeCotizacion(form, 'Por favor escribe los detalles de la solicitud antes de enviar.', 'err');
-            return;
+        function imprimirHojaCotizacion() {
+            sincronizarHojaCotizacion();
+            window.print();
         }
 
-        guardarSolicitudEnCotizadorPrivado(datos);
+        window.addEventListener('beforeprint', sincronizarHojaCotizacion);
 
-        const contenidoOriginal = btn ? btn.innerHTML : '';
-        if (btn) {
-            btn.dataset.enviando = '1';
-            btn.disabled = true;
-            btn.innerHTML = '<span>Enviando Solicitud...</span><i class="fa-solid fa-spinner fa-spin"></i>';
+        function precargarDatosSesion() {
+            try {
+                const raw = localStorage.getItem('kyg_session_user') || sessionStorage.getItem('kyg_session_user');
+                if (!raw) return;
+                const sesion = JSON.parse(raw);
+                const nombreInput = document.getElementById('quote-name');
+                if (nombreInput && !nombreInput.value && sesion?.name) {
+                    nombreInput.value = sesion.name;
+                }
+            } catch (_) {}
         }
 
-        try {
-            const resp = await enviarConTimeout(URL_FORMSUBMIT_AJAX, {
-                method: 'POST',
-                body: datos.formData,
-                headers: { 'Accept': 'application/json' }
-            });
+        window.obtenerNumeroSolicitudActual = obtenerNumeroSolicitudActual;
+        window.sincronizarNumeroSolicitudUI = sincronizarNumeroSolicitudUI;
+        window.avanzarNumeroSolicitudAutomatico = avanzarNumeroSolicitudAutomatico;
+        window.inicializarCatalogoUbicacionCotizacion = inicializarCatalogoUbicacionCotizacion;
+        window.onCambioPaisCotizacion = onCambioPaisCotizacion;
+        window.onCambioRegionCotizacion = onCambioRegionCotizacion;
+        window.actualizarResumenUbicacionCotizacion = actualizarResumenUbicacionCotizacion;
+        window.sincronizarHojaCotizacion = sincronizarHojaCotizacion;
+        window.imprimirHojaCotizacion = imprimirHojaCotizacion;
 
-            const json = await resp.json().catch(() => ({}));
-            const ok = resp.ok && json.success !== false && json.success !== 'false';
-            if (!ok) {
-                throw new Error(json.message || 'Respuesta no exitosa del servicio de correo');
-            }
+        function arrancarModuloCotizacion() {
+            sincronizarNumeroSolicitudUI();
+            inicializarCatalogoUbicacionCotizacion('');
+            precargarDatosSesion();
+            sincronizarHojaImpresion();
+        }
 
-            const siguienteNumero = typeof window.avanzarNumeroSolicitudAutomatico === 'function'
-                ? window.avanzarNumeroSolicitudAutomatico()
-                : '';
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', arrancarModuloCotizacion);
+        } else {
+            arrancarModuloCotizacion();
+        }
+    })();
 
-            form.reset();
-            if (typeof window.sincronizarNumeroSolicitudUI === 'function') {
-                window.sincronizarNumeroSolicitudUI();
-            }
-            if (typeof window.inicializarCatalogoUbicacionCotizacion === 'function') {
-                window.inicializarCatalogoUbicacionCotizacion('');
-            }
-            if (typeof window.sincronizarHojaCotizacion === 'function') {
-                window.sincronizarHojaCotizacion();
-            }
+    (() => {
+        const CLAVE_SOLICITUDES_COTIZADOR = 'kyg_cotizaciones_recibidas_v1';
+        const CORREO_KYG = 'instalacioneskyg@gmail.com';
+        const URL_FORMSUBMIT_AJAX = `https://formsubmit.co/ajax/${CORREO_KYG}`;
+        const TIMEOUT_MS = 10000;
 
-            mostrarMensajeCotizacion(
-                form,
-                `<strong>¡Solicitud ${escaparHTML(datos.numeroSolicitud)} enviada!</strong> Se envió directamente a <strong>${escaparHTML(CORREO_KYG)}</strong>.${siguienteNumero ? ` Nueva solicitud asignada: <strong>${escaparHTML(siguienteNumero)}</strong>.` : ''}`,
-                'ok'
+        function formatearFechaSolicitudKYG(fecha = new Date()) {
+            const dd = String(fecha.getDate()).padStart(2, '0');
+            const mm = String(fecha.getMonth() + 1).padStart(2, '0');
+            const aaaa = String(fecha.getFullYear());
+            return `${dd}/${mm}/${aaaa}`;
+        }
+
+        function guardarSolicitudEnCotizadorPrivado(datos) {
+            try {
+                const raw = localStorage.getItem(CLAVE_SOLICITUDES_COTIZADOR);
+                const lista = raw ? JSON.parse(raw) : [];
+                const actuales = (Array.isArray(lista) ? lista : []).filter(
+                    item => item.folio !== datos.numeroSolicitud
+                );
+
+                const nuevaSolicitud = {
+                    id: `sol-${Date.now()}-${Math.random().toString(36).slice(2, 6)}`,
+                    folio: datos.numeroSolicitud,
+                    numeroSolicitud: datos.numeroSolicitud,
+                    fecha: formatearFechaSolicitudKYG(new Date()),
+                    nombre: datos.nombre || 'Cliente',
+                    correo: datos.correo || '',
+                    telefono: datos.telefono || 'Sin especificar',
+                    ubicacion: datos.ubicacion || 'No especificada',
+                    servicio: datos.servicio || 'Cotización General',
+                    mensaje: datos.mensaje || ''
+                };
+
+                actuales.unshift(nuevaSolicitud);
+                localStorage.setItem(CLAVE_SOLICITUDES_COTIZADOR, JSON.stringify(actuales.slice(0, 200)));
+            } catch (_) {}
+        }
+
+        function escaparHTML(texto) {
+            return String(texto ?? '')
+                .replace(/&/g, '&amp;')
+                .replace(/</g, '&lt;')
+                .replace(/>/g, '&gt;')
+                .replace(/"/g, '&quot;')
+                .replace(/'/g, '&#39;');
+        }
+
+        function obtenerFormularioCotizacion(btn, event) {
+            const submitterForm = event?.submitter?.closest?.('form');
+            if (submitterForm) return submitterForm;
+            if (btn && btn.closest('form')) return btn.closest('form');
+            return (
+                document.getElementById('cotizacion-form') ||
+                document.getElementById('form-cotizacion') ||
+                document.getElementById('quote-form') ||
+                document.getElementById('pqr-form') ||
+                document.querySelector('form')
             );
-        } catch (_) {
-            const siguienteNumero = typeof window.avanzarNumeroSolicitudAutomatico === 'function'
-                ? window.avanzarNumeroSolicitudAutomatico()
-                : '';
+        }
 
-            abrirCorreoRespaldo(datos);
-            mostrarMensajeCotizacion(
-                form,
-                `Solicitud <strong>${escaparHTML(datos.numeroSolicitud)}</strong> preparada por correo hacia <strong>${escaparHTML(CORREO_KYG)}</strong>.${siguienteNumero ? ` Nueva solicitud asignada: <strong>${escaparHTML(siguienteNumero)}</strong>.` : ''}`,
-                'warn'
-            );
-        } finally {
+        function leerCampo(form, selectores) {
+            for (const sel of selectores) {
+                const el = form.querySelector(sel);
+                if (el && String(el.value ?? '').trim() !== '') {
+                    return String(el.value).trim();
+                }
+            }
+            return '';
+        }
+
+        function extraerDatosCotizacion(form) {
+            const numeroSolicitud =
+                (typeof window.sincronizarNumeroSolicitudUI === 'function'
+                    ? window.sincronizarNumeroSolicitudUI()
+                    : null) ||
+                leerCampo(form, ['#solicitud-numero-input', '[name="Número de Solicitud"]']) ||
+                `SOL-${new Date().getFullYear()}-000001`;
+
+            const nombre = leerCampo(form, ['#quote-name', '#cot-nombre', '#pqr-nombre', '[name="Nombre o Empresa"]', '[name="Nombre"]', '[name="nombre"]']);
+            const correo = leerCampo(form, ['#cot-correo', '#pqr-correo', '[name="Correo_Cliente"]', '[name="Correo"]', '[name="email"]']);
+            const telefono = leerCampo(form, ['#quote-phone', '#cot-telefono', '#pqr-telefono', '[name="Teléfono / WhatsApp"]', '[name="Telefono"]', '[name="telefono"]']);
+            const pais = leerCampo(form, ['#quote-country', '[name="País"]']);
+            const region = leerCampo(form, ['#quote-region', '[name="Provincia o Estado"]']);
+            const municipio = leerCampo(form, ['#quote-municipality', '[name="Municipio"]']);
+            const ubicacion = [municipio, region, pais].filter(Boolean).join(', ');
+
+            const servicioEl = form.querySelector('#quote-service, #cot-servicio, #pqr-servicio, [name="Tipo de Servicio"], [name="Servicio"]');
+            const servicio = (servicioEl?.selectedOptions?.[0]?.text || servicioEl?.value || '').trim() || 'Cotización General';
+
+            const asunto = leerCampo(form, ['#cot-asunto', '#pqr-asunto', '[name="Asunto"]', '[name="asunto"]']) || `Solicitud ${numeroSolicitud} - ${servicio}`;
+            const mensaje = leerCampo(form, ['#quote-message', '#cot-mensaje', '#pqr-mensaje', '[name="Mensaje"]', '[name="mensaje"]', '[name="Descripcion"]', 'textarea']);
+
+            const formData = new FormData(form);
+            formData.set('Numero_de_Solicitud', numeroSolicitud);
+            formData.set('Destino_Correo', CORREO_KYG);
+            formData.set('Servicio_Solicitado', servicio);
+            formData.set('Asunto_Cotizacion', asunto);
+            if (nombre) formData.set('Nombre', nombre);
+            if (correo) {
+                formData.set('Correo_Cliente', correo);
+                formData.set('_replyto', correo);
+            }
+            if (telefono) formData.set('Telefono', telefono);
+            if (ubicacion) formData.set('Ubicacion', ubicacion);
+            if (mensaje) formData.set('Mensaje', mensaje);
+            formData.set('_subject', `Solicitud ${numeroSolicitud} (${servicio}) - ${nombre || 'Cliente'} - INSTALACIONES KYG`);
+            formData.set('_captcha', 'false');
+            formData.set('_template', 'table');
+
+            return { formData, numeroSolicitud, nombre, correo, telefono, ubicacion, servicio, asunto, mensaje };
+        }
+
+        function construirTextoCorreo(datos) {
+            return [
+                'SOLICITUD DE COTIZACIÓN - INSTALACIONES KYG',
+                `Número de Solicitud: ${datos.numeroSolicitud}`,
+                `Nombre / Empresa: ${datos.nombre || 'No indicado'}`,
+                datos.correo ? `Correo del cliente: ${datos.correo}` : null,
+                `Teléfono / WhatsApp: ${datos.telefono || 'No indicado'}`,
+                datos.ubicacion ? `Ubicación: ${datos.ubicacion}` : null,
+                `Servicio: ${datos.servicio}`,
+                `Asunto: ${datos.asunto}`,
+                '',
+                'Detalle de la solicitud:',
+                datos.mensaje || 'Sin detalles adicionales.'
+            ].filter(Boolean).join('\n');
+        }
+
+        function abrirCorreoRespaldo(datos) {
+            const subject = encodeURIComponent(`Solicitud ${datos.numeroSolicitud} (${datos.servicio}) - ${datos.asunto}`);
+            const body = encodeURIComponent(construirTextoCorreo(datos));
+            const enlace = document.createElement('a');
+            enlace.href = `mailto:${CORREO_KYG}?subject=${subject}&body=${body}`;
+            enlace.style.display = 'none';
+            document.body.appendChild(enlace);
+            enlace.click();
+            enlace.remove();
+        }
+
+        function mostrarMensajeCotizacion(form, htmlContenido, estado = 'ok') {
+            let alerta =
+                form.querySelector('#cotizacion-feedback') ||
+                document.getElementById('quote-feedback') ||
+                document.getElementById('pqr-feedback');
+
+            if (!alerta) {
+                alerta = document.createElement('div');
+                alerta.id = 'cotizacion-feedback';
+                form.prepend(alerta);
+            }
+
+            const estilos = {
+                ok: 'mb-5 p-4 rounded-xl bg-emerald-950/80 border border-emerald-500/40 text-emerald-200 text-xs sm:text-sm flex items-start gap-3',
+                warn: 'mb-5 p-4 rounded-xl bg-amber-950/80 border border-amber-500/40 text-amber-200 text-xs sm:text-sm flex items-start gap-3',
+                err: 'mb-5 p-4 rounded-xl bg-rose-950/80 border border-rose-500/40 text-rose-200 text-xs sm:text-sm flex items-start gap-3'
+            };
+
+            const iconos = {
+                ok: 'fa-solid fa-circle-check text-emerald-400 text-base mt-0.5 shrink-0',
+                warn: 'fa-solid fa-triangle-exclamation text-amber-400 text-base mt-0.5 shrink-0',
+                err: 'fa-solid fa-circle-exclamation text-rose-400 text-base mt-0.5 shrink-0'
+            };
+
+            alerta.className = estilos[estado] || estilos.ok;
+            alerta.innerHTML = `<i class="${iconos[estado] || iconos.ok}"></i><div class="min-w-0">${htmlContenido}</div>`;
+            alerta.classList.remove('hidden');
+            alerta.scrollIntoView({ behavior: 'smooth', block: 'nearest' });
+        }
+
+        async function enviarConTimeout(url, options, ms = TIMEOUT_MS) {
+            const controller = typeof AbortController !== 'undefined' ? new AbortController() : null;
+            const timer = controller ? setTimeout(() => controller.abort(), ms) : null;
+            try {
+                return await fetch(url, { ...options, signal: controller?.signal });
+            } finally {
+                if (timer) clearTimeout(timer);
+            }
+        }
+
+        async function manejarEnvioCotizacion(event) {
+            event?.preventDefault();
+            event?.stopImmediatePropagation();
+
+            const btn =
+                document.getElementById('pqr-submit-btn') ||
+                document.getElementById('btn-enviar-cotizacion') ||
+                event?.submitter?.closest?.('button') ||
+                event?.target?.querySelector?.('button[type="submit"]');
+
+            const form = obtenerFormularioCotizacion(btn, event);
+            if (!form) return;
+
+            if (typeof form.reportValidity === 'function' && !form.reportValidity()) {
+                return;
+            }
+
+            if (btn && btn.dataset.enviando === '1') return;
+
+            const datos = extraerDatosCotizacion(form);
+            if (!datos.mensaje) {
+                mostrarMensajeCotizacion(form, 'Por favor escribe los detalles de la solicitud antes de enviar.', 'err');
+                return;
+            }
+
+            guardarSolicitudEnCotizadorPrivado(datos);
+
+            const contenidoOriginal = btn ? btn.innerHTML : '';
             if (btn) {
-                delete btn.dataset.enviando;
-                btn.disabled = false;
-                btn.innerHTML = contenidoOriginal;
+                btn.dataset.enviando = '1';
+                btn.disabled = true;
+                btn.innerHTML = '<span>Enviando Solicitud...</span><i class="fa-solid fa-spinner fa-spin"></i>';
+            }
+
+            try {
+                const resp = await enviarConTimeout(URL_FORMSUBMIT_AJAX, {
+                    method: 'POST',
+                    body: datos.formData,
+                    headers: { 'Accept': 'application/json' }
+                });
+
+                const json = await resp.json().catch(() => ({}));
+                const ok = resp.ok && json.success !== false && json.success !== 'false';
+                if (!ok) {
+                    throw new Error(json.message || 'Respuesta no exitosa del servicio de correo');
+                }
+
+                const siguienteNumero = typeof window.avanzarNumeroSolicitudAutomatico === 'function'
+                    ? window.avanzarNumeroSolicitudAutomatico()
+                    : '';
+
+                form.reset();
+                if (typeof window.sincronizarNumeroSolicitudUI === 'function') {
+                    window.sincronizarNumeroSolicitudUI();
+                }
+                if (typeof window.inicializarCatalogoUbicacionCotizacion === 'function') {
+                    window.inicializarCatalogoUbicacionCotizacion('');
+                }
+                if (typeof window.sincronizarHojaCotizacion === 'function') {
+                    window.sincronizarHojaCotizacion();
+                }
+
+                mostrarMensajeCotizacion(
+                    form,
+                    `<strong>¡Solicitud ${escaparHTML(datos.numeroSolicitud)} enviada!</strong> Se envió directamente a <strong>${escaparHTML(CORREO_KYG)}</strong>.${siguienteNumero ? ` Nueva solicitud asignada: <strong>${escaparHTML(siguienteNumero)}</strong>.` : ''}`,
+                    'ok'
+                );
+            } catch (_) {
+                const siguienteNumero = typeof window.avanzarNumeroSolicitudAutomatico === 'function'
+                    ? window.avanzarNumeroSolicitudAutomatico()
+                    : '';
+
+                abrirCorreoRespaldo(datos);
+                mostrarMensajeCotizacion(
+                    form,
+                    `Solicitud <strong>${escaparHTML(datos.numeroSolicitud)}</strong> preparada por correo hacia <strong>${escaparHTML(CORREO_KYG)}</strong>.${siguienteNumero ? ` Nueva solicitud asignada: <strong>${escaparHTML(siguienteNumero)}</strong>.` : ''}`,
+                    'warn'
+                );
+            } finally {
+                if (btn) {
+                    delete btn.dataset.enviando;
+                    btn.disabled = false;
+                    btn.innerHTML = contenidoOriginal;
+                }
             }
         }
+
+        function inicializarBotonCotizacion() {
+            const btn = document.getElementById('pqr-submit-btn') || document.getElementById('btn-enviar-cotizacion');
+            const form = obtenerFormularioCotizacion(btn);
+            if (!form) return;
+
+            form.removeAttribute('onsubmit');
+            if (form.dataset.cotizacionBound === '1') return;
+            form.dataset.cotizacionBound = '1';
+
+            form.addEventListener('submit', manejarEnvioCotizacion, true);
+        }
+
+        window.enviarCotizacionDirecta = manejarEnvioCotizacion;
+
+        if (document.readyState === 'loading') {
+            document.addEventListener('DOMContentLoaded', inicializarBotonCotizacion);
+        } else {
+            inicializarBotonCotizacion();
+        }
+    })();
+</script>
+
+<style>
+    #hoja-impresion-solicitud {
+        display: none;
     }
 
-    function inicializarBotonCotizacion() {
-        const btn = document.getElementById('pqr-submit-btn') || document.getElementById('btn-enviar-cotizacion');
-        const form = obtenerFormularioCotizacion(btn);
-        if (!form) return;
+    @media print {
+        @page {
+            size: letter portrait;
+            margin: 12mm;
+        }
 
-        form.removeAttribute('onsubmit');
-        if (form.dataset.cotizacionBound === '1') return;
-        form.dataset.cotizacionBound = '1';
+        .no-print {
+            display: none !important;
+        }
 
-        form.addEventListener('submit', manejarEnvioCotizacion, true);
-    }
+        body,
+        body * {
+            color: #000000 !important;
+            box-shadow: none !important;
+        }
 
-    window.enviarCotizacionDirecta = manejarEnvioCotizacion;
+        body {
+            background: #ffffff !important;
+            margin: 0 !important;
+            padding: 0 !important;
+        }
 
-    if (document.readyState === 'loading') {
-        document.addEventListener('DOMContentLoaded', inicializarBotonCotizacion);
-    } else {
-        inicializarBotonCotizacion();
-    }
-})();
-    </script>
-    <style>
+        section#contacto {
+            padding: 0 !important;
+            margin: 0 !important;
+            background: #ffffff !important;
+            border: none !important;
+        }
+
+        section#contacto > div {
+            max-width: 100% !important;
+            padding: 0 !important;
+        }
+
         #hoja-impresion-solicitud {
-            display: none;
+            display: block !important;
+            width: 100%;
+            max-width: 780px;
+            margin: 0 auto;
+            padding: 20px 22px;
+            background: #ffffff !important;
+            border: 1.5px solid #000000 !important;
+            border-radius: 10px;
         }
 
-        @media print {
-            .no-print {
-                display: none !important;
+        #hoja-impresion-solicitud .print-encabezado {
+            display: flex;
+            justify-content: space-between;
+            align-items: flex-start;
+            gap: 16px;
+            padding-bottom: 12px;
+            margin-bottom: 14px;
+            border-bottom: 2px solid #000000 !important;
+        }
+
+        #hoja-impresion-solicitud .print-marca-bloque {
+            min-width: 0;
+        }
+
+        #hoja-impresion-solicitud .marca-kyg-print,
+        #hoja-impresion-solicitud .marca-kyg-print * {
+            font-size: 14px;
+            font-weight: 800;
+            letter-spacing: 0.02em;
+            line-height: 1.2;
+            color: #000000 !important;
+            background: transparent !important;
+            background-color: transparent !important;
+            padding: 0 !important;
+            border-radius: 0 !important;
+        }
+
+        #hoja-impresion-solicitud .marca-kyg-kyg {
+            color: #0891B2 !important;
+            -webkit-print-color-adjust: exact;
+            print-color-adjust: exact;
+        }
+
+        #hoja-impresion-solicitud .print-titulo {
+            margin: 4px 0 6px;
+            font-size: 18px;
+            font-weight: 800;
+            line-height: 1.2;
+        }
+
+        #hoja-impresion-solicitud .print-contacto-linea {
+            display: flex;
+            flex-wrap: wrap;
+            align-items: center;
+            gap: 6px;
+            font-size: 11.5px;
+            line-height: 1.45;
+            margin-top: 2px;
+        }
+
+        #hoja-impresion-solicitud .print-contacto-linea > span:not(.print-sep) {
+            display: inline-flex;
+            align-items: center;
+            gap: 5px;
+        }
+
+        #hoja-impresion-solicitud .print-icono {
+            color: #000000 !important;
+            font-size: 11px;
+            line-height: 1;
+        }
+
+        #hoja-impresion-solicitud .print-folio {
+            text-align: right;
+            shrink: 0;
+            border: 1px solid #000000 !important;
+            border-radius: 8px;
+            padding: 8px 12px;
+            background: #ffffff !important;
+        }
+
+        #hoja-impresion-solicitud .print-folio-etiqueta {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+        }
+
+        #hoja-impresion-solicitud .print-folio-numero {
+            display: block;
+            font-family: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+            font-size: 12.5px;
+            font-weight: 800;
+            margin-top: 2px;
+        }
+
+        #hoja-impresion-solicitud .print-folio-fecha {
+            display: block;
+            font-size: 11px;
+            margin-top: 2px;
+        }
+
+        #hoja-impresion-solicitud .print-grid {
+            display: grid;
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+            gap: 10px 12px;
+            margin-bottom: 12px;
+        }
+
+        #hoja-impresion-solicitud .print-campo {
+            background: #ffffff !important;
+            border: 1px solid #000000 !important;
+            border-radius: 8px;
+            padding: 9px 12px;
+            break-inside: avoid;
+            page-break-inside: avoid;
+        }
+
+        #hoja-impresion-solicitud .print-etiqueta {
+            display: block;
+            font-size: 9.5px;
+            font-weight: 700;
+            text-transform: uppercase;
+            letter-spacing: 0.04em;
+            margin-bottom: 3px;
+        }
+
+        #hoja-impresion-solicitud .print-valor {
+            display: block;
+            font-size: 12.5px;
+            font-weight: 600;
+            line-height: 1.4;
+            word-break: break-word;
+        }
+
+        #hoja-impresion-solicitud .print-descripcion-box {
+            margin-bottom: 12px;
+        }
+
+        #hoja-impresion-solicitud .print-descripcion-texto {
+            min-height: 110px;
+            white-space: pre-line;
+        }
+
+        #hoja-impresion-solicitud .print-pie {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            gap: 12px;
+            padding-top: 8px;
+            border-top: 1px solid #000000 !important;
+            font-size: 10.5px;
+            font-weight: 600;
+        }
+
+        @media (max-width: 540px) {
+            #hoja-impresion-solicitud .print-encabezado,
+            #hoja-impresion-solicitud .print-pie {
+                flex-direction: column;
+                align-items: flex-start;
             }
 
-            body,
-            body * {
-                color: #000000 !important;
+            #hoja-impresion-solicitud .print-folio {
+                text-align: left;
+                width: 100%;
             }
 
-            body {
-                background: #ffffff !important;
-            }
-
-            section#contacto {
-                padding: 0 !important;
-                background: #ffffff !important;
-                border: none !important;
-            }
-
-            section#contacto > div {
-                max-width: 100% !important;
-                padding: 0 !important;
-            }
-
-            #hoja-impresion-solicitud {
-                display: block !important;
-                max-width: 780px;
-                margin: 0 auto;
-                padding: 24px;
-                background: #ffffff !important;
-                border: 1.5px solid #000000 !important;
-                border-radius: 12px;
-                box-shadow: none !important;
-            }
-
-            #hoja-impresion-solicitud .marca-kyg-print,
-            #hoja-impresion-solicitud .marca-kyg-print * {
-                color: #000000 !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                padding: 0 !important;
-                border-radius: 0 !important;
-            }
-
-            #hoja-impresion-solicitud .marca-kyg-kyg {
-                color: #22D3EE !important;
-                background: transparent !important;
-                background-color: transparent !important;
-                padding: 0 !important;
-                -webkit-print-color-adjust: exact;
-                print-color-adjust: exact;
-            }
-
-            #hoja-impresion-solicitud .print-icono {
-                color: #000000 !important;
-                font-size: 11px;
-                line-height: 1;
-            }
-
-            #hoja-impresion-solicitud .print-campo {
-                background: #ffffff !important;
-                border: 1px solid #000000 !important;
-                border-radius: 8px;
-                padding: 10px 12px;
-            }
-
-            #hoja-impresion-solicitud .print-etiqueta {
-                display: block;
-                font-size: 10px;
-                font-weight: 700;
-                text-transform: uppercase;
-                margin-bottom: 4px;
-            }
-
-            #hoja-impresion-solicitud .print-valor {
-                font-size: 13px;
-                font-weight: 600;
-                white-space: pre-line;
+            #hoja-impresion-solicitud .print-grid {
+                grid-template-columns: 1fr;
             }
         }
-    </style>
+    }
+</style>
 </body>
 </html>
